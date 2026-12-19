@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block content %}
+<h1>{% translate "Fotos & Videos hochladen" %}</h1>
+<div class="card">
+  <ul>
+    <li>{% blocktranslate %}Fotos: JPEG, PNG, HEIC oder WebP, höchstens {{ max_photo_mb }} MB je Foto.{% endblocktranslate %}</li>
+    <li>{% blocktranslate %}Videos: MP4 oder MOV, höchstens {{ max_video_mb }} MB und zwei Minuten.{% endblocktranslate %}</li>
+    <li>{% translate "Standortdaten werden aus Fotos entfernt." %}</li>
+    <li>{% translate "Bitte nur Aufnahmen hochladen, mit denen die erkennbar abgebildeten Personen einverstanden sind. Im Zweifel lieber nicht." %}</li>
+  </ul>
+</div>
+{% if not batch %}
+<form method="post" class="card">{% csrf_token %}
+  <label><input type="checkbox" name="confirm" required> {{ confirmation }}</label>
+  <button class="btn gold" type="submit">{% translate "Bestätigen und Dateien auswählen" %}</button>
+</form>
+{% else %}
+<form id="upload-form" class="card" data-url="{% url 'media:upload_file' %}">
+  {% csrf_token %}
+  <label for="files">{% translate "Dateien auswählen (mehrere möglich)" %}</label>
+  <input id="files" type="file" name="files" multiple accept="image/*,video/mp4,video/quicktime,.heic,.heif,.mov,.mp4">
+  <label for="event_day">{% translate "Eventtag" %}</label>
+  <select id="event_day" name="event_day">
+    <option value="">{% translate "Automatisch nach Aufnahmezeit" %}</option>
+    {% for v, l in days %}<option value="{{ v }}">{{ l }}</option>{% endfor %}
+  </select>
+  <button class="btn gold" type="submit">{% translate "Hochladen" %}</button>
+</form>
+<ul id="upload-list" class="upload-list" aria-live="polite"></ul>
+<p><a href="{% url 'media:gallery' %}">{% translate "Zur Galerie" %}</a></p>
+<script id="upload-texts" type="application/json">{"done": "{% translate 'Hochgeladen' %}", "dup": "{% translate 'War bereits hochgeladen' %}", "fail": "{% translate 'Fehlgeschlagen' %}", "retry": "{% translate 'Erneut versuchen' %}", "net": "{% translate 'Verbindung unterbrochen.' %}", "toolarge": "{% translate 'Datei ist zu groß.' %}"}</script>
+<script src="{% static 'js/upload.js' %}" defer></script>
+{% endif %}
+{% endblock %}

@@ -29,6 +29,11 @@ def guest_access_required(view):
         user = request.user
         if not (user.has_event_access or user.is_staff):
             return redirect("accounts:status")
+        if not user.is_staff:
+            from apps.media.services import guest_access_open
+
+            if not guest_access_open():  # F09: guest access ends six months after the party
+                return render(request, "media/closed.html", status=403)
         return view(request, *args, **kwargs)
 
     return wrapper
@@ -121,13 +126,11 @@ def info_page(request, section):
             "page": page,
             "title": page.localized("title", lang()) if page else "",
             "body": page.localized("body", lang()) if page else "",
+            "directory": personal.directory_entries() if section == "gaesteinfo" else None,
         },
     )
 
 
-@guest_access_required
-def photos(request):
-    return render(request, "portal/photos.html")
 
 
 # --- Guest data -------------------------------------------------------------
@@ -143,6 +146,8 @@ def managed_people(user):
 
 
 def person_status(person):
+    from apps.guests.personal import consent_for
+
     data, has_draft = services.current_data(person)
     missing = services.validate_complete(services.normalize(services.person_to_data(person)))
     return {
@@ -151,6 +156,7 @@ def person_status(person):
         "submitted": person.is_submitted,
         "valid_missing": len(missing) if person.is_submitted else None,
         "pending_request": person.change_requests.filter(status=ChangeRequest.Status.PENDING).exists(),
+        "consents": [consent_for(person, s) for s in ("gallery", "public")],
     }
 
 
@@ -271,4 +277,82 @@ def companion_change_request(request):
     if form.is_valid():
         services.request_companion_change(request.user.person, request.user, form.cleaned_data["message"])
         messages.success(request, _("Deine Anfrage wurde an Lena & Sven gesendet."))
+    return redirect("portal:my_data")
+
+
+# --- Personal decisions (B01–B06, PD25, PD28, PD44, PD05) ---------------------------
+
+from apps.guests import personal  # noqa: E402
+from apps.guests.models import ConsentText, ImageConsent  # noqa: E402
+
+
+def _personal_context(person):
+    texts = {s: ConsentText.active(s) for s in ConsentText.Scope.values}
+    consents = {s: personal.consent_for(person, s) for s in ConsentText.Scope.values}
+    rows = []
+    for scope, label in ConsentText.Scope.choices:
+        t = texts[scope]
+        rows.append(
+            {
+                "scope": scope,
+                "label": label,
+                "text": (t.text_en if lang() == "en" and t and t.text_en else (t.text_de if t else "")),
+                "channels": t.channels if t else "",
+                "available": t is not None,
+                "consent": consents[scope],
+            }
+        )
+    return {"person": person, "consent_rows": rows, "ps": personal.settings_for(person)}
+
+
+def _apply_personal(request, person, source):
+    for scope in ConsentText.Scope.values:
+        choice = request.POST.get(f"consent_{scope}")
+        if choice in ("grant", "decline"):
+            try:
+                personal.set_image_consent(person, scope, choice == "grant", source)
+            except ValueError as exc:
+                messages.error(request, str(exc))
+    if request.POST.get("directory_form"):
+        personal.set_directory(
+            person,
+            request.POST.get("show_in_directory") == "on",
+            request.POST.get("share_phone") == "on",
+            request.POST.get("share_email") == "on",
+            source,
+        )
+        personal.set_whatsapp(person, request.POST.get("whatsapp_allowed") == "on", source)
+    messages.success(request, _("Deine Einstellungen sind gespeichert."))
+
+
+@person_required
+def personal_settings(request):
+    person = request.user.person
+    if request.method == "POST":
+        _apply_personal(request, person, "login")
+        return redirect("portal:personal_settings")
+    return render(request, "portal/personal.html", {**_personal_context(person), "via_link": False})
+
+
+def personal_link(request, token):
+    """PD28/PD44: personal, purpose-bound page for a companion without login."""
+    person = personal.read_link_token(token)
+    if person is None:
+        return render(request, "portal/personal_invalid.html", status=400)
+    if request.method == "POST":
+        _apply_personal(request, person, "link")
+        return redirect("portal:personal_link", token=token)
+    return render(request, "portal/personal.html", {**_personal_context(person), "via_link": True})
+
+
+@require_POST
+@person_required
+def send_companion_link(request):
+    companion = request.user.person.companion
+    if companion is None or hasattr(companion, "account"):
+        raise Http404
+    if personal.send_personal_link(request, companion):
+        messages.success(request, _("Der persönliche Link wurde an die Begleitung gesendet."))
+    else:
+        messages.error(request, _("Bitte zuerst eine E-Mail-Adresse für die Begleitung eintragen."))
     return redirect("portal:my_data")

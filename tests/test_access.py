@@ -8,7 +8,7 @@ from apps.guests.models import Person
 
 from .helpers import make_guest
 
-PROTECTED = ["portal:home", "portal:weekend", "portal:invitation", "portal:photos", "portal:my_data"]
+PROTECTED = ["portal:home", "portal:weekend", "portal:invitation", "media:gallery", "portal:my_data"]
 
 
 class AccessTests(TestCase):

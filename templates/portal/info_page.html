@@ -2,4 +2,11 @@
 {% block content %}
 <h1>{{ title|default:section_label }}</h1>
 {% if body %}<div class="card">{{ body|linebreaks }}</div>{% else %}<p class="hint">{% translate "Für dich gibt es hier keine weiteren Informationen." %}</p>{% endif %}
+{% if directory is not None %}
+<h2>{% translate "Wer ist dabei?" %}</h2>
+<p class="hint">{% translate "Hier erscheinen nur Gäste, die zugesagt und der Anzeige zugestimmt haben." %} <a href="{% url 'portal:personal_settings' %}">{% translate "Meine Einstellungen" %}</a></p>
+<div class="card">
+{% for d in directory %}<p><strong>{{ d.name }}</strong>{% if d.phone %} · {{ d.phone }}{% endif %}{% if d.email %} · <a href="mailto:{{ d.email }}">{{ d.email }}</a>{% endif %}</p>{% empty %}<p class="hint">{% translate "Noch niemand." %}</p>{% endfor %}
+</div>
+{% endif %}
 {% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<p><a href="{% url 'media:gallery' %}?tag={{ item.event_day }}">‹ {% translate "Zur Galerie" %}</a></p>
+<div class="media-full">
+{% if item.kind == "video" %}
+  <video controls playsinline preload="none" src="{% url 'media:file' item.pk 'original' %}"></video>
+{% else %}
+  <img src="{% url 'media:file' item.pk 'anzeige' %}" alt="">
+{% endif %}
+</div>
+<p class="hint">
+  {{ item.get_event_day_display }}{% if item.captured_at %} · {% translate "Aufgenommen" %} {{ item.captured_at|date:"d.m.Y H:i" }}{% endif %}
+  {% if item.status != "visible" %} · <span class="badge open">{{ item.get_status_display }}</span>{% endif %}
+</p>
+<p>
+  <a class="btn secondary" href="{% url 'media:file' item.pk 'original' %}?download=1">{% translate "Herunterladen" %}</a>
+  <a class="btn secondary" href="{% url 'media:report' item.pk %}">{% translate "Aufnahme melden" %}</a>
+</p>
+{% if is_owner %}
+<form method="post" action="{% url 'media:change_day' item.pk %}" class="card">{% csrf_token %}
+  <label for="day">{% translate "Eventtag korrigieren" %}</label>
+  <select id="day" name="event_day">{% for v, l in days %}<option value="{{ v }}" {% if v == item.event_day %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <button class="btn secondary" type="submit">{% translate "Speichern" %}</button>
+</form>
+{% endif %}
+{% endblock %}

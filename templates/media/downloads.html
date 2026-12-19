@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Alles herunterladen" %}</h1>
+<p>{% translate "Die Galerie wird je Tag in Pakete (ZIP) aufgeteilt. Zusammen enthalten sie alle aktuell sichtbaren Fotos und Videos. Ein Paket wird nur neu erstellt, wenn sich sein Inhalt geändert hat." %}</p>
+{% for row in rows %}
+<section class="card">
+  <h2>{{ row.label }} <span class="badge">{% blocktranslate count n=row.count %}{{ n }} Datei{% plural %}{{ n }} Dateien{% endblocktranslate %}</span></h2>
+  {% if row.packages %}
+  <ul>
+    {% for p in row.packages %}
+    <li>{% blocktranslate with n=p.part c=p.item_ids|length %}Teil {{ n }} ({{ c }} Dateien){% endblocktranslate %}:
+      {% if p.status == "ready" %}<a href="{% url 'media:package_file' p.pk %}">{% translate "Herunterladen" %}</a> · {{ p.size|filesizeformat }} · {{ p.built_at|date:"d.m.Y H:i" }}
+      {% else %}<span class="badge {% if p.status == 'failed' %}open{% endif %}">{{ p.get_status_display }}</span>{% if p.status == "failed" %} {% translate "Bitte erneut anfordern." %}{% endif %}{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  <form method="post">{% csrf_token %}<input type="hidden" name="day" value="{{ row.day }}">
+    <button class="btn secondary" type="submit">{% if row.packages %}{% translate "Aktualisieren" %}{% else %}{% translate "Pakete anfordern" %}{% endif %}</button>
+  </form>
+</section>
+{% empty %}
+<p class="card">{% translate "Noch keine Dateien vorhanden." %}</p>
+{% endfor %}
+{% endblock %}

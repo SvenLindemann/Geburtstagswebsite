@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 22:26+0100\n"
+"POT-Creation-Date: 2026-12-19 22:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -55,6 +55,7 @@ msgstr ""
 
 #: apps/accounts/forms.py:10 apps/accounts/forms.py:19
 #: apps/accounts/forms.py:44 apps/guests/forms.py:20
+#: apps/messaging/models.py:16
 msgid "E-Mail"
 msgstr "Email"
 
@@ -67,7 +68,7 @@ msgid "Nachname"
 msgstr "Last name"
 
 #: apps/accounts/forms.py:20 apps/accounts/models.py:54 apps/guests/forms.py:22
-#: apps/guests/models.py:83
+#: apps/guests/models.py:83 apps/messaging/models.py:60
 msgid "Sprache"
 msgstr "Language"
 
@@ -92,7 +93,7 @@ msgid "Freigeschaltet"
 msgstr ""
 
 #: apps/accounts/models.py:44 apps/guests/models.py:218
-#: apps/lodging/models.py:366
+#: apps/guests/models.py:286 apps/lodging/models.py:366
 msgid "Abgelehnt"
 msgstr "Declined"
 
@@ -137,7 +138,7 @@ msgstr ""
 msgid "Prüfhinweis"
 msgstr ""
 
-#: apps/accounts/models.py:71
+#: apps/accounts/models.py:71 apps/messaging/models.py:97
 msgid "Zugeordnete Person"
 msgstr ""
 
@@ -218,11 +219,13 @@ msgstr ""
 msgid "Bild (EN)"
 msgstr ""
 
-#: apps/content/models.py:51
+#: apps/content/models.py:51 apps/guests/models.py:255
+#: apps/messaging/models.py:30
 msgid "Text (DE)"
 msgstr ""
 
-#: apps/content/models.py:52
+#: apps/content/models.py:52 apps/guests/models.py:256
+#: apps/messaging/models.py:32
 msgid "Text (EN)"
 msgstr ""
 
@@ -253,7 +256,8 @@ msgstr "Getting there"
 msgid "Organisatorisches"
 msgstr "Practical information"
 
-#: apps/content/models.py:72
+#: apps/content/models.py:72 apps/guests/models.py:253
+#: apps/guests/models.py:290 apps/media/models.py:160
 msgid "Bereich"
 msgstr ""
 
@@ -274,7 +278,7 @@ msgid "Infoseiten"
 msgstr ""
 
 #: apps/guests/admin.py:34 apps/guests/models.py:160
-#: templates/portal/my_data.html:25
+#: templates/portal/my_data.html:37
 msgid "Begleitperson"
 msgstr "Plus-one"
 
@@ -290,9 +294,12 @@ msgstr "Food"
 msgid "Anschrift (nur bei Übernachtung)"
 msgstr ""
 
-#: apps/guests/admin.py:62 apps/guests/models.py:230 apps/lodging/models.py:119
-#: apps/lodging/models.py:259 apps/lodging/models.py:284
-#: apps/lodging/models.py:325 templates/portal/my_data.html:7
+#: apps/guests/admin.py:62 apps/guests/models.py:230 apps/guests/models.py:291
+#: apps/lodging/models.py:119 apps/lodging/models.py:259
+#: apps/lodging/models.py:284 apps/lodging/models.py:325
+#: apps/media/models.py:103 apps/media/models.py:132 apps/media/models.py:161
+#: apps/media/models.py:190 apps/messaging/models.py:65
+#: apps/messaging/models.py:99 templates/portal/my_data.html:7
 msgid "Status"
 msgstr "Status"
 
@@ -432,8 +439,10 @@ msgstr "Plus-one's last name"
 msgid "Was soll sich bei deiner Begleitung ändern?"
 msgstr "What should change regarding your plus-one?"
 
-#: apps/guests/models.py:9 apps/guests/models.py:216 apps/lodging/models.py:364
-#: templates/lodging/overview.html:32 templates/lodging/overview.html:83
+#: apps/guests/models.py:9 apps/guests/models.py:216 apps/guests/models.py:284
+#: apps/lodging/models.py:364 apps/media/models.py:125 apps/media/models.py:155
+#: apps/messaging/models.py:87 templates/lodging/overview.html:32
+#: templates/lodging/overview.html:83
 msgid "Offen"
 msgstr "Open"
 
@@ -609,11 +618,12 @@ msgstr ""
 msgid "Erstmals eingereicht am"
 msgstr ""
 
-#: apps/guests/models.py:111
+#: apps/guests/models.py:111 apps/guests/models.py:254
 msgid "Version"
 msgstr ""
 
 #: apps/guests/models.py:112 apps/lodging/models.py:135
+#: apps/messaging/models.py:100
 msgid "Interne Notiz"
 msgstr ""
 
@@ -627,12 +637,14 @@ msgstr ""
 
 #: apps/guests/models.py:121 apps/guests/models.py:221
 #: apps/lodging/models.py:216 apps/lodging/models.py:369
+#: apps/media/models.py:159 apps/messaging/models.py:167
 #: templates/portal/edit_person.html:16 templates/portal/my_data.html:7
 msgid "Person"
 msgstr ""
 
 #: apps/guests/models.py:122 apps/lodging/admin.py:138
 #: apps/lodging/admin.py:260 apps/lodging/models.py:275
+#: apps/messaging/models.py:61
 msgid "Personen"
 msgstr ""
 
@@ -708,6 +720,120 @@ msgstr ""
 msgid "Änderungsanfragen"
 msgstr ""
 
+#: apps/guests/models.py:250
+msgid "Geschützte Galerie"
+msgstr "Protected gallery"
+
+#: apps/guests/models.py:251
+msgid "Öffentliche Gastgeberkanäle (Instagram/Facebook)"
+msgstr "Hosts' public channels (Instagram/Facebook)"
+
+#: apps/guests/models.py:257
+msgid "Benannte Kanäle/Konten"
+msgstr ""
+
+#: apps/guests/models.py:257
+msgid "z. B. Instagram @…, Facebook-Seite …"
+msgstr ""
+
+#: apps/guests/models.py:258
+msgid "Freigegeben/aktiv"
+msgstr ""
+
+#: apps/guests/models.py:264
+msgid "Freigabetext"
+msgstr ""
+
+#: apps/guests/models.py:265
+msgid "Freigabetexte"
+msgstr ""
+
+#: apps/guests/models.py:285
+msgid "Erteilt"
+msgstr "Granted"
+
+#: apps/guests/models.py:287
+msgid "Zurückgenommen"
+msgstr "Withdrawn"
+
+#: apps/guests/models.py:292
+msgid "Textversion"
+msgstr ""
+
+#: apps/guests/models.py:293
+msgid "Geändert am"
+msgstr ""
+
+#: apps/guests/models.py:294 apps/guests/models.py:318
+msgid "Quelle"
+msgstr ""
+
+#: apps/guests/models.py:298 templates/portal/personal.html:8
+msgid "Bildfreigabe"
+msgstr "Image consent"
+
+#: apps/guests/models.py:299 templates/portal/my_data.html:16
+msgid "Bildfreigaben"
+msgstr "Image consents"
+
+#: apps/guests/models.py:313 apps/media/models.py:91
+#: apps/messaging/models.py:168
+msgid "Art"
+msgstr ""
+
+#: apps/guests/models.py:314
+msgid "Vorher"
+msgstr ""
+
+#: apps/guests/models.py:315
+msgid "Nachher"
+msgstr ""
+
+#: apps/guests/models.py:317 apps/messaging/models.py:59
+#: templates/portal/edit_person.html:33
+msgid "Kontakt"
+msgstr "Contact"
+
+#: apps/guests/models.py:318
+msgid "login oder link"
+msgstr ""
+
+#: apps/guests/models.py:319
+msgid "Zeitpunkt"
+msgstr ""
+
+#: apps/guests/models.py:323 apps/guests/models.py:324
+msgid "Freigabe-Protokoll"
+msgstr ""
+
+#: apps/guests/models.py:331
+msgid "Teilnahme im Gästeverzeichnis zeigen"
+msgstr ""
+
+#: apps/guests/models.py:332
+msgid "Telefon im Verzeichnis zeigen"
+msgstr ""
+
+#: apps/guests/models.py:333
+msgid "E-Mail im Verzeichnis zeigen"
+msgstr ""
+
+#: apps/guests/models.py:334
+msgid "Nachrichten per WhatsApp erlaubt"
+msgstr ""
+
+#: apps/guests/models.py:339 apps/guests/models.py:340
+msgid "Persönliche Einstellungen"
+msgstr ""
+
+#: apps/guests/personal.py:55
+msgid "Deine persönlichen Freigaben für die Geburtstagswebsite"
+msgstr "Your personal consents for the birthday website"
+
+#: apps/guests/personal.py:68
+msgid "Der Freigabetext ist noch nicht freigegeben."
+msgstr "The consent text has not been approved yet."
+
 #: apps/guests/services.py:137
 msgid "Bitte Vornamen angeben."
 msgstr "Please enter a first name."
@@ -743,7 +869,9 @@ msgid ""
 msgstr "You declined all events. Do you mean you can't come at all? Then please choose “Unfortunately I can't come”."
 "You declined all events. Do you mean you can't come at all? Then please "
 "choose “Unfortunately I can't come”.You declined all events. Do you mean you "
-"can't come at all? Then please choose “Unfortunately I can't come”."
+"can't come at all? Then please choose “Unfortunately I can't come”.You "
+"declined all events. Do you mean you can't come at all? Then please choose "
+"“Unfortunately I can't come”."
 
 #: apps/guests/services.py:170
 msgid "Bitte Essenspräferenz angeben."
@@ -757,6 +885,7 @@ msgstr "Please describe your dietary preference."
 msgid ""
 "Bitte ausdrücklich angeben, ob Allergien oder Unverträglichkeiten bestehen."
 msgstr "Please state explicitly whether you have any allergies or intolerances."
+"Please state explicitly whether you have any allergies or intolerances."
 "Please state explicitly whether you have any allergies or intolerances."
 "Please state explicitly whether you have any allergies or intolerances."
 
@@ -793,7 +922,7 @@ msgid "Es ist bereits eine Begleitperson eingetragen."
 msgstr "A plus-one has already been added."
 
 #: apps/guests/services.py:390 apps/guests/services.py:428
-#: apps/portal/views.py:252
+#: apps/portal/views.py:258
 msgid "Bitte vollständigen Namen der Begleitperson angeben."
 msgstr "Please enter your plus-one's full name."
 
@@ -1131,7 +1260,7 @@ msgstr ""
 #: apps/lodging/models.py:215 apps/lodging/models.py:230
 #: apps/lodging/models.py:253 apps/lodging/models.py:311
 msgid "Buchung"
-msgstr ""
+msgstr "Booking"
 
 #: apps/lodging/models.py:217
 msgid "Volljährig"
@@ -1181,7 +1310,7 @@ msgstr ""
 msgid "Gemeldet für"
 msgstr ""
 
-#: apps/lodging/models.py:256
+#: apps/lodging/models.py:256 apps/media/models.py:139
 msgid "Gemeldet am"
 msgstr ""
 
@@ -1315,7 +1444,7 @@ msgstr ""
 msgid "Zugestimmt"
 msgstr "Agreed"
 
-#: apps/lodging/models.py:371
+#: apps/lodging/models.py:371 apps/media/models.py:136
 msgid "Entscheidung"
 msgstr ""
 
@@ -1337,7 +1466,8 @@ msgid ""
 "Mitbewohner werden um Zustimmung gebeten."
 msgstr "Your request is saved and the room is provisionally reserved. All roommates will be asked to agree."
 "Your request is saved and the room is provisionally reserved. All roommates "
-"will be asked to agree."
+"will be asked to agree.Your request is saved and the room is provisionally "
+"reserved. All roommates will be asked to agree."
 
 #: apps/lodging/views.py:118
 msgid "Bitte gültige Daten angeben."
@@ -1357,63 +1487,597 @@ msgid ""
 "Prüfung."
 msgstr "Thanks! We'll check the payment with the hotel. Until then it is marked as being checked."
 "Thanks! We'll check the payment with the hotel. Until then it is marked as "
-"being checked."
+"being checked.Thanks! We'll check the payment with the hotel. Until then it "
+"is marked as being checked."
 
-#: apps/portal/views.py:42
+#: apps/media/models.py:20
+msgid "Hashtag"
+msgstr ""
+
+#: apps/media/models.py:20
+msgid "z. B. #LenaSven100 – leer = keine Anzeige"
+msgstr ""
+
+#: apps/media/models.py:21
+msgid "Hinweis zum Hashtag (DE)"
+msgstr ""
+
+#: apps/media/models.py:22
+msgid "Hinweis zum Hashtag (EN)"
+msgstr ""
+
+#: apps/media/models.py:23
+msgid "Gäste-Uploads möglich"
+msgstr ""
+
+#: apps/media/models.py:25
+msgid "Ende Gästezugang"
+msgstr ""
+
+#: apps/media/models.py:25
+msgid "F09: danach kein Zugriff mehr, auch nicht über alte Links."
+msgstr ""
+
+#: apps/media/models.py:27
+msgid "Maximale Paketgröße (MB)"
+msgstr ""
+
+#: apps/media/models.py:30 apps/media/models.py:31 apps/media/models.py:34
+msgid "Galerie-Einstellungen"
+msgstr ""
+
+#: apps/media/models.py:43
+msgid "Freitag"
+msgstr "Friday"
+
+#: apps/media/models.py:44
+msgid "Samstag"
+msgstr "Saturday"
+
+#: apps/media/models.py:45
+msgid "Sonntag"
+msgstr "Sunday"
+
+#: apps/media/models.py:46
+msgid "Sonstige"
+msgstr "Other"
+
+#: apps/media/models.py:53
+msgid "Bestätigter Text"
+msgstr ""
+
+#: apps/media/models.py:54
+msgid "Bestätigt am"
+msgstr ""
+
+#: apps/media/models.py:57
+msgid "Upload-Satz"
+msgstr ""
+
+#: apps/media/models.py:58
+msgid "Upload-Sätze"
+msgstr ""
+
+#: apps/media/models.py:78
+msgid "Foto"
+msgstr "Photo"
+
+#: apps/media/models.py:79
+msgid "Video"
+msgstr "Video"
+
+#: apps/media/models.py:82
+msgid "Sichtbar"
+msgstr "Visible"
+
+#: apps/media/models.py:83
+msgid "Vorübergehend ausgeblendet"
+msgstr "Temporarily hidden"
+
+#: apps/media/models.py:84
+msgid "Gelöscht"
+msgstr "Deleted"
+
+#: apps/media/models.py:89
+msgid "Hochgeladen von"
+msgstr ""
+
+#: apps/media/models.py:93
+msgid "Datei"
+msgstr ""
+
+#: apps/media/models.py:94
+msgid "Vorschau"
+msgstr ""
+
+#: apps/media/models.py:95
+msgid "Mobile Größe"
+msgstr ""
+
+#: apps/media/models.py:96
+msgid "Originalname"
+msgstr ""
+
+#: apps/media/models.py:97
+msgid "Dateityp"
+msgstr ""
+
+#: apps/media/models.py:98
+msgid "Größe (Bytes)"
+msgstr ""
+
+#: apps/media/models.py:100
+msgid "Dauer (s)"
+msgstr ""
+
+#: apps/media/models.py:101
+msgid "Aufnahmezeitpunkt"
+msgstr ""
+
+#: apps/media/models.py:102 apps/media/models.py:186
+#: templates/media/upload.html:22
+msgid "Eventtag"
+msgstr "Event day"
+
+#: apps/media/models.py:104
+msgid "Grund/Notiz"
+msgstr ""
+
+#: apps/media/models.py:105
+msgid "Hochgeladen am"
+msgstr ""
+
+#: apps/media/models.py:109
+msgid "Foto/Video"
+msgstr ""
+
+#: apps/media/models.py:110 templates/media/gallery.html:3
+msgid "Fotos & Videos"
+msgstr "Photos & videos"
+
+#: apps/media/models.py:126 apps/media/models.py:156
+#: apps/messaging/models.py:51
+msgid "In Bearbeitung"
+msgstr "In progress"
+
+#: apps/media/models.py:127 apps/media/models.py:157
+#: apps/messaging/models.py:88
+msgid "Erledigt"
+msgstr "Done"
+
+#: apps/media/models.py:129
+msgid "Aufnahme"
+msgstr ""
+
+#: apps/media/models.py:130
+msgid "Gemeldet von"
+msgstr ""
+
+#: apps/media/models.py:131 apps/messaging/models.py:170
+#: templates/media/report.html:7
+msgid "Grund"
+msgstr "Reason"
+
+#: apps/media/models.py:134 apps/messaging/models.py:98
+msgid "Bearbeiter"
+msgstr ""
+
+#: apps/media/models.py:137
+msgid "Rückmeldung an meldende Person"
+msgstr ""
+
+#: apps/media/models.py:144
+msgid "Medienmeldung"
+msgstr ""
+
+#: apps/media/models.py:145
+msgid "Medienmeldungen"
+msgstr ""
+
+#: apps/media/models.py:163
+msgid "Bearbeitung"
+msgstr ""
+
+#: apps/media/models.py:163
+msgid "Welche Aufnahmen wurden geprüft/ausgeblendet/gelöscht?"
+msgstr ""
+
+#: apps/media/models.py:164
+msgid "Eröffnet am"
+msgstr ""
+
+#: apps/media/models.py:165
+msgid "Erledigt am"
+msgstr ""
+
+#: apps/media/models.py:169
+msgid "Rücknahme-Vorgang"
+msgstr ""
+
+#: apps/media/models.py:170
+msgid "Rücknahme-Vorgänge"
+msgstr ""
+
+#: apps/media/models.py:180
+msgid "Angefordert"
+msgstr "Requested"
+
+#: apps/media/models.py:181
+msgid "Wird erstellt"
+msgstr "Being prepared"
+
+#: apps/media/models.py:182
+msgid "Bereit"
+msgstr "Ready"
+
+#: apps/media/models.py:183 apps/messaging/models.py:66
+msgid "Fehler"
+msgstr "Error"
+
+#: apps/media/models.py:184
+msgid "Veraltet"
+msgstr "Outdated"
+
+#: apps/media/models.py:187
+msgid "Teil"
+msgstr ""
+
+#: apps/media/models.py:192
+msgid "Größe"
+msgstr ""
+
+#: apps/media/models.py:199
+msgid "Downloadpaket"
+msgstr ""
+
+#: apps/media/models.py:200
+msgid "Downloadpakete"
+msgstr ""
+
+#: apps/media/services.py:183
+msgid "Das Foto ist größer als 20 MB."
+msgstr "The photo is larger than 20 MB."
+
+#: apps/media/services.py:188
+msgid "Die Datei ist kein gültiges Foto oder beschädigt."
+msgstr "The file is not a valid photo or is damaged."
+
+#: apps/media/services.py:191
+msgid "Dieses Bildformat wird nicht unterstützt (JPEG, PNG, HEIC, WebP)."
+msgstr "This image format is not supported (JPEG, PNG, HEIC, WebP)."
+
+#: apps/media/services.py:227
+msgid "Das Video ist größer als 200 MB."
+msgstr "The video is larger than 200 MB."
+
+#: apps/media/services.py:231
+msgid "Das Video konnte nicht gelesen werden (unterstützt: MP4, MOV)."
+msgstr "The video could not be read (supported: MP4, MOV)."
+
+#: apps/media/services.py:233
+msgid "Das Video ist länger als zwei Minuten."
+msgstr "The video is longer than two minutes."
+
+#: apps/media/services.py:256
+msgid "Bitte zuerst die Bestätigung zum Hochladen abgeben."
+msgstr "Please confirm the upload notice first."
+
+#: apps/media/services.py:328
+msgid "Rückmeldung zu deiner Meldung"
+msgstr "Response to your report"
+
+#: apps/media/views.py:142 apps/media/views.py:173
+msgid "Uploads sind derzeit nicht möglich."
+msgstr "Uploads are currently not possible."
+
+#: apps/media/views.py:153
+msgid "Bitte bestätige zuerst, dass du die Dateien bereitstellen darfst."
+msgstr "Please first confirm that you are allowed to share these files."
+
+#: apps/media/views.py:177
+msgid "Keine Datei empfangen."
+msgstr "No file received."
+
+#: apps/media/views.py:198
+msgid "Eventtag geändert."
+msgstr "Event day changed."
+
+#: apps/media/views.py:210
+msgid "Bitte einen Grund angeben."
+msgstr "Please give a reason."
+
+#: apps/media/views.py:213
+msgid "Danke. Deine Meldung wurde an Lena & Sven weitergegeben."
+msgstr "Thank you. Your report has been passed on to Lena & Sven."
+
+#: apps/media/views.py:224
+msgid "Die Pakete werden vorbereitet. Das kann einige Minuten dauern."
+msgstr "The packages are being prepared. This can take a few minutes."
+
+#: apps/media/views.py:244
+msgid "Dieses Paket ist nicht mehr aktuell. Bitte neu anfordern."
+msgstr "This package is out of date. Please request it again."
+
+#: apps/messaging/models.py:17
+msgid "WhatsApp"
+msgstr ""
+
+#: apps/messaging/models.py:22
+msgid "Einzel-/Rundnachricht"
+msgstr ""
+
+#: apps/messaging/models.py:23
+msgid "News-Versand"
+msgstr ""
+
+#: apps/messaging/models.py:24
+msgid "Datenerinnerung"
+msgstr ""
+
+#: apps/messaging/models.py:25
+msgid "Zahlungserinnerung"
+msgstr ""
+
+#: apps/messaging/models.py:27
+msgid "Anlass"
+msgstr ""
+
+#: apps/messaging/models.py:28 apps/messaging/models.py:58
+#: apps/messaging/models.py:90
+msgid "Kanal"
+msgstr ""
+
+#: apps/messaging/models.py:29
+msgid "Betreff (DE)"
+msgstr ""
+
+#: apps/messaging/models.py:31
+msgid "Betreff (EN)"
+msgstr ""
+
+#: apps/messaging/models.py:34
+msgid "Erstellt am"
+msgstr ""
+
+#: apps/messaging/models.py:35
+msgid "Hinweis"
+msgstr ""
+
+#: apps/messaging/models.py:39
+msgid "Nachricht"
+msgstr ""
+
+#: apps/messaging/models.py:40
+msgid "Nachrichten"
+msgstr ""
+
+#: apps/messaging/models.py:50
+msgid "Geplant"
+msgstr ""
+
+#: apps/messaging/models.py:52
+msgid "Gesendet"
+msgstr ""
+
+#: apps/messaging/models.py:53
+msgid "Zugestellt"
+msgstr ""
+
+#: apps/messaging/models.py:54 templates/media/upload.html:31
+msgid "Fehlgeschlagen"
+msgstr "Failed"
+
+#: apps/messaging/models.py:55
+msgid "Nicht mehr nötig"
+msgstr ""
+
+#: apps/messaging/models.py:62 apps/messaging/models.py:92
+msgid "Betreff"
+msgstr ""
+
+#: apps/messaging/models.py:63 apps/messaging/models.py:93
+msgid "Text"
+msgstr ""
+
+#: apps/messaging/models.py:71
+msgid "Gesendet am"
+msgstr ""
+
+#: apps/messaging/models.py:72
+msgid "Aktualisiert"
+msgstr ""
+
+#: apps/messaging/models.py:76
+msgid "Zustellung"
+msgstr ""
+
+#: apps/messaging/models.py:77
+msgid "Zustellungen"
+msgstr ""
+
+#: apps/messaging/models.py:91
+msgid "Absender"
+msgstr ""
+
+#: apps/messaging/models.py:95
+msgid "Antwort auf"
+msgstr ""
+
+#: apps/messaging/models.py:96
+msgid "Mögliche Personen"
+msgstr ""
+
+#: apps/messaging/models.py:101
+msgid "Empfangen am"
+msgstr ""
+
+#: apps/messaging/models.py:105
+msgid "Eingang"
+msgstr ""
+
+#: apps/messaging/models.py:106
+msgid "Eingangspostfach"
+msgstr ""
+
+#: apps/messaging/models.py:123
+msgid "Datenerinnerungen aktiv"
+msgstr ""
+
+#: apps/messaging/models.py:124
+msgid "Rückmeldefrist"
+msgstr ""
+
+#: apps/messaging/models.py:125
+msgid "Datenerinnerungen enden"
+msgstr ""
+
+#: apps/messaging/models.py:126
+msgid "Versandzeit (Europe/Vienna)"
+msgstr ""
+
+#: apps/messaging/models.py:127
+msgid "Primärer Kanal"
+msgstr ""
+
+#: apps/messaging/models.py:129
+msgid "Einleitung Datenerinnerung (DE)"
+msgstr ""
+
+#: apps/messaging/models.py:133
+msgid "Einleitung Datenerinnerung (EN)"
+msgstr ""
+
+#: apps/messaging/models.py:136
+msgid "Zahlungserinnerungen aktiv"
+msgstr ""
+
+#: apps/messaging/models.py:137
+msgid "Prüfzeit nach gemeldeter Zahlung (Tage)"
+msgstr ""
+
+#: apps/messaging/models.py:139
+msgid "Einleitung Zahlungserinnerung (DE)"
+msgstr ""
+
+#: apps/messaging/models.py:143
+msgid "Einleitung Zahlungserinnerung (EN)"
+msgstr ""
+
+#: apps/messaging/models.py:148 apps/messaging/models.py:149
+#: apps/messaging/models.py:152
+msgid "Erinnerungs-Einstellungen"
+msgstr ""
+
+#: apps/messaging/models.py:164
+msgid "Datenerinnerungen"
+msgstr ""
+
+#: apps/messaging/models.py:165
+msgid "Zahlungserinnerungen"
+msgstr ""
+
+#: apps/messaging/models.py:169
+msgid "Pausiert bis einschließlich"
+msgstr ""
+
+#: apps/messaging/models.py:169
+msgid "leer = bis auf Weiteres"
+msgstr ""
+
+#: apps/messaging/models.py:175
+msgid "Erinnerungspause"
+msgstr ""
+
+#: apps/messaging/models.py:176
+msgid "Erinnerungspausen"
+msgstr ""
+
+#: apps/messaging/reminders.py:100
+msgid "Bitte ergänze die Angaben hier (Anmeldung erforderlich):"
+msgstr "Please complete your details here (login required):"
+
+#: apps/messaging/reminders.py:105
+msgid "Erinnerung: Angaben zur Geburtstagsfeier"
+msgstr "Reminder: details for the birthday celebration"
+
+#: apps/messaging/reminders.py:180
+msgid "Details und „Zahlung gemeldet“ findest du hier:"
+msgstr "Details and “Payment made” can be found here:"
+
+#: apps/messaging/reminders.py:181
+msgid "Erinnerung: offener Betrag für Zusatznächte"
+msgstr "Reminder: open amount for extra nights"
+
+#: apps/portal/views.py:47
 msgid "Diesem Konto ist keine Gastperson zugeordnet."
 msgstr "No guest is linked to this account."
 
-#: apps/portal/views.py:194
+#: apps/portal/views.py:200
 msgid "Entwurf gespeichert. Du kannst später weitermachen."
 msgstr "Draft saved. You can continue later."
 
-#: apps/portal/views.py:202
+#: apps/portal/views.py:208
 msgid ""
 "Die Angaben wurden zwischenzeitlich geändert. Bitte prüfe den aktuellen "
 "Stand und speichere erneut."
 msgstr "The details were changed in the meantime. Please check the current version and save again."
 "The details were changed in the meantime. Please check the current version "
 "and save again.The details were changed in the meantime. Please check the "
-"current version and save again."
+"current version and save again.The details were changed in the meantime. "
+"Please check the current version and save again."
 
-#: apps/portal/views.py:214
+#: apps/portal/views.py:220
 msgid "Vielen Dank! Deine Angaben sind eingereicht."
 msgstr "Thank you! Your details have been submitted."
 
-#: apps/portal/views.py:218
+#: apps/portal/views.py:224
 msgid ""
 "Deine Änderung wurde an Lena & Sven zur Freigabe gesendet. Bis dahin gilt "
 "der bisherige Stand."
 msgstr "Your change has been sent to Lena & Sven for approval. Until then, the previous details remain valid."
 "Your change has been sent to Lena & Sven for approval. Until then, the "
 "previous details remain valid.Your change has been sent to Lena & Sven for "
-"approval. Until then, the previous details remain valid."
+"approval. Until then, the previous details remain valid.Your change has been "
+"sent to Lena & Sven for approval. Until then, the previous details remain "
+"valid."
 
-#: apps/portal/views.py:221
+#: apps/portal/views.py:227
 msgid "Deine Änderung ist gespeichert."
 msgstr "Your change has been saved."
 
-#: apps/portal/views.py:223
+#: apps/portal/views.py:229
 msgid "Es gab keine Änderungen."
 msgstr "There were no changes."
 
-#: apps/portal/views.py:248
+#: apps/portal/views.py:254
 msgid "Begleitperson hinzugefügt. Bitte ergänze ihre Angaben."
 msgstr "Plus-one added. Please complete their details."
 
-#: apps/portal/views.py:261
+#: apps/portal/views.py:267
 msgid "Begleitperson entfernt."
 msgstr "Plus-one removed."
 
-#: apps/portal/views.py:273
+#: apps/portal/views.py:279
 msgid "Deine Anfrage wurde an Lena & Sven gesendet."
 msgstr "Your request has been sent to Lena & Sven."
 
-#: config/settings.py:143
+#: apps/portal/views.py:325
+msgid "Deine Einstellungen sind gespeichert."
+msgstr "Your settings have been saved."
+
+#: apps/portal/views.py:355
+msgid "Der persönliche Link wurde an die Begleitung gesendet."
+msgstr "The personal link has been sent to your plus-one."
+
+#: apps/portal/views.py:357
+msgid "Bitte zuerst eine E-Mail-Adresse für die Begleitung eintragen."
+msgstr "Please add an email address for your plus-one first."
+
+#: config/settings.py:145
 msgid "Deutsch"
 msgstr "German"
 
-#: config/settings.py:143
+#: config/settings.py:145
 msgid "English"
 msgstr "English"
 
@@ -1433,7 +2097,9 @@ msgstr "there is already an account for this email address on Lena & Sven's birt
 "there is already an account for this email address on Lena & Sven's birthday "
 "website. If you forgot your password, you can reset it here:there is already "
 "an account for this email address on Lena & Sven's birthday website. If you "
-"forgot your password, you can reset it here:"
+"forgot your password, you can reset it here:there is already an account for "
+"this email address on Lena & Sven's birthday website. If you forgot your "
+"password, you can reset it here:"
 
 #: templates/accounts/email/existing_subject.txt:1
 msgid "Du hast bereits ein Konto"
@@ -1445,7 +2111,8 @@ msgid ""
 "Lena & Sven festlegen:"
 msgstr "use this link to set a new password for Lena & Sven's birthday website:"
 "use this link to set a new password for Lena & Sven's birthday website:use "
-"this link to set a new password for Lena & Sven's birthday website:"
+"this link to set a new password for Lena & Sven's birthday website:use this "
+"link to set a new password for Lena & Sven's birthday website:"
 
 #: templates/accounts/email/reset_body.txt:7
 msgid "Falls du das nicht angefordert hast, kannst du diese E-Mail ignorieren."
@@ -1456,6 +2123,7 @@ msgid "Passwort zurücksetzen"
 msgstr "Reset password"
 
 #: templates/accounts/email/verify_body.txt:1
+#: templates/guests/email/personal_link.txt:1
 #: templates/lodging/email/consent_request.txt:1
 #, python-format
 msgid "Hallo %(name)s,"
@@ -1474,7 +2142,8 @@ msgid ""
 msgstr "The link is valid for 3 days. If you didn't register, you can ignore this email."
 "The link is valid for 3 days. If you didn't register, you can ignore this "
 "email.The link is valid for 3 days. If you didn't register, you can ignore "
-"this email."
+"this email.The link is valid for 3 days. If you didn't register, you can "
+"ignore this email."
 
 #: templates/accounts/email/verify_subject.txt:1
 msgid "Bitte bestätige deine E-Mail-Adresse"
@@ -1506,6 +2175,7 @@ msgstr "Change password"
 
 #: templates/accounts/password_change.html:8
 #: templates/accounts/password_reset_confirm.html:7
+#: templates/media/item.html:23 templates/portal/personal.html:37
 msgid "Speichern"
 msgstr "Save"
 
@@ -1564,7 +2234,9 @@ msgstr "Please register with your name as it appears on the invitation. Once you
 "Please register with your name as it appears on the invitation. Once you "
 "confirm your email address, we will activate your access.Please register "
 "with your name as it appears on the invitation. Once you confirm your email "
-"address, we will activate your access."
+"address, we will activate your access.Please register with your name as it "
+"appears on the invitation. Once you confirm your email address, we will "
+"activate your access."
 
 #: templates/accounts/register.html:10
 msgid "Schon registriert? Anmelden"
@@ -1582,7 +2254,9 @@ msgid ""
 msgstr "We have sent an email to <strong>%(email)s</strong>. Please confirm your address using the link in it."
 "We have sent an email to <strong>%(email)s</strong>. Please confirm your "
 "address using the link in it.We have sent an email to <strong>%(email)s</"
-"strong>. Please confirm your address using the link in it."
+"strong>. Please confirm your address using the link in it.We have sent an "
+"email to <strong>%(email)s</strong>. Please confirm your address using the "
+"link in it."
 
 #: templates/accounts/resend.html:8
 msgid "Senden"
@@ -1604,7 +2278,8 @@ msgid ""
 msgstr "Lena & Sven are reviewing your registration. Once you're approved, you'll see all the details here."
 "Lena & Sven are reviewing your registration. Once you're approved, you'll "
 "see all the details here.Lena & Sven are reviewing your registration. Once "
-"you're approved, you'll see all the details here."
+"you're approved, you'll see all the details here.Lena & Sven are reviewing "
+"your registration. Once you're approved, you'll see all the details here."
 
 #: templates/accounts/status.html:11
 msgid ""
@@ -1613,7 +2288,8 @@ msgid ""
 msgstr "This account does not have access. If you have questions, please contact Lena & Sven directly."
 "This account does not have access. If you have questions, please contact "
 "Lena & Sven directly.This account does not have access. If you have "
-"questions, please contact Lena & Sven directly."
+"questions, please contact Lena & Sven directly.This account does not have "
+"access. If you have questions, please contact Lena & Sven directly."
 
 #: templates/accounts/verify_done.html:5
 msgid "Danke! Du bist freigeschaltet und kannst dich jetzt anmelden."
@@ -1626,10 +2302,12 @@ msgid ""
 msgstr "Thanks! Lena & Sven will review your registration and approve you. We'll let you know."
 "Thanks! Lena & Sven will review your registration and approve you. We'll let "
 "you know.Thanks! Lena & Sven will review your registration and approve you. "
-"We'll let you know."
+"We'll let you know.Thanks! Lena & Sven will review your registration and "
+"approve you. We'll let you know."
 
 #: templates/accounts/verify_invalid.html:3
 #: templates/lodging/consent_invalid.html:2
+#: templates/portal/personal_invalid.html:2
 msgid "Link ungültig"
 msgstr "Invalid link"
 
@@ -1657,7 +2335,7 @@ msgstr "Home"
 msgid "Das Wochenende"
 msgstr "The weekend"
 
-#: templates/base.html:29 templates/portal/photos.html:3
+#: templates/base.html:29
 msgid "Fotos"
 msgstr "Photos"
 
@@ -1686,6 +2364,24 @@ msgid ""
 msgstr "the change for %(name)s was not accepted. The previous details remain valid."
 "the change for %(name)s was not accepted. The previous details remain valid."
 "the change for %(name)s was not accepted. The previous details remain valid."
+"the change for %(name)s was not accepted. The previous details remain valid."
+
+#: templates/guests/email/personal_link.txt:3
+#, python-format
+msgid ""
+"%(main)s hat dich als Begleitung zur Geburtstagsfeier von Lena & Sven "
+"angemeldet."
+msgstr "%(main)s has registered you as their plus-one for Lena & Sven's birthday celebration."
+
+#: templates/guests/email/personal_link.txt:4
+msgid ""
+"Über diesen persönlichen Link entscheidest nur du selbst über Bildfreigaben, "
+"das Gästeverzeichnis und WhatsApp-Nachrichten:"
+msgstr "With this personal link, only you decide about image consents, the guest directory and WhatsApp messages:"
+
+#: templates/guests/email/personal_link.txt:8
+msgid "Der Link ist 30 Tage gültig und nur für dich bestimmt."
+msgstr "The link is valid for 30 days and meant only for you."
 
 #: templates/lodging/consent.html:3
 msgid "Zusatznächte bestätigen"
@@ -1715,7 +2411,8 @@ msgid ""
 "02.05. übernehmen Lena & Sven."
 msgstr "Extra nights are paid by the room. Lena & Sven cover the nights from 30 April to 2 May."
 "Extra nights are paid by the room. Lena & Sven cover the nights from 30 "
-"April to 2 May."
+"April to 2 May.Extra nights are paid by the room. Lena & Sven cover the "
+"nights from 30 April to 2 May."
 
 #: templates/lodging/consent.html:14
 msgid "Danke, deine Zustimmung ist gespeichert."
@@ -1726,10 +2423,12 @@ msgid "Danke, deine Ablehnung ist gespeichert. Lena & Sven melden sich."
 msgstr "Thanks, your answer has been saved. Lena & Sven will get in touch."
 
 #: templates/lodging/consent.html:17 templates/lodging/overview.html:62
+#: templates/portal/personal.html:15
 msgid "Ich stimme zu"
 msgstr "I agree"
 
 #: templates/lodging/consent.html:18 templates/lodging/overview.html:63
+#: templates/portal/personal.html:16
 msgid "Ich stimme nicht zu"
 msgstr "I don't agree"
 
@@ -1750,7 +2449,8 @@ msgid ""
 "Abreise %(d)s."
 msgstr "extra nights have been requested for your room at %(hotel)s: arrival %(a)s, departure %(d)s."
 "extra nights have been requested for your room at %(hotel)s: arrival %(a)s, "
-"departure %(d)s."
+"departure %(d)s.extra nights have been requested for your room at %(hotel)s: "
+"arrival %(a)s, departure %(d)s."
 
 #: templates/lodging/email/consent_request.txt:4
 #, python-format
@@ -1774,7 +2474,9 @@ msgid ""
 msgstr "the hotel has confirmed your extra nights. Your stay: arrival %(a)s, departure %(d)s. You will find the payment details on the website under “Overnight stay”."
 "the hotel has confirmed your extra nights. Your stay: arrival %(a)s, "
 "departure %(d)s. You will find the payment details on the website under "
-"“Overnight stay”."
+"“Overnight stay”.the hotel has confirmed your extra nights. Your stay: "
+"arrival %(a)s, departure %(d)s. You will find the payment details on the "
+"website under “Overnight stay”."
 
 #: templates/lodging/email/extension_decision.txt:3
 msgid ""
@@ -1782,7 +2484,8 @@ msgid ""
 "bisheriger Aufenthalt bleibt unverändert."
 msgstr "unfortunately your request for extra nights could not be confirmed. Your current stay remains unchanged."
 "unfortunately your request for extra nights could not be confirmed. Your "
-"current stay remains unchanged."
+"current stay remains unchanged.unfortunately your request for extra nights "
+"could not be confirmed. Your current stay remains unchanged."
 
 #: templates/lodging/overview.html:10
 msgid "Vorläufig, noch nicht bestätigt"
@@ -1864,7 +2567,8 @@ msgstr "I've made the transfer"
 #: templates/lodging/overview.html:47
 msgid "Es wurde mehr bezahlt als nötig. Lena & Sven klären die Erstattung."
 msgstr "More than necessary has been paid. Lena & Sven will sort out the refund."
-"More than necessary has been paid. Lena & Sven will sort out the refund."
+"More than necessary has been paid. Lena & Sven will sort out the refund.More "
+"than necessary has been paid. Lena & Sven will sort out the refund."
 
 #: templates/lodging/overview.html:51
 msgid "Zusatznächte"
@@ -1897,7 +2601,8 @@ msgid ""
 "gilt für das ganze Zimmer."
 msgstr "You can add nights directly before or after your stay. The price is for the whole room."
 "You can add nights directly before or after your stay. The price is for the "
-"whole room."
+"whole room.You can add nights directly before or after your stay. The price "
+"is for the whole room."
 
 #: templates/lodging/overview.html:73
 #, python-format
@@ -1918,6 +2623,7 @@ msgid ""
 "es hier."
 msgstr "Lena & Sven are assigning your room. You'll see it here once it's confirmed."
 "Lena & Sven are assigning your room. You'll see it here once it's confirmed."
+"Lena & Sven are assigning your room. You'll see it here once it's confirmed."
 
 #: templates/lodging/overview.html:85
 msgid "Laut deinen Angaben übernachtest du nicht im Hotel."
@@ -1926,6 +2632,178 @@ msgstr "According to your details, you're not staying at the hotel."
 #: templates/lodging/overview.html:87
 msgid "Bitte gib unter „Meine Angaben“ an, ob du übernachten möchtest."
 msgstr "Please tell us under “My details” whether you want to stay overnight."
+
+#: templates/media/closed.html:2
+msgid "Galerie geschlossen"
+msgstr "Gallery closed"
+
+#: templates/media/closed.html:2
+msgid ""
+"Der Gästezugang zur Galerie ist beendet. Danke, dass ihr mit uns gefeiert "
+"habt!"
+msgstr "Guest access to the gallery has ended. Thank you for celebrating with us!"
+
+#: templates/media/downloads.html:3 templates/media/gallery.html:7
+msgid "Alles herunterladen"
+msgstr "Download everything"
+
+#: templates/media/downloads.html:4
+msgid ""
+"Die Galerie wird je Tag in Pakete (ZIP) aufgeteilt. Zusammen enthalten sie "
+"alle aktuell sichtbaren Fotos und Videos. Ein Paket wird nur neu erstellt, "
+"wenn sich sein Inhalt geändert hat."
+msgstr "The gallery is split into packages (ZIP) per day. Together they contain all currently visible photos and videos. A package is only rebuilt when its content has changed."
+
+#: templates/media/downloads.html:7
+#, python-format
+msgid "%(n)s Datei"
+msgid_plural "%(n)s Dateien"
+msgstr[0] "%(n)s file"
+msgstr[1] "%(n)s files"
+
+#: templates/media/downloads.html:11
+#, python-format
+msgid "Teil %(n)s (%(c)s Dateien)"
+msgstr "Part %(n)s (%(c)s files)"
+
+#: templates/media/downloads.html:12 templates/media/item.html:16
+msgid "Herunterladen"
+msgstr "Download"
+
+#: templates/media/downloads.html:13
+msgid "Bitte erneut anfordern."
+msgstr "Please request again."
+
+#: templates/media/downloads.html:19
+msgid "Aktualisieren"
+msgstr "Update"
+
+#: templates/media/downloads.html:19
+msgid "Pakete anfordern"
+msgstr "Request packages"
+
+#: templates/media/downloads.html:23
+msgid "Noch keine Dateien vorhanden."
+msgstr "No files yet."
+
+#: templates/media/gallery.html:4
+msgid ""
+"Der Hashtag ist für eure eigenen Storys. Es gibt keinen automatischen Import "
+"und keine automatische Veröffentlichung der Galerie."
+msgstr "The hashtag is for your own stories. Nothing is imported automatically and the gallery is never published automatically."
+
+#: templates/media/gallery.html:6
+msgid "Fotos/Videos hochladen"
+msgstr "Upload photos/videos"
+
+#: templates/media/gallery.html:10
+msgid "Alle"
+msgstr "All"
+
+#: templates/media/gallery.html:22 templates/portal/edit_person.html:75
+msgid "Zurück"
+msgstr "Back"
+
+#: templates/media/gallery.html:23
+#, python-format
+msgid "Seite %(n)s von %(total)s"
+msgstr "Page %(n)s of %(total)s"
+
+#: templates/media/gallery.html:24
+msgid "Weiter"
+msgstr "Next"
+
+#: templates/media/gallery.html:27
+msgid "Noch keine Fotos oder Videos. Lade gerne die ersten hoch!"
+msgstr "No photos or videos yet. Feel free to upload the first ones!"
+
+#: templates/media/item.html:3 templates/media/upload.html:30
+msgid "Zur Galerie"
+msgstr "Back to gallery"
+
+#: templates/media/item.html:12
+msgid "Aufgenommen"
+msgstr "Taken"
+
+#: templates/media/item.html:17 templates/media/report.html:3
+msgid "Aufnahme melden"
+msgstr "Report this item"
+
+#: templates/media/item.html:21
+msgid "Eventtag korrigieren"
+msgstr "Correct event day"
+
+#: templates/media/report.html:4
+msgid ""
+"Bist du auf dieser Aufnahme und möchtest sie nicht in der Galerie sehen, "
+"oder ist sie aus einem anderen Grund problematisch? Lena & Sven kümmern sich "
+"darum und geben dir Rückmeldung."
+msgstr "Are you in this photo or video and don't want it in the gallery, or is it problematic for another reason? Lena & Sven will take care of it and get back to you."
+
+#: templates/media/report.html:9
+msgid "Meldung senden"
+msgstr "Send report"
+
+#: templates/media/upload.html:3
+msgid "Fotos & Videos hochladen"
+msgstr "Upload photos & videos"
+
+#: templates/media/upload.html:6
+#, python-format
+msgid ""
+"Fotos: JPEG, PNG, HEIC oder WebP, höchstens %(max_photo_mb)s MB je Foto."
+msgstr "Photos: JPEG, PNG, HEIC or WebP, at most %(max_photo_mb)s MB per photo."
+
+#: templates/media/upload.html:7
+#, python-format
+msgid "Videos: MP4 oder MOV, höchstens %(max_video_mb)s MB und zwei Minuten."
+msgstr "Videos: MP4 or MOV, at most %(max_video_mb)s MB and two minutes."
+
+#: templates/media/upload.html:8
+msgid "Standortdaten werden aus Fotos entfernt."
+msgstr "Location data is removed from photos."
+
+#: templates/media/upload.html:9
+msgid ""
+"Bitte nur Aufnahmen hochladen, mit denen die erkennbar abgebildeten Personen "
+"einverstanden sind. Im Zweifel lieber nicht."
+msgstr "Please only upload pictures that the recognisable people in them agree with. If in doubt, leave it out."
+
+#: templates/media/upload.html:15
+msgid "Bestätigen und Dateien auswählen"
+msgstr "Confirm and choose files"
+
+#: templates/media/upload.html:20
+msgid "Dateien auswählen (mehrere möglich)"
+msgstr "Choose files (several possible)"
+
+#: templates/media/upload.html:24
+msgid "Automatisch nach Aufnahmezeit"
+msgstr "Automatically by capture time"
+
+#: templates/media/upload.html:27
+msgid "Hochladen"
+msgstr "Upload"
+
+#: templates/media/upload.html:31
+msgid "Hochgeladen"
+msgstr "Uploaded"
+
+#: templates/media/upload.html:31
+msgid "War bereits hochgeladen"
+msgstr "Already uploaded"
+
+#: templates/media/upload.html:31
+msgid "Erneut versuchen"
+msgstr "Try again"
+
+#: templates/media/upload.html:31
+msgid "Verbindung unterbrochen."
+msgstr "Connection lost."
+
+#: templates/media/upload.html:31
+msgid "Datei ist zu groß."
+msgstr "File is too large."
 
 #: templates/portal/edit_person.html:5
 msgid ""
@@ -1936,7 +2814,9 @@ msgstr "Your details have been submitted. Language and allergy notes take effect
 "immediately. Lena & Sven review other changes; until then the previous "
 "details remain valid.Your details have been submitted. Language and allergy "
 "notes take effect immediately. Lena & Sven review other changes; until then "
-"the previous details remain valid."
+"the previous details remain valid.Your details have been submitted. Language "
+"and allergy notes take effect immediately. Lena & Sven review other changes; "
+"until then the previous details remain valid."
 
 #: templates/portal/edit_person.html:7
 msgid "Eine Änderung wartet auf Freigabe."
@@ -1949,10 +2829,6 @@ msgstr "Showing your saved draft."
 #: templates/portal/edit_person.html:26
 msgid "Bitte für jede Veranstaltung einzeln zu- oder absagen."
 msgstr "Please answer yes or no for each event."
-
-#: templates/portal/edit_person.html:33
-msgid "Kontakt"
-msgstr "Contact"
 
 #: templates/portal/edit_person.html:58
 msgid "Anschrift und Geburtsdatum (nur bei Übernachtung)"
@@ -1969,10 +2845,6 @@ msgstr "Submit"
 #: templates/portal/edit_person.html:74
 msgid "Als Entwurf speichern"
 msgstr "Save as draft"
-
-#: templates/portal/edit_person.html:75
-msgid "Zurück"
-msgstr "Back"
 
 #: templates/portal/home.html:5 templates/portal/landing.html:5
 msgid "100. Geburtstag"
@@ -2030,6 +2902,23 @@ msgstr "Full programme"
 msgid "Für dich gibt es hier keine weiteren Informationen."
 msgstr "There is no further information for you here."
 
+#: templates/portal/info_page.html:6
+msgid "Wer ist dabei?"
+msgstr "Who's coming?"
+
+#: templates/portal/info_page.html:7
+msgid ""
+"Hier erscheinen nur Gäste, die zugesagt und der Anzeige zugestimmt haben."
+msgstr "Only guests who are coming and agreed to be listed appear here."
+
+#: templates/portal/info_page.html:7
+msgid "Meine Einstellungen"
+msgstr "My settings"
+
+#: templates/portal/info_page.html:9
+msgid "Noch niemand."
+msgstr "Nobody yet."
+
 #: templates/portal/invitation.html:5
 msgid "Einladung von Lena und Sven"
 msgstr "Invitation from Lena and Sven"
@@ -2049,7 +2938,8 @@ msgid ""
 msgstr "Programme, locations and all details are visible after logging in and approval."
 "Programme, locations and all details are visible after logging in and "
 "approval.Programme, locations and all details are visible after logging in "
-"and approval."
+"and approval.Programme, locations and all details are visible after logging "
+"in and approval."
 
 #: templates/portal/my_data.html:4
 msgid ""
@@ -2059,7 +2949,9 @@ msgstr "Please tell us for each person whether they are coming and complete the 
 "Please tell us for each person whether they are coming and complete the "
 "details. You can save incomplete details as a draft.Please tell us for each "
 "person whether they are coming and complete the details. You can save "
-"incomplete details as a draft."
+"incomplete details as a draft.Please tell us for each person whether they "
+"are coming and complete the details. You can save incomplete details as a "
+"draft."
 
 #: templates/portal/my_data.html:11
 msgid "Du"
@@ -2077,54 +2969,137 @@ msgstr "Draft saved"
 msgid "Änderung wartet auf Freigabe"
 msgstr "Change awaiting approval"
 
-#: templates/portal/my_data.html:17
+#: templates/portal/my_data.html:18
 msgid "Ansehen / ändern"
 msgstr "View / change"
 
-#: templates/portal/my_data.html:17
+#: templates/portal/my_data.html:18
 msgid "Ausfüllen"
 msgstr "Fill in"
 
+#: templates/portal/my_data.html:25 templates/portal/personal.html:3
+msgid "Persönliche Freigaben"
+msgstr "Personal consents"
+
+#: templates/portal/my_data.html:26
+msgid ""
+"Bildfreigaben, Gästeverzeichnis und WhatsApp entscheidet jede Person selbst."
+msgstr "Everyone decides about image consents, the guest directory and WhatsApp themselves."
+
 #: templates/portal/my_data.html:27
+msgid "Meine Freigaben"
+msgstr "My consents"
+
+#: templates/portal/my_data.html:30
+#, python-format
+msgid "Persönlichen Link an %(n)s senden"
+msgstr "Send personal link to %(n)s"
+
+#: templates/portal/my_data.html:39
 #, python-format
 msgid "Deine Begleitung: <strong>%(name)s</strong>"
 msgstr "Your plus-one: <strong>%(name)s</strong>"
 
-#: templates/portal/my_data.html:30
+#: templates/portal/my_data.html:42
 msgid "Begleitperson entfernen"
 msgstr "Remove plus-one"
 
-#: templates/portal/my_data.html:33
+#: templates/portal/my_data.html:45
 msgid ""
 "Deine Angaben sind bereits eingereicht. Änderungen an der Begleitung prüfen "
 "Lena & Sven."
 msgstr "Your details have already been submitted. Lena & Sven review changes to your plus-one."
 "Your details have already been submitted. Lena & Sven review changes to your "
 "plus-one.Your details have already been submitted. Lena & Sven review "
-"changes to your plus-one."
+"changes to your plus-one.Your details have already been submitted. Lena & "
+"Sven review changes to your plus-one."
 
-#: templates/portal/my_data.html:36
+#: templates/portal/my_data.html:48
 msgid "Anfrage senden"
 msgstr "Send request"
 
-#: templates/portal/my_data.html:40
+#: templates/portal/my_data.html:52
 msgid ""
 "Du kannst genau eine Begleitperson mitbringen. Bitte gib ihren vollständigen "
 "Namen an."
 msgstr "You can bring exactly one plus-one. Please enter their full name."
 
-#: templates/portal/my_data.html:43
+#: templates/portal/my_data.html:55
 msgid "Begleitperson hinzufügen"
 msgstr "Add plus-one"
 
-#: templates/portal/photos.html:4
+#: templates/portal/personal.html:4
+#, python-format
 msgid ""
-"Die Fotogalerie öffnet rechtzeitig vor dem Wochenende. Hier könnt ihr dann "
-"Fotos und Videos ansehen und hochladen."
-msgstr "The photo gallery opens before the weekend. You can then view and upload photos and videos here."
-"The photo gallery opens before the weekend. You can then view and upload "
-"photos and videos here.The photo gallery opens before the weekend. You can "
-"then view and upload photos and videos here."
+"Diese Entscheidungen trifft nur <strong>%(name)s</strong> selbst. Alles ist "
+"freiwillig und hat keinen Einfluss auf die Teilnahme. Du kannst jede "
+"Entscheidung jederzeit ändern."
+msgstr "Only <strong>%(name)s</strong> can make these decisions. Everything is voluntary and has no effect on attending. You can change any decision at any time."
+
+#: templates/portal/personal.html:11
+msgid "Kanäle"
+msgstr "Channels"
+
+#: templates/portal/personal.html:12
+msgid ""
+"Verantwortlich: Lena & Sven. Rücknahme jederzeit hier oder über deinen "
+"persönlichen Link."
+msgstr "Responsible: Lena & Sven. You can withdraw at any time here or via your personal link."
+
+#: templates/portal/personal.html:13
+msgid "Aktueller Stand"
+msgstr "Current status"
+
+#: templates/portal/personal.html:16
+msgid "Ich nehme meine Zustimmung zurück"
+msgstr "I withdraw my consent"
+
+#: templates/portal/personal.html:19
+msgid "Information folgt: Der Text für diese Freigabe wird noch abgestimmt."
+msgstr "Information to follow: the text for this consent is still being finalised."
+
+#: templates/portal/personal.html:24
+msgid "Gästeverzeichnis"
+msgstr "Guest directory"
+
+#: templates/portal/personal.html:26
+msgid ""
+"Andere Gäste sehen dich nur, wenn du zusagst und hier zustimmst. Telefon und "
+"E-Mail erscheinen nur, wenn du sie zusätzlich freigibst."
+msgstr "Other guests only see you if you are coming and agree here. Phone and email only appear if you also allow them."
+
+#: templates/portal/personal.html:27
+msgid "Meine Teilnahme anderen Gästen zeigen"
+msgstr "Show other guests that I'm coming"
+
+#: templates/portal/personal.html:28
+msgid "Meine Telefonnummer zeigen"
+msgstr "Show my phone number"
+
+#: templates/portal/personal.html:29
+msgid "Meine E-Mail-Adresse zeigen"
+msgstr "Show my email address"
+
+#: templates/portal/personal.html:30
+msgid ""
+"Hinweis: Solange deine Teilnahme ausgeblendet ist, werden auch keine "
+"Kontaktdaten angezeigt."
+msgstr "Note: as long as your attendance is hidden, no contact details are shown either."
+
+#: templates/portal/personal.html:34
+msgid "Ich möchte Nachrichten zur Feier auch per WhatsApp bekommen"
+msgstr "I'd also like to receive messages about the celebration via WhatsApp"
+
+#: templates/portal/personal.html:35
+msgid ""
+"Abmeldung jederzeit hier. Ohne Erlaubnis schreiben wir dir nur per E-Mail."
+msgstr "You can unsubscribe here at any time. Without permission we only write to you by email."
+
+#: templates/portal/personal_invalid.html:2
+msgid ""
+"Dieser Link ist ungültig oder abgelaufen. Bitte frag deine Begleitung nach "
+"einem neuen Link. Wenn du ein eigenes Konto hast, melde dich bitte an."
+msgstr "This link is invalid or has expired. Please ask your companion for a new link. If you have your own account, please log in."
 
 #: templates/portal/weekend.html:11
 msgid "Zeit und Ort noch nicht endgültig bestätigt."
@@ -2149,3 +3124,12 @@ msgstr "Meeting point / directions"
 #: templates/portal/weekend.html:24
 msgid "Das Programm folgt in Kürze."
 msgstr "The programme will follow shortly."
+
+#~ msgid ""
+#~ "Die Fotogalerie öffnet rechtzeitig vor dem Wochenende. Hier könnt ihr "
+#~ "dann Fotos und Videos ansehen und hochladen."
+#~ msgstr ""
+#~ "The photo gallery opens before the weekend. You can then view and upload "
+#~ "photos and videos here.The photo gallery opens before the weekend. You "
+#~ "can then view and upload photos and videos here.The photo gallery opens "
+#~ "before the weekend. You can then view and upload photos and videos here."

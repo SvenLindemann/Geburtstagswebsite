@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Persönliche Freigaben" %}</h1>
+<p>{% blocktranslate with name=person.full_name %}Diese Entscheidungen trifft nur <strong>{{ name }}</strong> selbst. Alles ist freiwillig und hat keinen Einfluss auf die Teilnahme. Du kannst jede Entscheidung jederzeit ändern.{% endblocktranslate %}</p>
+<form method="post">{% csrf_token %}
+{% for r in consent_rows %}
+<fieldset>
+  <legend>{% translate "Bildfreigabe" %}: {{ r.label }}</legend>
+  {% if r.available %}
+    {{ r.text|linebreaks }}
+    {% if r.channels %}<p class="hint">{% translate "Kanäle" %}: {{ r.channels }}</p>{% endif %}
+    <p class="hint">{% translate "Verantwortlich: Lena & Sven. Rücknahme jederzeit hier oder über deinen persönlichen Link." %}</p>
+    <p><strong>{% translate "Aktueller Stand" %}:</strong> {{ r.consent.get_status_display }}{% if r.consent.changed_at %} ({{ r.consent.changed_at|date:"d.m.Y H:i" }}){% endif %}</p>
+    <div class="radio-row"><ul>
+      <li><label><input type="radio" name="consent_{{ r.scope }}" value="grant"> {% translate "Ich stimme zu" %}</label></li>
+      <li><label><input type="radio" name="consent_{{ r.scope }}" value="decline"> {% if r.consent.status == "granted" %}{% translate "Ich nehme meine Zustimmung zurück" %}{% else %}{% translate "Ich stimme nicht zu" %}{% endif %}</label></li>
+    </ul></div>
+  {% else %}
+    <p class="hint">{% translate "Information folgt: Der Text für diese Freigabe wird noch abgestimmt." %}</p>
+  {% endif %}
+</fieldset>
+{% endfor %}
+<fieldset>
+  <legend>{% translate "Gästeverzeichnis" %}</legend>
+  <input type="hidden" name="directory_form" value="1">
+  <p class="hint">{% translate "Andere Gäste sehen dich nur, wenn du zusagst und hier zustimmst. Telefon und E-Mail erscheinen nur, wenn du sie zusätzlich freigibst." %}</p>
+  <label><input type="checkbox" name="show_in_directory" {% if ps.show_in_directory %}checked{% endif %}> {% translate "Meine Teilnahme anderen Gästen zeigen" %}</label>
+  <label><input type="checkbox" name="share_phone" {% if ps.share_phone %}checked{% endif %}> {% translate "Meine Telefonnummer zeigen" %}</label>
+  <label><input type="checkbox" name="share_email" {% if ps.share_email %}checked{% endif %}> {% translate "Meine E-Mail-Adresse zeigen" %}</label>
+  {% if not ps.show_in_directory and ps.share_phone or not ps.show_in_directory and ps.share_email %}<p class="hint">{% translate "Hinweis: Solange deine Teilnahme ausgeblendet ist, werden auch keine Kontaktdaten angezeigt." %}</p>{% endif %}
+</fieldset>
+<fieldset>
+  <legend>WhatsApp</legend>
+  <label><input type="checkbox" name="whatsapp_allowed" {% if ps.whatsapp_allowed %}checked{% endif %}> {% translate "Ich möchte Nachrichten zur Feier auch per WhatsApp bekommen" %}</label>
+  <p class="hint">{% translate "Abmeldung jederzeit hier. Ohne Erlaubnis schreiben wir dir nur per E-Mail." %}</p>
+</fieldset>
+<button class="btn gold" type="submit">{% translate "Speichern" %}</button>
+</form>
+{% endblock %}

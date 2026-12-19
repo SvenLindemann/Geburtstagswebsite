@@ -28,8 +28,30 @@ Entscheidungen: H02 nach dem Vorschlag der Prüfung (Einreichung je Person). H05
 Gäste können Zusatznacht-Anfragen nur stellen oder zurückziehen; alle anderen Änderungen
 (Teilstorno, Personenwechsel, andere Daten) machen Lena/Sven/Eventmanager im Adminbereich.
 
-Noch nicht enthalten (Release 3): WhatsApp, Reminder, eigener Login der Begleitperson,
-Bildfreigaben, Medien/Galerie, PDF-Exporte, Kontaktverzeichnis, Fahrzeugerfassung durch Gäste.
+## Stand: Release 3 (Kommunikation, Freigaben, Galerie)
+
+| Bereich | Inhalt | Anforderungen |
+| --- | --- | --- |
+| Persönliche Freigaben | Zwei getrennte Bildfreigaben (Galerie / öffentliche Gastgeberkanäle), zunächst offen, nur mit freigegebenem Text, Rücknahme jederzeit, Protokoll; Begleitungen ohne Login entscheiden selbst über persönlichen Link | B01–B06, PD02, PD28, PD44, TK34 |
+| Kontaktverzeichnis | „Wer ist dabei?“ auf den Gästeinformationen, nur bei Zusage und Opt-in, Telefon/E-Mail getrennt freigebbar | U04, U05, PD25 |
+| WhatsApp-Erlaubnis | Ausdrückliches Opt-in/Abmeldung je Person, mit Kontakt, Zeitpunkt, Herkunft | K03, PD05 |
+| Nachrichten | Einzel- und Rundnachrichten DE/EN mit Empfängervorschau, gemeinsame Kontakte einmal in der Sprache des Hauptgasts, Warteschlange mit Drosselung, Wiederholung, höchstens ein Ersatzkanal, Status je Empfänger, News-Versand optional | K01–K05, K07, K11, PD21, PD22, H06, H08, TK25, TK28, TK30 |
+| Eingangspostfach | Antworten per E-Mail (Brevo Inbound) und WhatsApp, Zuordnung über Kontakt und Gesprächsbezug, mehrdeutige Fälle manuell, Bearbeiter und offen/erledigt | K06, PD24, TK26, TK29 |
+| Erinnerungen | Daten: D–7, D, dann wöchentlich, nur aktuelle Stufe bei spätem Einstieg, Prüfung direkt vor Versand, Ende 30.04.2027 18:00, Pausen je Person. Zahlung: nur bestätigte Zusatznächte mit Restbetrag, Betrag einmal pro Einheit, Prüfzeit nach Gastmeldung mit Wiedervorlage | R01–R08, PD19, PD20, PD43, TK37, TK38 |
+| Galerie | Upload mehrerer Dateien mit Fortschritt je Datei, Rechtebestätigung je Upload-Satz, Prüfung von Typ/Inhalt/Größe/Videolänge, HEIC→JPEG, GPS entfernt, Eventtag getrennt vom Aufnahmezeitpunkt (nach Mitternacht = Vortag), geschützte Auslieferung mit Rechteprüfung bei jedem Abruf, Video-Streaming (Range) | F01–F07, F10, TK20–TK23 |
+| Meldungen & Rücknahmen | „Aufnahme melden“ mit Vorgang, Bearbeiter, Entscheidung, Rückmeldung; Ausblenden/Löschen; Rücknahme einer Bildfreigabe öffnet Bearbeitungsfall (keine Gesichtserkennung, H07) | F11, F13, PD29, TK36 |
+| Downloads & Laufzeit | Pakete je Tag und Größe, Neuaufbau nur bei geändertem Inhalt, veraltete Pakete gesperrt; Gästezugang endet am 02.11.2027 (einstellbar), auch für alte Links | F08, F09, PD30 |
+| Fotograf | Nur Medien und Meldungen, kein Zugriff auf Gästedaten, Nachrichten oder Einstellungen | PD03, V01 |
+
+Entscheidung H06 (19.12.2026, Sven): Eine gemeinsame Nachricht an eine geteilte Adresse/Nummer
+geht in der Sprache des Hauptgasts.
+
+Bewusst noch offen bzw. später: echte WhatsApp-Anbindung braucht die Eventnummer und eine von Meta
+freigegebene Vorlage (H08, bis dahin gehen WhatsApp-Zustellungen einmalig per E-Mail). Die Texte der
+Bildfreigaben und die Instagram-/Facebook-Konten müssen Lena/Sven freigeben (B03), vorher ist keine
+Zustimmung möglich. Medien liegen auf dem Server-Volume statt in einem Objektspeicher (TK19) – für die
+erwartete Menge ausreichend, bei Bedarf auf Hetzner Object Storage umstellbar. Videos werden nicht
+umgewandelt; Standortdaten in Videos bleiben erhalten. PDF-Exporte, Fahrzeugerfassung durch Gäste.
 
 ## Lokal starten
 

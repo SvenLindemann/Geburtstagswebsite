@@ -1,0 +1,10 @@
+{% load i18n %}{% blocktranslate with name=person.first_name %}Hallo {{ name }},{% endblocktranslate %}
+
+{% if main %}{% blocktranslate with main=main.full_name %}{{ main }} hat dich als Begleitung zur Geburtstagsfeier von Lena & Sven angemeldet.{% endblocktranslate %}{% endif %}
+{% translate "Über diesen persönlichen Link entscheidest nur du selbst über Bildfreigaben, das Gästeverzeichnis und WhatsApp-Nachrichten:" %}
+
+{{ url }}
+
+{% translate "Der Link ist 30 Tage gültig und nur für dich bestimmt." %}
+
+Lena & Sven

@@ -2,10 +2,23 @@
 {% block content %}
 <div class="module" style="margin-bottom:20px">
   <h2>Schnellzugriff</h2>
-  <table><tr><td><a href="{% url 'admin_dashboard' %}">Dashboard (Zusagen, offene Freigaben, fehlende Angaben)</a></td></tr>
+  <table>
+  {% if perms.guests.view_person %}
+  <tr><td><a href="{% url 'admin_dashboard' %}">Dashboard (Zusagen, offene Freigaben, fehlende Angaben)</a></td></tr>
   <tr><td><a href="{% url 'admin_export' %}">Listen exportieren (Excel)</a></td></tr>
   <tr><td><a href="{% url 'admin:accounts_user_changelist' %}?access_status__exact=pending">Registrierungen zur Prüfung</a></td></tr>
-  <tr><td><a href="{% url 'admin:guests_changerequest_changelist' %}?status__exact=pending">Offene Änderungsanfragen</a></td></tr></table>
+  <tr><td><a href="{% url 'admin:guests_changerequest_changelist' %}?status__exact=pending">Offene Änderungsanfragen</a></td></tr>
+  {% endif %}
+  {% if perms.messaging.add_message %}
+  <tr><td><a href="{% url 'admin_compose' %}">Nachricht verfassen (E-Mail/WhatsApp)</a></td></tr>
+  <tr><td><a href="{% url 'admin:messaging_inboundmessage_changelist' %}?status__exact=open">Eingangspostfach (offen)</a></td></tr>
+  {% endif %}
+  {% if perms.media.view_mediareport %}
+  <tr><td><a href="{% url 'admin:media_mediareport_changelist' %}?status__exact=open">Offene Medienmeldungen</a></td></tr>
+  <tr><td><a href="{% url 'admin:media_withdrawalcase_changelist' %}?status__exact=open">Offene Rücknahmen von Bildfreigaben</a></td></tr>
+  <tr><td><a href="{% url 'media:upload' %}">Fotos/Videos hochladen</a></td></tr>
+  {% endif %}
+  </table>
 </div>
 {{ block.super }}
 {% endblock %}

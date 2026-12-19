@@ -26,7 +26,7 @@
   <a href="{% url 'portal:info' 'gaesteinfo' %}">{% translate "Gästeinformationen" %}</a>
   <a href="{% url 'lodging:overview' %}">{% translate "Übernachtung" %}</a>
   <a href="{% url 'portal:info' 'anreise' %}">{% translate "Anreise" %}</a>
-  <a href="{% url 'portal:photos' %}">{% translate "Fotos" %}</a>
+  <a href="{% url 'media:gallery' %}">{% translate "Fotos" %}</a>
   <a href="{% url 'portal:info' 'organisatorisches' %}">{% translate "Organisatorisches" %}</a>
   {% if user.person %}<a class="accent" href="{% url 'portal:my_data' %}">{% translate "Meine Angaben" %}</a>{% endif %}
 </nav>

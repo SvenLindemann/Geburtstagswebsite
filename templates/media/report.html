@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Aufnahme melden" %}</h1>
+<p>{% translate "Bist du auf dieser Aufnahme und möchtest sie nicht in der Galerie sehen, oder ist sie aus einem anderen Grund problematisch? Lena & Sven kümmern sich darum und geben dir Rückmeldung." %}</p>
+{% if item.thumbnail %}<p><img src="{% url 'media:file' item.pk 'vorschau' %}" alt="" width="160"></p>{% endif %}
+<form method="post">{% csrf_token %}
+  <label for="reason">{% translate "Grund" %}</label>
+  <textarea id="reason" name="reason" rows="4" required></textarea>
+  <button class="btn gold" type="submit">{% translate "Meldung senden" %}</button>
+</form>
+{% endblock %}

@@ -241,3 +241,100 @@ class ChangeRequest(models.Model):
 
     def __str__(self):
         return f"{self.person} ({self.get_status_display()})"
+
+
+class ConsentText(models.Model):
+    """B03: the wording shown before a decision. Only an approved (active) version can be agreed to."""
+
+    class Scope(models.TextChoices):
+        GALLERY = "gallery", _("Geschützte Galerie")
+        PUBLIC = "public", _("Öffentliche Gastgeberkanäle (Instagram/Facebook)")
+
+    scope = models.CharField(_("Bereich"), max_length=10, choices=Scope.choices)
+    version = models.PositiveIntegerField(_("Version"))
+    text_de = models.TextField(_("Text (DE)"))
+    text_en = models.TextField(_("Text (EN)"), blank=True)
+    channels = models.CharField(_("Benannte Kanäle/Konten"), max_length=255, blank=True, help_text=_("z. B. Instagram @…, Facebook-Seite …"))
+    is_active = models.BooleanField(_("Freigegeben/aktiv"), default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("scope", "version")]
+        ordering = ["scope", "-version"]
+        verbose_name = _("Freigabetext")
+        verbose_name_plural = _("Freigabetexte")
+
+    def __str__(self):
+        return f"{self.get_scope_display()} v{self.version}"
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.is_active:
+            ConsentText.objects.filter(scope=self.scope).exclude(pk=self.pk).update(is_active=False)
+
+    @classmethod
+    def active(cls, scope):
+        return cls.objects.filter(scope=scope, is_active=True).first()
+
+
+class ImageConsent(models.Model):
+    """B01/B02/B06: current personal decision per scope. Never preset, never set on behalf of someone else."""
+
+    class Status(models.TextChoices):
+        OPEN = "open", _("Offen")
+        GRANTED = "granted", _("Erteilt")
+        DECLINED = "declined", _("Abgelehnt")
+        WITHDRAWN = "withdrawn", _("Zurückgenommen")
+
+    person = models.ForeignKey(Person, on_delete=models.CASCADE, related_name="image_consents")
+    scope = models.CharField(_("Bereich"), max_length=10, choices=ConsentText.Scope.choices)
+    status = models.CharField(_("Status"), max_length=10, choices=Status.choices, default=Status.OPEN)
+    text = models.ForeignKey(ConsentText, null=True, blank=True, on_delete=models.PROTECT, verbose_name=_("Textversion"))
+    changed_at = models.DateTimeField(_("Geändert am"), null=True, blank=True)
+    source = models.CharField(_("Quelle"), max_length=20, blank=True)
+
+    class Meta:
+        unique_together = [("person", "scope")]
+        verbose_name = _("Bildfreigabe")
+        verbose_name_plural = _("Bildfreigaben")
+
+    def __str__(self):
+        return f"{self.person} – {self.get_scope_display()}: {self.get_status_display()}"
+
+    @property
+    def is_granted(self):
+        return self.status == self.Status.GRANTED
+
+
+class ConsentEvent(models.Model):
+    """B06: append-only history of personal settings (image consents, directory, WhatsApp permission)."""
+
+    person = models.ForeignKey(Person, on_delete=models.CASCADE, related_name="consent_events")
+    kind = models.CharField(_("Art"), max_length=30)
+    old_value = models.CharField(_("Vorher"), max_length=30, blank=True)
+    new_value = models.CharField(_("Nachher"), max_length=30)
+    text = models.ForeignKey(ConsentText, null=True, blank=True, on_delete=models.PROTECT)
+    contact = models.CharField(_("Kontakt"), max_length=120, blank=True)
+    source = models.CharField(_("Quelle"), max_length=20, help_text=_("login oder link"))
+    at = models.DateTimeField(_("Zeitpunkt"), auto_now_add=True)
+
+    class Meta:
+        ordering = ["-at"]
+        verbose_name = _("Freigabe-Protokoll")
+        verbose_name_plural = _("Freigabe-Protokoll")
+
+
+class PersonalSettings(models.Model):
+    """U04/U05/PD25 directory visibility and K03/PD05 WhatsApp permission – decided by the person personally."""
+
+    person = models.OneToOneField(Person, on_delete=models.CASCADE, related_name="personal")
+    show_in_directory = models.BooleanField(_("Teilnahme im Gästeverzeichnis zeigen"), default=False)
+    share_phone = models.BooleanField(_("Telefon im Verzeichnis zeigen"), default=False)
+    share_email = models.BooleanField(_("E-Mail im Verzeichnis zeigen"), default=False)
+    whatsapp_allowed = models.BooleanField(_("Nachrichten per WhatsApp erlaubt"), default=False)
+    whatsapp_changed_at = models.DateTimeField(null=True, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("Persönliche Einstellungen")
+        verbose_name_plural = _("Persönliche Einstellungen")

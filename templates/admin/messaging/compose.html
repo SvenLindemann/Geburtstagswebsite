@@ -1,0 +1,31 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+{% if not whatsapp_enabled %}<p class="errornote">WhatsApp ist noch nicht eingerichtet (siehe DEPLOYMENT.md). WhatsApp-Zustellungen schlagen fehl und gehen einmalig per E-Mail raus.</p>{% endif %}
+<p>Ist nur eine Sprachfassung ausgefüllt, geht diese an alle. Sind beide ausgefüllt, bekommt jeder Empfänger seine Sprache; gemeinsame Kontakte bekommen eine Nachricht in der Sprache des Hauptgasts.</p>
+<form method="post">{% csrf_token %}
+  <fieldset class="module aligned">
+    {% for field in form %}
+    <div class="form-row">{{ field.errors }}<label>{{ field.label }}</label> {{ field }}</div>
+    {% endfor %}
+    {{ form.non_field_errors }}
+  </fieldset>
+  <div class="submit-row">
+    <input type="submit" name="preview" value="Empfängervorschau">
+    {% if preview %}<input type="submit" class="default" name="send" value="Jetzt senden ({{ preview.rows|length }} Kontakte)">{% endif %}
+  </div>
+</form>
+{% if preview %}
+<h2>Empfängervorschau</h2>
+<table>
+  <thead><tr><th>Kontakt</th><th>Personen</th><th>Sprache</th><th>Hinweis</th></tr></thead>
+  <tbody>
+  {% for r in preview.rows %}
+    <tr><td>{{ r.address }}</td><td>{% for p in r.persons %}{{ p.full_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+      <td>{{ r.text_language|upper }}</td><td>{% if r.blocked %}Keine WhatsApp-Erlaubnis → E-Mail{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if preview.missing %}<h3>Ohne nutzbaren Kontakt</h3><ul>{% for p in preview.missing %}<li>{{ p.full_name }}</li>{% endfor %}</ul>{% endif %}
+{% if excluded %}<h3>Ausgeschlossen</h3><ul>{% for p, why in excluded %}<li>{{ p.full_name }} – {{ why }}</li>{% endfor %}</ul>{% endif %}
+{% endif %}
+{% endblock %}

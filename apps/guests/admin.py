@@ -156,3 +156,52 @@ class GuestDraftAdmin(GuestDataPermissionMixin, admin.ModelAdmin):
 
     def has_change_permission(self, request, obj=None):
         return False
+
+
+# --- Personal decisions (R3): visible to Lena/Sven/Eventmanager, never set on someone's behalf (TK34) ---
+
+from .models import ConsentEvent, ConsentText, ImageConsent, PersonalSettings  # noqa: E402
+
+
+@admin.register(ConsentText)
+class ConsentTextAdmin(admin.ModelAdmin):
+    list_display = ("__str__", "is_active", "channels", "created_at")
+    list_filter = ("scope", "is_active")
+
+    def get_readonly_fields(self, request, obj=None):
+        # B06: a text people already agreed to stays unchanged – publish a new version instead.
+        if obj and ImageConsent.objects.filter(text=obj).exists():
+            return ("scope", "version", "text_de", "text_en", "channels")
+        return ()
+
+
+class _ReadOnly(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(ImageConsent)
+class ImageConsentAdmin(_ReadOnly):
+    list_display = ("person", "scope", "status", "text", "changed_at", "source")
+    list_filter = ("scope", "status")
+    search_fields = ("person__first_name", "person__last_name")
+
+
+@admin.register(PersonalSettings)
+class PersonalSettingsAdmin(_ReadOnly):
+    list_display = ("person", "show_in_directory", "share_phone", "share_email", "whatsapp_allowed", "updated_at")
+    list_filter = ("whatsapp_allowed", "show_in_directory")
+    search_fields = ("person__first_name", "person__last_name")
+
+
+@admin.register(ConsentEvent)
+class ConsentEventAdmin(_ReadOnly):
+    list_display = ("at", "person", "kind", "old_value", "new_value", "source", "contact")
+    list_filter = ("kind", "source")
+    search_fields = ("person__first_name", "person__last_name")

@@ -100,6 +100,28 @@ Im Adminbereich:
    *Kitzbüheler Fassung* stellen.
 5. **News:** erste Neuigkeit veröffentlichen.
 
+## 7a. Nachrichten, Erinnerungen und Galerie (Release 3)
+
+Der Dienst `scheduler` läuft automatisch mit und verschickt Erinnerungen und Nachrichten, auch wenn
+niemand die Website offen hat.
+
+1. **Event-Postfach:** In `.env` `EVENT_REPLY_TO` auf die Event-Adresse setzen. In Brevo unter
+   *Inbound parsing* diese Adresse einrichten und als Webhook
+   `https://eure-domain/hooks/brevo/<BREVO_WEBHOOK_TOKEN>/inbound/` eintragen.
+2. **Zustellstatus E-Mail:** In Brevo unter *Transactional → Webhooks* die Adresse
+   `https://eure-domain/hooks/brevo/<BREVO_WEBHOOK_TOKEN>/events/` mit den Ereignissen
+   *Delivered, Hard bounce, Blocked, Invalid email, Error* anlegen.
+3. **WhatsApp (später):** Eigene Eventnummer in der Meta WhatsApp Business Platform einrichten,
+   eine Vorlage mit genau einer Variable `{{1}}` je Sprache freigeben lassen, dann
+   `WHATSAPP_*` in `.env` eintragen und als Webhook `https://eure-domain/hooks/whatsapp/` mit
+   `WHATSAPP_VERIFY_TOKEN` hinterlegen. Bis dahin gehen WhatsApp-Zustellungen automatisch per E-Mail.
+4. **Erinnerungen:** Im Adminbereich *Erinnerungs-Einstellungen* Frist, Versandzeit und Texte prüfen
+   und erst dann *aktiv* setzen.
+5. **Bildfreigaben:** Unter *Freigabetexte* je Bereich den finalen Text (DE/EN) und die konkreten
+   Instagram-/Facebook-Konten eintragen und *aktiv* setzen. Vorher können Gäste nicht zustimmen.
+6. **Galerie:** Unter *Galerie-Einstellungen* den Hashtag eintragen. Das Ende des Gästezugangs ist
+   auf 02.11.2027, 23:59 voreingestellt.
+
 ## 8. Vor dem Gästestart prüfen
 
 - Testregistrierung mit eigener Zweitadresse: Bestätigungs-E-Mail kommt an (auch Spam-Ordner prüfen).
@@ -113,6 +135,7 @@ Im Adminbereich:
 | --- | --- |
 | Neue Version einspielen | `cd /opt/geburtstag && git pull && docker compose up -d --build` |
 | Logs ansehen | `docker compose logs -f web` |
+| Hintergrundaufgaben ansehen | `docker compose logs -f scheduler` |
 | Sicherungen auflisten | `docker compose exec backup ls -lh /backups` |
 | Sicherung vom Server holen | `docker compose cp backup:/backups ./backups-kopie` und dann per `scp` auf euren Rechner |
 | Wiederherstellen | `./deploy/restore.sh db_<datum>.dump [media_<datum>.tar.gz]` |

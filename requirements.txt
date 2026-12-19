@@ -5,6 +5,7 @@ et_xmlfile==2.0.0
 gunicorn==27.0.1
 openpyxl==3.1.5
 pillow==13.0.0
+pillow-heif==1.9.0
 psycopg==3.3.10
 psycopg-binary==3.3.10
 qrcode==8.3.1

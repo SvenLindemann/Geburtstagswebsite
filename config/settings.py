@@ -51,6 +51,8 @@ INSTALLED_APPS = [
     "apps.guests",
     "apps.content",
     "apps.lodging",
+    "apps.media",
+    "apps.messaging",
     "apps.portal",
 ]
 
@@ -204,3 +206,21 @@ LOGGING = {
     "root": {"handlers": ["console"], "level": env("LOG_LEVEL", "INFO")},
     "loggers": {"axes": {"handlers": ["console"], "level": "WARNING", "propagate": False}},
 }
+
+# Public base URL for links in automatic messages (no request available in background jobs).
+SITE_URL = env("SITE_URL", f"https://{env('DOMAIN')}" if env("DOMAIN", "") else "http://localhost:8000").rstrip("/")
+
+# Messaging (R3, TK25–TK30). Replies to event e-mails go to the event mailbox.
+EVENT_REPLY_TO = env("EVENT_REPLY_TO", "")
+# Webhook secrets: Brevo (delivery events + inbound parsing) and WhatsApp Cloud API (Meta).
+BREVO_WEBHOOK_TOKEN = env("BREVO_WEBHOOK_TOKEN", "")
+WHATSAPP_TOKEN = env("WHATSAPP_TOKEN", "")
+WHATSAPP_PHONE_NUMBER_ID = env("WHATSAPP_PHONE_NUMBER_ID", "")
+WHATSAPP_APP_SECRET = env("WHATSAPP_APP_SECRET", "")
+WHATSAPP_VERIFY_TOKEN = env("WHATSAPP_VERIFY_TOKEN", "")
+WHATSAPP_API_VERSION = env("WHATSAPP_API_VERSION", "v21.0")
+# Approved message template with exactly one body variable {{1}}, per language (WhatsApp requires templates
+# for messages outside the 24-hour customer service window).
+WHATSAPP_TEMPLATE_DE = env("WHATSAPP_TEMPLATE_DE", "")
+WHATSAPP_TEMPLATE_EN = env("WHATSAPP_TEMPLATE_EN", "")
+WHATSAPP_ENABLED = bool(WHATSAPP_TOKEN and WHATSAPP_PHONE_NUMBER_ID)

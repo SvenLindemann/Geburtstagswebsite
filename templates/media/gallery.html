@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Fotos & Videos" %}</h1>
+{% if settings.hashtag %}<p class="card pinned"><span class="hashtag">{{ settings.hashtag }}</span>{% if hashtag_note %}<br>{{ hashtag_note }}{% endif %}<br><span class="hint">{% translate "Der Hashtag ist für eure eigenen Storys. Es gibt keinen automatischen Import und keine automatische Veröffentlichung der Galerie." %}</span></p>{% endif %}
+<p>
+  {% if can_upload %}<a class="btn gold" href="{% url 'media:upload' %}">{% translate "Fotos/Videos hochladen" %}</a>{% endif %}
+  <a class="btn secondary" href="{% url 'media:downloads' %}">{% translate "Alles herunterladen" %}</a>
+</p>
+<nav class="tabs">
+  <a href="?" class="{% if not day %}active{% endif %}">{% translate "Alle" %}</a>
+  {% for value, label in days %}<a href="?tag={{ value }}" class="{% if day == value %}active{% endif %}">{{ label }}</a>{% endfor %}
+</nav>
+{% if page.object_list %}
+<div class="gallery-grid">
+  {% for item in page.object_list %}
+  <a href="{% url 'media:item' item.pk %}" aria-label="{{ item.get_kind_display }}">
+    {% if item.thumbnail %}<img src="{% url 'media:file' item.pk 'vorschau' %}" alt="" loading="lazy" width="240" height="240">{% else %}<span class="play">▶</span>{% endif %}
+  </a>
+  {% endfor %}
+</div>
+<p class="pager">
+  {% if page.has_previous %}<a href="?{% if day %}tag={{ day }}&amp;{% endif %}seite={{ page.previous_page_number }}">‹ {% translate "Zurück" %}</a>{% endif %}
+  {% blocktranslate with n=page.number total=page.paginator.num_pages %}Seite {{ n }} von {{ total }}{% endblocktranslate %}
+  {% if page.has_next %}<a href="?{% if day %}tag={{ day }}&amp;{% endif %}seite={{ page.next_page_number }}">{% translate "Weiter" %} ›</a>{% endif %}
+</p>
+{% else %}
+<p class="card">{% translate "Noch keine Fotos oder Videos. Lade gerne die ersten hoch!" %}</p>
+{% endif %}
+{% endblock %}

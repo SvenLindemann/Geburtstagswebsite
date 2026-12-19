@@ -13,12 +13,24 @@
         {% if row.submitted %}<span class="badge ok">{% translate "Eingereicht" %}</span>{% else %}<span class="badge open">{% translate "Noch nicht eingereicht" %}</span>{% endif %}
         {% if row.has_draft %}<span class="badge">{% translate "Entwurf vorhanden" %}</span>{% endif %}
         {% if row.pending_request %}<span class="badge">{% translate "Änderung wartet auf Freigabe" %}</span>{% endif %}
+        <br><span class="hint">{% translate "Bildfreigaben" %}: {% for c in row.consents %}{{ c.get_scope_display }}: {{ c.get_status_display }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>
       </td>
       <td><a class="btn" href="{% url 'portal:edit_person' row.person.pk %}">{% if row.submitted %}{% translate "Ansehen / ändern" %}{% else %}{% translate "Ausfüllen" %}{% endif %}</a></td>
     </tr>
   {% endfor %}
   </tbody>
 </table>
+
+<section class="card">
+  <h2>{% translate "Persönliche Freigaben" %}</h2>
+  <p>{% translate "Bildfreigaben, Gästeverzeichnis und WhatsApp entscheidet jede Person selbst." %}</p>
+  <a class="btn secondary" href="{% url 'portal:personal_settings' %}">{% translate "Meine Freigaben" %}</a>
+  {% if main.companion and not main.companion.account %}
+    <form method="post" action="{% url 'portal:send_companion_link' %}" style="margin-top:.8rem">{% csrf_token %}
+      <button class="btn secondary" type="submit">{% blocktranslate with n=main.companion.first_name %}Persönlichen Link an {{ n }} senden{% endblocktranslate %}</button>
+    </form>
+  {% endif %}
+</section>
 
 {% if not is_companion %}
 <section class="card">
