@@ -26,5 +26,17 @@
 {% for row in n.per_event %}<tr><td>{{ row.event.title_de }}</td><td>{{ row.yes }}</td><td>{{ row.no }}</td></tr>{% endfor %}
 </table>
 </div>
-<p>Zimmerzahlen (gebucht/benötigt) folgen mit dem Unterkunftsmodul in Release 2.</p>
+<div class="module">
+<h2>Unterkunft</h2>
+<table>
+<tr><th>Offener Übernachtungsbedarf (Personen ohne Zimmer)</th><td><strong>{{ n.open_overnight_need_persons }}</strong></td></tr>
+<tr><th><a href="{% url 'admin:lodging_booking_changelist' %}">Einheiten bestätigt</a></th><td>{{ n.units_confirmed }}</td></tr>
+<tr><th>Einheiten vorläufig reserviert</th><td>{{ n.units_provisional }}</td></tr>
+{% for u in n.units_by_type %}<tr><td>&nbsp;&nbsp;{{ u.label }}</td><td>{{ u.confirmed }} bestätigt / {{ u.provisional }} vorläufig</td></tr>{% endfor %}
+<tr><th><a href="{% url 'admin:lodging_extensionrequest_changelist' %}?status__in=consents,hotel">Offene Zusatznacht-Anfragen</a></th><td>{{ n.extension_open }}{% if n.extension_overdue %} <strong style="color:#b3261e">({{ n.extension_overdue }} Wiedervorlage fällig)</strong>{% endif %}</td></tr>
+<tr><th><a href="{% url 'admin:lodging_paymentreport_changelist' %}?status__exact=reported">Gemeldete Zahlungen zu prüfen</a></th><td>{{ n.payment_reports_open }}</td></tr>
+<tr><th>Einheiten mit offenem Restbetrag</th><td>{{ n.bookings_with_balance }}</td></tr>
+<tr><th>Überzahlungen/Erstattungsfälle</th><td>{{ n.bookings_overpaid }}</td></tr>
+</table>
+</div>
 {% endblock %}

@@ -28,13 +28,17 @@ def _dashboard(request):
 def _export(request):
     _guard(request)
     types = reporting.list_types()
-    defs = reporting.all_columns()
+    hotel_types = reporting.hotel_list_types()
+    defs = {**reporting.all_columns(), **reporting.HOTEL_COLUMNS}
     key = request.GET.get("list") or "guests"
-    if key not in types:
+    if key not in types and key not in hotel_types:
         key = "guests"
     if request.GET.get("download"):
         columns = request.GET.getlist("col")
-        label, header, rows = reporting.build_rows(key, columns)
+        if key in hotel_types:
+            label, header, rows = reporting.build_hotel_rows(key, columns)
+        else:
+            label, header, rows = reporting.build_rows(key, columns)
         wb = Workbook()
         ws = wb.active
         ws.title = label[:31]
@@ -57,11 +61,11 @@ def _export(request):
         )
         response["Content-Disposition"] = f'attachment; filename="{filename}"'
         return response
-    lt = types[key]
+    lt = types.get(key) or hotel_types[key]
     context = {
         **admin.site.each_context(request),
         "title": "Listen exportieren",
-        "types": [(k, v["label"]) for k, v in types.items()],
+        "types": [(k, v["label"]) for k, v in list(types.items()) + list(hotel_types.items())],
         "current": key,
         "columns": [(c, defs[c][0], c in lt["default"]) for c in lt["columns"]],
     }

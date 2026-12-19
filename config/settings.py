@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.guests",
     "apps.content",
+    "apps.lodging",
     "apps.portal",
 ]
 

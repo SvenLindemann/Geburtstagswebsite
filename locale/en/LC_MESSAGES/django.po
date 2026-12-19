@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 22:04+0100\n"
+"POT-Creation-Date: 2026-12-19 22:26+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
 #: apps/accounts/admin.py:47
 msgid "Registrierung"
 msgstr ""
@@ -91,8 +92,9 @@ msgid "Freigeschaltet"
 msgstr ""
 
 #: apps/accounts/models.py:44 apps/guests/models.py:218
+#: apps/lodging/models.py:366
 msgid "Abgelehnt"
-msgstr ""
+msgstr "Declined"
 
 #: apps/accounts/models.py:45
 msgid "Gesperrt"
@@ -119,6 +121,7 @@ msgid "Registrierungsstatus"
 msgstr ""
 
 #: apps/accounts/models.py:59 apps/guests/models.py:234
+#: apps/lodging/models.py:331 apps/lodging/models.py:372
 msgid "Entschieden am"
 msgstr ""
 
@@ -237,11 +240,11 @@ msgid "Gästeinformationen"
 msgstr "Guest information"
 
 #: apps/content/models.py:68 apps/guests/forms.py:34 apps/guests/models.py:99
-#: templates/base.html:27
+#: templates/base.html:27 templates/lodging/overview.html:3
 msgid "Übernachtung"
 msgstr "Overnight stay"
 
-#: apps/content/models.py:69 templates/base.html:28
+#: apps/content/models.py:69 apps/lodging/models.py:122 templates/base.html:28
 #: templates/portal/edit_person.html:50
 msgid "Anreise"
 msgstr "Getting there"
@@ -287,8 +290,9 @@ msgstr "Food"
 msgid "Anschrift (nur bei Übernachtung)"
 msgstr ""
 
-#: apps/guests/admin.py:62 apps/guests/models.py:230
-#: templates/portal/my_data.html:7
+#: apps/guests/admin.py:62 apps/guests/models.py:230 apps/lodging/models.py:119
+#: apps/lodging/models.py:259 apps/lodging/models.py:284
+#: apps/lodging/models.py:325 templates/portal/my_data.html:7
 msgid "Status"
 msgstr "Status"
 
@@ -428,7 +432,8 @@ msgstr "Plus-one's last name"
 msgid "Was soll sich bei deiner Begleitung ändern?"
 msgstr "What should change regarding your plus-one?"
 
-#: apps/guests/models.py:9 apps/guests/models.py:216
+#: apps/guests/models.py:9 apps/guests/models.py:216 apps/lodging/models.py:364
+#: templates/lodging/overview.html:32 templates/lodging/overview.html:83
 msgid "Offen"
 msgstr "Open"
 
@@ -464,9 +469,9 @@ msgstr ""
 msgid "Location"
 msgstr "Location"
 
-#: apps/guests/models.py:27
+#: apps/guests/models.py:27 apps/lodging/models.py:30
 msgid "Adresse"
-msgstr ""
+msgstr "Address"
 
 #: apps/guests/models.py:28
 msgid "Offizielle Website"
@@ -608,7 +613,7 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: apps/guests/models.py:112
+#: apps/guests/models.py:112 apps/lodging/models.py:135
 msgid "Interne Notiz"
 msgstr ""
 
@@ -621,11 +626,13 @@ msgid "Name passt zu einem bestehenden Eintrag (H03)."
 msgstr ""
 
 #: apps/guests/models.py:121 apps/guests/models.py:221
+#: apps/lodging/models.py:216 apps/lodging/models.py:369
 #: templates/portal/edit_person.html:16 templates/portal/my_data.html:7
 msgid "Person"
 msgstr ""
 
-#: apps/guests/models.py:122
+#: apps/guests/models.py:122 apps/lodging/admin.py:138
+#: apps/lodging/admin.py:260 apps/lodging/models.py:275
 msgid "Personen"
 msgstr ""
 
@@ -673,11 +680,11 @@ msgstr ""
 msgid "Ersetzt"
 msgstr ""
 
-#: apps/guests/models.py:223
+#: apps/guests/models.py:223 apps/lodging/models.py:312
 msgid "Angefragt von"
 msgstr ""
 
-#: apps/guests/models.py:225
+#: apps/guests/models.py:225 apps/lodging/models.py:313
 msgid "Angefragt am"
 msgstr ""
 
@@ -734,6 +741,9 @@ msgid ""
 "Du hast alle Veranstaltungen abgesagt. Meinst du eine Gesamtabsage? Dann "
 "wähle bitte „Ich kann leider nicht teilnehmen“."
 msgstr "You declined all events. Do you mean you can't come at all? Then please choose “Unfortunately I can't come”."
+"You declined all events. Do you mean you can't come at all? Then please "
+"choose “Unfortunately I can't come”.You declined all events. Do you mean you "
+"can't come at all? Then please choose “Unfortunately I can't come”."
 
 #: apps/guests/services.py:170
 msgid "Bitte Essenspräferenz angeben."
@@ -747,6 +757,8 @@ msgstr "Please describe your dietary preference."
 msgid ""
 "Bitte ausdrücklich angeben, ob Allergien oder Unverträglichkeiten bestehen."
 msgstr "Please state explicitly whether you have any allergies or intolerances."
+"Please state explicitly whether you have any allergies or intolerances."
+"Please state explicitly whether you have any allergies or intolerances."
 
 #: apps/guests/services.py:180
 msgid "Bitte Allergien/Unverträglichkeiten beschreiben."
@@ -790,6 +802,563 @@ msgid ""
 "Nach der Einreichung bitte eine Änderungsanfrage an Lena & Sven stellen."
 msgstr "After submitting, please send a change request to Lena & Sven."
 
+#: apps/lodging/admin.py:36
+msgid "Bankdaten vollständig"
+msgstr ""
+
+#: apps/lodging/admin.py:47
+msgid "Belegt / frei"
+msgstr ""
+
+#: apps/lodging/admin.py:129
+msgid "Zeitraum"
+msgstr ""
+
+#: apps/lodging/admin.py:130
+msgid "Kosten (pro Einheit)"
+msgstr ""
+
+#: apps/lodging/admin.py:131
+msgid "Intern"
+msgstr ""
+
+#: apps/lodging/admin.py:134 apps/lodging/models.py:50
+#: apps/lodging/models.py:68
+msgid "Hotel"
+msgstr "Hotel"
+
+#: apps/lodging/admin.py:142
+msgid "Restbetrag"
+msgstr ""
+
+#: apps/lodging/admin.py:151
+msgid "Zahlung fällig"
+msgstr ""
+
+#: apps/lodging/admin.py:200 apps/lodging/models.py:378
+msgid "Zustimmungen"
+msgstr "Consents"
+
+#: apps/lodging/admin.py:206
+msgid "Hotel hat bestätigt: verbindlich bestätigen"
+msgstr ""
+
+#: apps/lodging/admin.py:215
+msgid "Ablehnen und Nächte freigeben"
+msgstr ""
+
+#: apps/lodging/extensions.py:54
+msgid "Bitte bestätige die Zusatznächte für dein Zimmer"
+msgstr "Please confirm the extra nights for your room"
+
+#: apps/lodging/extensions.py:70
+#, python-format
+msgid "%(d)s: für diese Nacht gibt es kein Kontingent"
+msgstr "%(d)s: no rooms are available for this night"
+
+#: apps/lodging/extensions.py:72
+#, python-format
+msgid "%(d)s: leider kein freies Zimmer dieser Kategorie"
+msgstr "%(d)s: unfortunately no free room of this category"
+
+#: apps/lodging/extensions.py:82
+msgid "Diese Buchung ist nicht aktiv."
+msgstr "This booking is not active."
+
+#: apps/lodging/extensions.py:85
+msgid ""
+"Nur volljährige Mitbewohner dieser Einheit können Zusatznächte anfragen."
+msgstr "Only adult occupants of this room can request extra nights."
+
+#: apps/lodging/extensions.py:88
+msgid "Für dieses Zimmer gibt es bereits eine offene Anfrage."
+msgstr "There is already an open request for this room."
+
+#: apps/lodging/extensions.py:91
+msgid "Der bisherige Zeitraum muss vollständig enthalten bleiben."
+msgstr "The current stay must remain fully included."
+
+#: apps/lodging/extensions.py:93
+msgid "Bitte mindestens eine zusätzliche Nacht wählen."
+msgstr "Please choose at least one extra night."
+
+#: apps/lodging/extensions.py:95 apps/lodging/models.py:193
+msgid "Abreise muss nach der Anreise liegen."
+msgstr "Departure must be after arrival."
+
+#: apps/lodging/extensions.py:141 templates/lodging/consent.html:23
+msgid "Diese Anfrage ist nicht mehr offen oder das Angebot hat sich geändert."
+msgstr "This request is no longer open or the offer has changed."
+
+#: apps/lodging/extensions.py:160
+msgid "Diese Anfrage ist nicht mehr offen."
+msgstr "This request is no longer open."
+
+#: apps/lodging/extensions.py:162
+msgid "Nur die anfragende Person kann die Anfrage zurückziehen."
+msgstr "Only the person who made the request can withdraw it."
+
+#: apps/lodging/extensions.py:233
+msgid "Deine Zusatznächte sind bestätigt"
+msgstr "Your extra nights are confirmed"
+
+#: apps/lodging/extensions.py:233
+msgid "Deine Anfrage für Zusatznächte"
+msgstr "Your request for extra nights"
+
+#: apps/lodging/forms.py:6 apps/lodging/models.py:314
+msgid "Gewünschte Anreise"
+msgstr "Desired arrival"
+
+#: apps/lodging/forms.py:7 apps/lodging/models.py:315
+msgid "Gewünschte Abreise"
+msgstr "Desired departure"
+
+#: apps/lodging/forms.py:11
+msgid "Überwiesener Betrag (optional)"
+msgstr "Amount transferred (optional)"
+
+#: apps/lodging/forms.py:12
+msgid "Hinweis (optional)"
+msgstr "Note (optional)"
+
+#: apps/lodging/models.py:29
+msgid "Name"
+msgstr ""
+
+#: apps/lodging/models.py:31 templates/lodging/overview.html:21
+#: templates/portal/weekend.html:14
+msgid "Website"
+msgstr "Website"
+
+#: apps/lodging/models.py:32
+msgid "Ansprechpartner/Telefon"
+msgstr ""
+
+#: apps/lodging/models.py:33 templates/lodging/overview.html:22
+msgid "Check-in"
+msgstr "Check-in"
+
+#: apps/lodging/models.py:34 templates/lodging/overview.html:22
+msgid "Check-out"
+msgstr "Check-out"
+
+#: apps/lodging/models.py:35
+msgid "Parkhinweise (DE)"
+msgstr ""
+
+#: apps/lodging/models.py:36
+msgid "Parkhinweise (EN)"
+msgstr ""
+
+#: apps/lodging/models.py:37
+msgid "Stornobedingungen (DE)"
+msgstr ""
+
+#: apps/lodging/models.py:38
+msgid "Stornobedingungen (EN)"
+msgstr ""
+
+#: apps/lodging/models.py:39 templates/lodging/overview.html:37
+msgid "Kontoinhaber"
+msgstr "Account holder"
+
+#: apps/lodging/models.py:40
+msgid "IBAN"
+msgstr "IBAN"
+
+#: apps/lodging/models.py:41
+msgid "BIC"
+msgstr "BIC"
+
+#: apps/lodging/models.py:43
+msgid "Verwendungszweck vom Hotel bestätigt"
+msgstr ""
+
+#: apps/lodging/models.py:45
+msgid ""
+"PD17: Erst dann Buchungsnummer + Gastname als Verwendungszweck anzeigen."
+msgstr ""
+
+#: apps/lodging/models.py:51
+msgid "Hotels"
+msgstr ""
+
+#: apps/lodging/models.py:63
+msgid "Einzelzimmer"
+msgstr "Single room"
+
+#: apps/lodging/models.py:64
+msgid "Doppelzimmer"
+msgstr "Double room"
+
+#: apps/lodging/models.py:65
+msgid "Studio"
+msgstr "Studio"
+
+#: apps/lodging/models.py:66
+msgid "Apartment"
+msgstr "Apartment"
+
+#: apps/lodging/models.py:69 apps/lodging/models.py:94
+#: apps/lodging/models.py:117
+msgid "Kategorie"
+msgstr ""
+
+#: apps/lodging/models.py:70
+msgid "Typ"
+msgstr ""
+
+#: apps/lodging/models.py:71
+msgid "Maximale Belegung"
+msgstr ""
+
+#: apps/lodging/models.py:73
+msgid "Preis je Zusatznacht und Einheit"
+msgstr ""
+
+#: apps/lodging/models.py:78
+msgid "Leer = „auf Anfrage“ (N03). Preis gilt pro Einheit, nicht pro Person."
+msgstr ""
+
+#: apps/lodging/models.py:80
+msgid "Währung"
+msgstr ""
+
+#: apps/lodging/models.py:84
+msgid "Zimmerkategorie"
+msgstr ""
+
+#: apps/lodging/models.py:85
+msgid "Zimmerkategorien"
+msgstr ""
+
+#: apps/lodging/models.py:95
+msgid "Nacht (Anreisedatum)"
+msgstr ""
+
+#: apps/lodging/models.py:96
+msgid "Kontingent (Einheiten)"
+msgstr ""
+
+#: apps/lodging/models.py:101
+msgid "Kontingent je Nacht"
+msgstr ""
+
+#: apps/lodging/models.py:102
+msgid "Kontingente je Nacht"
+msgstr ""
+
+#: apps/lodging/models.py:110
+msgid "Vorläufig reserviert"
+msgstr ""
+
+#: apps/lodging/models.py:111 apps/lodging/models.py:305
+#: templates/lodging/overview.html:10
+msgid "Bestätigt"
+msgstr "Confirmed"
+
+#: apps/lodging/models.py:112
+msgid "Storniert/freigegeben"
+msgstr ""
+
+#: apps/lodging/models.py:116 templates/lodging/overview.html:11
+msgid "Buchungsnummer"
+msgstr "Booking number"
+
+#: apps/lodging/models.py:118
+msgid "Zimmer/Einheit"
+msgstr ""
+
+#: apps/lodging/models.py:118
+msgid "z. B. Zimmernummer, falls bekannt"
+msgstr ""
+
+#: apps/lodging/models.py:120
+msgid "Gastgeberzeitraum ab"
+msgstr ""
+
+#: apps/lodging/models.py:121
+msgid "Gastgeberzeitraum bis"
+msgstr ""
+
+#: apps/lodging/models.py:123
+msgid "Abreise"
+msgstr "Departure"
+
+#: apps/lodging/models.py:125
+msgid "Bestätigter Betrag Zusatznächte"
+msgstr ""
+
+#: apps/lodging/models.py:129
+msgid ""
+"Vom Hotel bestätigter Gesamtbetrag der Einheit (TK17: ändert sich nicht "
+"still mit Preisänderungen)."
+msgstr ""
+
+#: apps/lodging/models.py:131
+msgid "Sonstige Gebühren"
+msgstr ""
+
+#: apps/lodging/models.py:132
+msgid "Gebühren-Hinweis"
+msgstr ""
+
+#: apps/lodging/models.py:133
+msgid "Zusatznächte bestätigt am"
+msgstr ""
+
+#: apps/lodging/models.py:134 templates/lodging/overview.html:24
+msgid "Kostenlos stornierbar bis"
+msgstr "Free cancellation until"
+
+#: apps/lodging/models.py:141
+msgid "Buchung (Unterkunftseinheit)"
+msgstr ""
+
+#: apps/lodging/models.py:142
+msgid "Buchungen (Unterkunftseinheiten)"
+msgstr ""
+
+#: apps/lodging/models.py:195
+msgid "Gastgeberzeitraum ungültig."
+msgstr ""
+
+#: apps/lodging/models.py:198
+msgid "Der Aufenthalt muss den Gastgeberzeitraum vollständig enthalten."
+msgstr ""
+
+#: apps/lodging/models.py:215 apps/lodging/models.py:230
+#: apps/lodging/models.py:253 apps/lodging/models.py:311
+msgid "Buchung"
+msgstr ""
+
+#: apps/lodging/models.py:217
+msgid "Volljährig"
+msgstr ""
+
+#: apps/lodging/models.py:220
+msgid "Belegung"
+msgstr ""
+
+#: apps/lodging/models.py:221
+msgid "Belegungen"
+msgstr ""
+
+#: apps/lodging/models.py:231
+msgid "Betrag"
+msgstr ""
+
+#: apps/lodging/models.py:232
+msgid "Eingang laut Hotel am"
+msgstr ""
+
+#: apps/lodging/models.py:234
+msgid "Gezahlt von"
+msgstr ""
+
+#: apps/lodging/models.py:236 apps/lodging/models.py:332
+msgid "Notiz"
+msgstr ""
+
+#: apps/lodging/models.py:242
+msgid "Bestätigter Zahlungseingang"
+msgstr ""
+
+#: apps/lodging/models.py:243
+msgid "Bestätigte Zahlungseingänge"
+msgstr ""
+
+#: apps/lodging/models.py:250
+msgid "Gemeldet, in Prüfung"
+msgstr ""
+
+#: apps/lodging/models.py:251
+msgid "Geprüft"
+msgstr ""
+
+#: apps/lodging/models.py:254
+msgid "Gemeldet für"
+msgstr ""
+
+#: apps/lodging/models.py:256
+msgid "Gemeldet am"
+msgstr ""
+
+#: apps/lodging/models.py:257
+msgid "Betrag laut Gast"
+msgstr ""
+
+#: apps/lodging/models.py:258
+msgid "Hinweis des Gastes"
+msgstr ""
+
+#: apps/lodging/models.py:263
+msgid "Zahlungsmeldung"
+msgstr ""
+
+#: apps/lodging/models.py:264
+msgid "Zahlungsmeldungen"
+msgstr ""
+
+#: apps/lodging/models.py:271
+msgid "Wunsch"
+msgstr ""
+
+#: apps/lodging/models.py:272
+msgid "Stellplatz bestätigt"
+msgstr ""
+
+#: apps/lodging/models.py:273
+msgid "Nicht verfügbar"
+msgstr ""
+
+#: apps/lodging/models.py:276
+msgid "Kennzeichen"
+msgstr ""
+
+#: apps/lodging/models.py:277
+msgid "Fahrzeug"
+msgstr ""
+
+#: apps/lodging/models.py:279 templates/lodging/overview.html:12
+msgid "Unterkunft"
+msgstr "Accommodation"
+
+#: apps/lodging/models.py:281
+msgid "Parkplatz"
+msgstr ""
+
+#: apps/lodging/models.py:282
+msgid "Von"
+msgstr ""
+
+#: apps/lodging/models.py:283
+msgid "Bis"
+msgstr ""
+
+#: apps/lodging/models.py:287
+msgid "Fahrzeug/Stellplatz"
+msgstr ""
+
+#: apps/lodging/models.py:288
+msgid "Fahrzeuge/Stellplätze"
+msgstr ""
+
+#: apps/lodging/models.py:303
+msgid "Zustimmungen ausstehend"
+msgstr "Waiting for consents"
+
+#: apps/lodging/models.py:304
+msgid "Hotelprüfung"
+msgstr "Being checked with the hotel"
+
+#: apps/lodging/models.py:306
+msgid "Abgelehnt/freigegeben"
+msgstr "Declined"
+
+#: apps/lodging/models.py:307
+msgid "Zurückgezogen"
+msgstr "Withdrawn"
+
+#: apps/lodging/models.py:316 apps/lodging/models.py:370
+msgid "Angebotsversion"
+msgstr ""
+
+#: apps/lodging/models.py:317
+msgid "Preis je Nacht (Einheit)"
+msgstr ""
+
+#: apps/lodging/models.py:319
+msgid "Gesamtpreis Zusatznächte (Einheit)"
+msgstr ""
+
+#: apps/lodging/models.py:320
+msgid ""
+"Leer = auf Anfrage. Eine Änderung erzeugt eine neue Angebotsversion (PD12)."
+msgstr ""
+
+#: apps/lodging/models.py:322
+msgid "Angebotsbedingungen (Leistungen, Gebühren, Storno)"
+msgstr ""
+
+#: apps/lodging/models.py:323 templates/lodging/consent.html:9
+#: templates/lodging/overview.html:57
+msgid "Zimmerwechsel nötig"
+msgstr "Room change required"
+
+#: apps/lodging/models.py:324
+msgid "Details Zimmerwechsel"
+msgstr ""
+
+#: apps/lodging/models.py:327
+msgid "Zuständig"
+msgstr ""
+
+#: apps/lodging/models.py:329
+msgid "Letzte Hotelrückmeldung"
+msgstr ""
+
+#: apps/lodging/models.py:330
+msgid "Wiedervorlage"
+msgstr ""
+
+#: apps/lodging/models.py:336
+msgid "Zusatznacht-Anfrage"
+msgstr ""
+
+#: apps/lodging/models.py:337
+msgid "Zusatznacht-Anfragen"
+msgstr ""
+
+#: apps/lodging/models.py:365
+msgid "Zugestimmt"
+msgstr "Agreed"
+
+#: apps/lodging/models.py:371
+msgid "Entscheidung"
+msgstr ""
+
+#: apps/lodging/models.py:373
+msgid "Über"
+msgstr ""
+
+#: apps/lodging/models.py:373
+msgid "login, link oder anfrage"
+msgstr ""
+
+#: apps/lodging/models.py:377
+msgid "Zustimmung"
+msgstr ""
+
+#: apps/lodging/views.py:113
+msgid ""
+"Deine Anfrage ist gespeichert und das Zimmer vorläufig reserviert. Alle "
+"Mitbewohner werden um Zustimmung gebeten."
+msgstr "Your request is saved and the room is provisionally reserved. All roommates will be asked to agree."
+"Your request is saved and the room is provisionally reserved. All roommates "
+"will be asked to agree."
+
+#: apps/lodging/views.py:118
+msgid "Bitte gültige Daten angeben."
+msgstr "Please enter valid dates."
+
+#: apps/lodging/views.py:129
+msgid "Anfrage zurückgezogen."
+msgstr "Request withdrawn."
+
+#: apps/lodging/views.py:147
+msgid "Danke, deine Entscheidung ist gespeichert."
+msgstr "Thanks, your decision has been saved."
+
+#: apps/lodging/views.py:193
+msgid ""
+"Danke! Wir gleichen die Zahlung mit dem Hotel ab. Bis dahin gilt sie als in "
+"Prüfung."
+msgstr "Thanks! We'll check the payment with the hotel. Until then it is marked as being checked."
+"Thanks! We'll check the payment with the hotel. Until then it is marked as "
+"being checked."
+
 #: apps/portal/views.py:42
 msgid "Diesem Konto ist keine Gastperson zugeordnet."
 msgstr "No guest is linked to this account."
@@ -803,6 +1372,9 @@ msgid ""
 "Die Angaben wurden zwischenzeitlich geändert. Bitte prüfe den aktuellen "
 "Stand und speichere erneut."
 msgstr "The details were changed in the meantime. Please check the current version and save again."
+"The details were changed in the meantime. Please check the current version "
+"and save again.The details were changed in the meantime. Please check the "
+"current version and save again."
 
 #: apps/portal/views.py:214
 msgid "Vielen Dank! Deine Angaben sind eingereicht."
@@ -813,6 +1385,9 @@ msgid ""
 "Deine Änderung wurde an Lena & Sven zur Freigabe gesendet. Bis dahin gilt "
 "der bisherige Stand."
 msgstr "Your change has been sent to Lena & Sven for approval. Until then, the previous details remain valid."
+"Your change has been sent to Lena & Sven for approval. Until then, the "
+"previous details remain valid.Your change has been sent to Lena & Sven for "
+"approval. Until then, the previous details remain valid."
 
 #: apps/portal/views.py:221
 msgid "Deine Änderung ist gespeichert."
@@ -834,17 +1409,18 @@ msgstr "Plus-one removed."
 msgid "Deine Anfrage wurde an Lena & Sven gesendet."
 msgstr "Your request has been sent to Lena & Sven."
 
-#: config/settings.py:140
+#: config/settings.py:143
 msgid "Deutsch"
 msgstr "German"
 
-#: config/settings.py:140
+#: config/settings.py:143
 msgid "English"
 msgstr "English"
 
 #: templates/accounts/email/existing_body.txt:1
 #: templates/accounts/email/reset_body.txt:1
 #: templates/guests/email/change_decision.txt:1
+#: templates/lodging/email/extension_decision.txt:1
 msgid "Hallo,"
 msgstr "Hello,"
 
@@ -854,6 +1430,10 @@ msgid ""
 "Geburtstagswebsite von Lena & Sven. Falls du dein Passwort vergessen hast, "
 "kannst du es hier zurücksetzen:"
 msgstr "there is already an account for this email address on Lena & Sven's birthday website. If you forgot your password, you can reset it here:"
+"there is already an account for this email address on Lena & Sven's birthday "
+"website. If you forgot your password, you can reset it here:there is already "
+"an account for this email address on Lena & Sven's birthday website. If you "
+"forgot your password, you can reset it here:"
 
 #: templates/accounts/email/existing_subject.txt:1
 msgid "Du hast bereits ein Konto"
@@ -864,6 +1444,8 @@ msgid ""
 "über diesen Link kannst du ein neues Passwort für die Geburtstagswebsite von "
 "Lena & Sven festlegen:"
 msgstr "use this link to set a new password for Lena & Sven's birthday website:"
+"use this link to set a new password for Lena & Sven's birthday website:use "
+"this link to set a new password for Lena & Sven's birthday website:"
 
 #: templates/accounts/email/reset_body.txt:7
 msgid "Falls du das nicht angefordert hast, kannst du diese E-Mail ignorieren."
@@ -874,6 +1456,7 @@ msgid "Passwort zurücksetzen"
 msgstr "Reset password"
 
 #: templates/accounts/email/verify_body.txt:1
+#: templates/lodging/email/consent_request.txt:1
 #, python-format
 msgid "Hallo %(name)s,"
 msgstr "Hello %(name)s,"
@@ -889,6 +1472,9 @@ msgid ""
 "Der Link ist 3 Tage gültig. Falls du dich nicht registriert hast, kannst du "
 "diese E-Mail ignorieren."
 msgstr "The link is valid for 3 days. If you didn't register, you can ignore this email."
+"The link is valid for 3 days. If you didn't register, you can ignore this "
+"email.The link is valid for 3 days. If you didn't register, you can ignore "
+"this email."
 
 #: templates/accounts/email/verify_subject.txt:1
 msgid "Bitte bestätige deine E-Mail-Adresse"
@@ -975,6 +1561,10 @@ msgid ""
 "Bitte registriere dich mit deinem Namen, wie er auf der Einladung steht. "
 "Nach Bestätigung deiner E-Mail-Adresse schalten wir dich frei."
 msgstr "Please register with your name as it appears on the invitation. Once you confirm your email address, we will activate your access."
+"Please register with your name as it appears on the invitation. Once you "
+"confirm your email address, we will activate your access.Please register "
+"with your name as it appears on the invitation. Once you confirm your email "
+"address, we will activate your access."
 
 #: templates/accounts/register.html:10
 msgid "Schon registriert? Anmelden"
@@ -990,6 +1580,9 @@ msgid ""
 "Wir haben eine E-Mail an <strong>%(email)s</strong> gesendet. Bitte "
 "bestätige deine Adresse über den Link darin."
 msgstr "We have sent an email to <strong>%(email)s</strong>. Please confirm your address using the link in it."
+"We have sent an email to <strong>%(email)s</strong>. Please confirm your "
+"address using the link in it.We have sent an email to <strong>%(email)s</"
+"strong>. Please confirm your address using the link in it."
 
 #: templates/accounts/resend.html:8
 msgid "Senden"
@@ -1009,12 +1602,18 @@ msgid ""
 "Deine Registrierung wird gerade von Lena & Sven geprüft. Sobald du "
 "freigeschaltet bist, siehst du hier alle Details."
 msgstr "Lena & Sven are reviewing your registration. Once you're approved, you'll see all the details here."
+"Lena & Sven are reviewing your registration. Once you're approved, you'll "
+"see all the details here.Lena & Sven are reviewing your registration. Once "
+"you're approved, you'll see all the details here."
 
 #: templates/accounts/status.html:11
 msgid ""
 "Für dieses Konto ist kein Zugang freigeschaltet. Bei Fragen wende dich bitte "
 "direkt an Lena & Sven."
 msgstr "This account does not have access. If you have questions, please contact Lena & Sven directly."
+"This account does not have access. If you have questions, please contact "
+"Lena & Sven directly.This account does not have access. If you have "
+"questions, please contact Lena & Sven directly."
 
 #: templates/accounts/verify_done.html:5
 msgid "Danke! Du bist freigeschaltet und kannst dich jetzt anmelden."
@@ -1025,8 +1624,12 @@ msgid ""
 "Danke! Lena & Sven prüfen deine Registrierung und schalten dich frei. Du "
 "bekommst Bescheid."
 msgstr "Thanks! Lena & Sven will review your registration and approve you. We'll let you know."
+"Thanks! Lena & Sven will review your registration and approve you. We'll let "
+"you know.Thanks! Lena & Sven will review your registration and approve you. "
+"We'll let you know."
 
 #: templates/accounts/verify_invalid.html:3
+#: templates/lodging/consent_invalid.html:2
 msgid "Link ungültig"
 msgstr "Invalid link"
 
@@ -1081,12 +1684,259 @@ msgid ""
 "die Änderung für %(name)s wurde nicht übernommen. Es gilt weiterhin der "
 "bisherige Stand."
 msgstr "the change for %(name)s was not accepted. The previous details remain valid."
+"the change for %(name)s was not accepted. The previous details remain valid."
+"the change for %(name)s was not accepted. The previous details remain valid."
+
+#: templates/lodging/consent.html:3
+msgid "Zusatznächte bestätigen"
+msgstr "Confirm extra nights"
+
+#: templates/lodging/consent.html:5
+#, python-format
+msgid "Diese Bestätigung gilt nur für <strong>%(name)s</strong>."
+msgstr "This confirmation is only for <strong>%(name)s</strong>."
+
+#: templates/lodging/consent.html:7
+#, python-format
+msgid "Neuer Zeitraum: Anreise %(a)s, Abreise %(d)s."
+msgstr "New dates: arrival %(a)s, departure %(d)s."
+
+#: templates/lodging/consent.html:8
+msgid "Preis für das ganze Zimmer"
+msgstr "Price for the whole room"
+
+#: templates/lodging/consent.html:8 templates/lodging/overview.html:56
+msgid "auf Anfrage"
+msgstr "on request"
+
+#: templates/lodging/consent.html:11
+msgid ""
+"Die Kosten für Zusatznächte trägt das Zimmer. Die Nächte vom 30.04. bis "
+"02.05. übernehmen Lena & Sven."
+msgstr "Extra nights are paid by the room. Lena & Sven cover the nights from 30 April to 2 May."
+"Extra nights are paid by the room. Lena & Sven cover the nights from 30 "
+"April to 2 May."
+
+#: templates/lodging/consent.html:14
+msgid "Danke, deine Zustimmung ist gespeichert."
+msgstr "Thanks, your consent has been saved."
+
+#: templates/lodging/consent.html:14
+msgid "Danke, deine Ablehnung ist gespeichert. Lena & Sven melden sich."
+msgstr "Thanks, your answer has been saved. Lena & Sven will get in touch."
+
+#: templates/lodging/consent.html:17 templates/lodging/overview.html:62
+msgid "Ich stimme zu"
+msgstr "I agree"
+
+#: templates/lodging/consent.html:18 templates/lodging/overview.html:63
+msgid "Ich stimme nicht zu"
+msgstr "I don't agree"
+
+#: templates/lodging/consent.html:21
+#, python-format
+msgid "Deine Entscheidung: %(d)s."
+msgstr "Your decision: %(d)s."
+
+#: templates/lodging/consent_invalid.html:2
+msgid ""
+"Dieser Link ist ungültig, abgelaufen oder gehört zu einem älteren Angebot."
+msgstr "This link is invalid, has expired or belongs to an older offer."
+
+#: templates/lodging/email/consent_request.txt:3
+#, python-format
+msgid ""
+"für euer Zimmer im %(hotel)s wurden Zusatznächte angefragt: Anreise %(a)s, "
+"Abreise %(d)s."
+msgstr "extra nights have been requested for your room at %(hotel)s: arrival %(a)s, departure %(d)s."
+"extra nights have been requested for your room at %(hotel)s: arrival %(a)s, "
+"departure %(d)s."
+
+#: templates/lodging/email/consent_request.txt:4
+#, python-format
+msgid "Preis für das ganze Zimmer: %(p)s %(c)s."
+msgstr "Price for the whole room: %(p)s %(c)s."
+
+#: templates/lodging/email/consent_request.txt:4
+msgid "Der Preis ist noch auf Anfrage."
+msgstr "The price is still on request."
+
+#: templates/lodging/email/consent_request.txt:6
+msgid "Bitte stimme persönlich zu oder lehne ab:"
+msgstr "Please agree or decline personally:"
+
+#: templates/lodging/email/extension_decision.txt:3
+#, python-format
+msgid ""
+"eure Zusatznächte sind vom Hotel bestätigt. Euer Aufenthalt: Anreise %(a)s, "
+"Abreise %(d)s. Die Zahlungsdaten findet ihr auf der Website unter "
+"„Übernachtung“."
+msgstr "the hotel has confirmed your extra nights. Your stay: arrival %(a)s, departure %(d)s. You will find the payment details on the website under “Overnight stay”."
+"the hotel has confirmed your extra nights. Your stay: arrival %(a)s, "
+"departure %(d)s. You will find the payment details on the website under "
+"“Overnight stay”."
+
+#: templates/lodging/email/extension_decision.txt:3
+msgid ""
+"eure Anfrage für Zusatznächte konnte leider nicht bestätigt werden. Euer "
+"bisheriger Aufenthalt bleibt unverändert."
+msgstr "unfortunately your request for extra nights could not be confirmed. Your current stay remains unchanged."
+"unfortunately your request for extra nights could not be confirmed. Your "
+"current stay remains unchanged."
+
+#: templates/lodging/overview.html:10
+msgid "Vorläufig, noch nicht bestätigt"
+msgstr "Provisional, not yet confirmed"
+
+#: templates/lodging/overview.html:13
+msgid "Im Zimmer"
+msgstr "In the room"
+
+#: templates/lodging/overview.html:14
+msgid "Anreisetag"
+msgstr "Arrival"
+
+#: templates/lodging/overview.html:14
+msgid "Abreisetag"
+msgstr "Departure"
+
+#: templates/lodging/overview.html:17
+msgid "Nacht"
+msgstr "Night"
+
+#: templates/lodging/overview.html:20
+msgid "Von Lena & Sven übernommen"
+msgstr "Covered by Lena & Sven"
+
+#: templates/lodging/overview.html:20
+msgid "Zusatznacht (zahlt das Zimmer)"
+msgstr "Extra night (paid by the room)"
+
+#: templates/lodging/overview.html:23
+msgid "Parken"
+msgstr "Parking"
+
+#: templates/lodging/overview.html:23
+msgid "Parkkosten übernehmen Lena & Sven."
+msgstr "Lena & Sven cover parking costs."
+
+#: templates/lodging/overview.html:25
+msgid "Stornobedingungen"
+msgstr "Cancellation terms"
+
+#: templates/lodging/overview.html:28
+msgid "Zahlung Zusatznächte"
+msgstr "Payment for extra nights"
+
+#: templates/lodging/overview.html:30
+msgid "Betrag für das Zimmer"
+msgstr "Amount for the room"
+
+#: templates/lodging/overview.html:31
+msgid "Vom Hotel bestätigt eingegangen"
+msgstr "Received (confirmed by hotel)"
+
+#: templates/lodging/overview.html:32
+msgid "Zahlung gemeldet, in Prüfung"
+msgstr "Payment reported, being checked"
+
+#: templates/lodging/overview.html:35
+#, python-format
+msgid "Bitte direkt an das Hotel überweisen, spätestens bis %(d)s."
+msgstr "Please transfer directly to the hotel by %(d)s at the latest."
+
+#: templates/lodging/overview.html:35
+msgid "Bitte direkt nach der Hotelbestätigung an das Hotel überweisen."
+msgstr "Please transfer to the hotel right after its confirmation."
+
+#: templates/lodging/overview.html:38
+msgid "Verwendungszweck"
+msgstr "Payment reference"
+
+#: templates/lodging/overview.html:40
+msgid "Die Bankdaten des Hotels folgen in Kürze."
+msgstr "The hotel's bank details will follow shortly."
+
+#: templates/lodging/overview.html:44
+msgid "Ich habe überwiesen"
+msgstr "I've made the transfer"
+
+#: templates/lodging/overview.html:47
+msgid "Es wurde mehr bezahlt als nötig. Lena & Sven klären die Erstattung."
+msgstr "More than necessary has been paid. Lena & Sven will sort out the refund."
+"More than necessary has been paid. Lena & Sven will sort out the refund."
+
+#: templates/lodging/overview.html:51
+msgid "Zusatznächte"
+msgstr "Extra nights"
+
+#: templates/lodging/overview.html:54
+#, python-format
+msgid "Angefragt: Anreise %(a)s, Abreise %(d)s."
+msgstr "Requested: arrival %(a)s, departure %(d)s."
+
+#: templates/lodging/overview.html:56
+msgid "Preis für das Zimmer"
+msgstr "Price for the room"
+
+#: templates/lodging/overview.html:56
+msgid "gesamt"
+msgstr "in total"
+
+#: templates/lodging/overview.html:67
+msgid "Anfrage zurückziehen"
+msgstr "Withdraw request"
+
+#: templates/lodging/overview.html:69
+msgid "Andere Änderungen klärt ihr bitte direkt mit Lena & Sven."
+msgstr "Please sort out other changes directly with Lena & Sven."
+
+#: templates/lodging/overview.html:72
+msgid ""
+"Du kannst Nächte direkt vor oder nach eurem Aufenthalt dazubuchen. Der Preis "
+"gilt für das ganze Zimmer."
+msgstr "You can add nights directly before or after your stay. The price is for the whole room."
+"You can add nights directly before or after your stay. The price is for the "
+"whole room."
+
+#: templates/lodging/overview.html:73
+#, python-format
+msgid "Preis je Zusatznacht: %(p)s %(c)s."
+msgstr "Price per extra night: %(p)s %(c)s."
+
+#: templates/lodging/overview.html:73
+msgid "Preis auf Anfrage."
+msgstr "Price on request."
+
+#: templates/lodging/overview.html:76
+msgid "Zusatznächte anfragen"
+msgstr "Request extra nights"
+
+#: templates/lodging/overview.html:83
+msgid ""
+"Lena & Sven ordnen euch gerade ein Zimmer zu. Sobald es feststeht, seht ihr "
+"es hier."
+msgstr "Lena & Sven are assigning your room. You'll see it here once it's confirmed."
+"Lena & Sven are assigning your room. You'll see it here once it's confirmed."
+
+#: templates/lodging/overview.html:85
+msgid "Laut deinen Angaben übernachtest du nicht im Hotel."
+msgstr "According to your details, you're not staying at the hotel."
+
+#: templates/lodging/overview.html:87
+msgid "Bitte gib unter „Meine Angaben“ an, ob du übernachten möchtest."
+msgstr "Please tell us under “My details” whether you want to stay overnight."
 
 #: templates/portal/edit_person.html:5
 msgid ""
 "Deine Angaben sind eingereicht. Sprache und Allergiehinweise gelten sofort. "
 "Andere Änderungen prüfen Lena & Sven, bis dahin gilt der bisherige Stand."
 msgstr "Your details have been submitted. Language and allergy notes take effect immediately. Lena & Sven review other changes; until then the previous details remain valid."
+"Your details have been submitted. Language and allergy notes take effect "
+"immediately. Lena & Sven review other changes; until then the previous "
+"details remain valid.Your details have been submitted. Language and allergy "
+"notes take effect immediately. Lena & Sven review other changes; until then "
+"the previous details remain valid."
 
 #: templates/portal/edit_person.html:7
 msgid "Eine Änderung wartet auf Freigabe."
@@ -1197,12 +2047,19 @@ msgid ""
 "Programm, Locations und alle Details sind nach Anmeldung und Freischaltung "
 "sichtbar."
 msgstr "Programme, locations and all details are visible after logging in and approval."
+"Programme, locations and all details are visible after logging in and "
+"approval.Programme, locations and all details are visible after logging in "
+"and approval."
 
 #: templates/portal/my_data.html:4
 msgid ""
 "Bitte gib für jede Person einzeln an, ob sie kommt, und ergänze die Angaben. "
 "Unvollständiges kannst du als Entwurf speichern."
 msgstr "Please tell us for each person whether they are coming and complete the details. You can save incomplete details as a draft."
+"Please tell us for each person whether they are coming and complete the "
+"details. You can save incomplete details as a draft.Please tell us for each "
+"person whether they are coming and complete the details. You can save "
+"incomplete details as a draft."
 
 #: templates/portal/my_data.html:11
 msgid "Du"
@@ -1242,6 +2099,9 @@ msgid ""
 "Deine Angaben sind bereits eingereicht. Änderungen an der Begleitung prüfen "
 "Lena & Sven."
 msgstr "Your details have already been submitted. Lena & Sven review changes to your plus-one."
+"Your details have already been submitted. Lena & Sven review changes to your "
+"plus-one.Your details have already been submitted. Lena & Sven review "
+"changes to your plus-one."
 
 #: templates/portal/my_data.html:36
 msgid "Anfrage senden"
@@ -1262,14 +2122,13 @@ msgid ""
 "Die Fotogalerie öffnet rechtzeitig vor dem Wochenende. Hier könnt ihr dann "
 "Fotos und Videos ansehen und hochladen."
 msgstr "The photo gallery opens before the weekend. You can then view and upload photos and videos here."
+"The photo gallery opens before the weekend. You can then view and upload "
+"photos and videos here.The photo gallery opens before the weekend. You can "
+"then view and upload photos and videos here."
 
 #: templates/portal/weekend.html:11
 msgid "Zeit und Ort noch nicht endgültig bestätigt."
 msgstr "Time and place not yet confirmed."
-
-#: templates/portal/weekend.html:14
-msgid "Website"
-msgstr "Website"
 
 #: templates/portal/weekend.html:15
 msgid "Karte"

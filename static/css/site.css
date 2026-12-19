@@ -67,3 +67,9 @@ legend { font-weight: bold; color: var(--green); padding: 0 .4rem; font-family: 
 .invitation img { max-width: 100%; height: auto; border-radius: var(--radius); }
 .unconfirmed { color: #7a3d06; font-size: .9rem; }
 @media (min-width: 720px) { .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; } }
+.nights { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.nights li { padding: .35rem .6rem; border-radius: 8px; font-family: "Trebuchet MS", sans-serif; font-size: .9rem; }
+.nights li.host, .legend.host { background: var(--sage); color: var(--green); }
+.nights li.extra, .legend.extra { background: #f3d9b8; color: #7a3d06; }
+.legend { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: middle; }
+details summary { cursor: pointer; font-weight: bold; color: var(--green-2); }

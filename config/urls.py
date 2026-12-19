@@ -19,5 +19,6 @@ urlpatterns = [
     path("verwaltung/export/", admin_views.export, name="admin_export"),
     path("verwaltung/", admin.site.urls),
     path("konto/", include("apps.accounts.urls")),
+    path("unterkunft/", include("apps.lodging.urls")),
     path("", include("apps.portal.urls")),
 ]

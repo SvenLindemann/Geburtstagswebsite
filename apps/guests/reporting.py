@@ -59,6 +59,41 @@ def dashboard_numbers():
         "allergies": sum(1 for p in yes if p.allergy_status == Person.AllergyStatus.SOME),
         "per_event": per_event,
         "possible_duplicates": sum(1 for p in people if p.possible_duplicate),
+        **lodging_numbers(yes),
+    }
+
+
+def lodging_numbers(yes_people):
+    """V04/V06/V14/PD35: open need counted as persons; assigned units counted once per unit."""
+    from apps.lodging.extensions import overdue_follow_ups
+    from apps.lodging.models import Booking, ExtensionRequest, Occupancy, PaymentReport, UnitCategory
+
+    assigned = set(
+        Occupancy.objects.filter(booking__status__in=Booking.ACTIVE).values_list("person_id", flat=True)
+    )
+    open_need = [p for p in yes_people if p.overnight == Answer.YES and p.pk not in assigned]
+    units = []
+    for value, label in UnitCategory.UnitType.choices:
+        qs = Booking.objects.filter(category__unit_type=value)
+        units.append(
+            {
+                "label": label,
+                "provisional": qs.filter(status=Booking.Status.PROVISIONAL).count(),
+                "confirmed": qs.filter(status=Booking.Status.CONFIRMED).count(),
+            }
+        )
+    open_balance = [b for b in Booking.objects.filter(status__in=Booking.ACTIVE) if b.balance > 0]
+    overpaid = [b for b in Booking.objects.filter(status__in=Booking.ACTIVE) if b.balance < 0]
+    return {
+        "open_overnight_need_persons": len(open_need),
+        "units_by_type": units,
+        "units_confirmed": Booking.objects.filter(status=Booking.Status.CONFIRMED).count(),
+        "units_provisional": Booking.objects.filter(status=Booking.Status.PROVISIONAL).count(),
+        "extension_open": ExtensionRequest.objects.filter(status__in=ExtensionRequest.ACTIVE).count(),
+        "extension_overdue": overdue_follow_ups().count(),
+        "payment_reports_open": PaymentReport.objects.filter(status=PaymentReport.Status.REPORTED).count(),
+        "bookings_with_balance": len(open_balance),
+        "bookings_overpaid": len(overpaid),
     }
 
 
@@ -161,6 +196,50 @@ def list_types():
             "filter": lambda p, codes=codes: any(_answer(p, c) == "Ja" for c in codes),
         }
     return OrderedDict((k, v) for k, v in types.items() if v.get("only_if", True))
+
+
+HOTEL_COLUMNS = OrderedDict(
+    [
+        ("booking_number", ("Buchungsnummer", lambda b: b.booking_number)),
+        ("category", ("Kategorie", lambda b: b.category.name)),
+        ("type", ("Typ", lambda b: b.category.get_unit_type_display())),
+        ("unit", ("Zimmer/Einheit", lambda b: b.unit_label)),
+        ("occupants", ("Personen", lambda b: ", ".join(o.person.full_name for o in b.occupancies.all()))),
+        ("count", ("Anzahl Personen", lambda b: b.occupancies.count())),
+        ("check_in", ("Anreise", lambda b: b.check_in.strftime("%d.%m.%Y"))),
+        ("check_out", ("Abreise", lambda b: b.check_out.strftime("%d.%m.%Y"))),
+        ("host_nights", ("Gastgebernächte", lambda b: len(b.host_nights & set(b.nights)))),
+        ("extra_nights", ("Zusatznächte", lambda b: len(b.extra_nights))),
+        ("status", ("Status", lambda b: b.get_status_display())),
+        ("due", ("Sollbetrag Zimmer", lambda b: float(b.amount_due))),
+        ("paid", ("Bestätigt bezahlt", lambda b: float(b.amount_paid))),
+        ("balance", ("Restbetrag", lambda b: float(b.balance))),
+    ]
+)
+
+
+def hotel_list_types():
+    from apps.lodging.models import Hotel
+
+    return OrderedDict(
+        (f"hotel:{h.pk}", {"label": f"Hotelliste {h.name}", "columns": list(HOTEL_COLUMNS), "default": list(HOTEL_COLUMNS), "hotel": h})
+        for h in Hotel.objects.all()
+    )
+
+
+def build_hotel_rows(list_key, columns):
+    from apps.lodging.models import Booking
+
+    lt = hotel_list_types()[list_key]
+    allowed = [c for c in columns if c in HOTEL_COLUMNS] or lt["default"]
+    header = [HOTEL_COLUMNS[c][0] for c in allowed]
+    bookings = (
+        Booking.objects.filter(category__hotel=lt["hotel"], status__in=Booking.ACTIVE)
+        .select_related("category")
+        .prefetch_related("occupancies__person")
+    )
+    rows = [[HOTEL_COLUMNS[c][1](b) for c in allowed] for b in bookings]
+    return lt["label"], header, rows
 
 
 def all_columns():

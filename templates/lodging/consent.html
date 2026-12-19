@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Zusatznächte bestätigen" %}</h1>
+<div class="card">
+  <p>{% blocktranslate with name=consent.person.full_name %}Diese Bestätigung gilt nur für <strong>{{ name }}</strong>.{% endblocktranslate %}</p>
+  <p><strong>{{ booking.hotel.name }}</strong> – {{ booking.category.name }} ({{ booking.category.get_unit_type_display }})</p>
+  <p>{% blocktranslate with a=req.new_check_in|date:"d.m.Y" d=req.new_check_out|date:"d.m.Y" %}Neuer Zeitraum: Anreise {{ a }}, Abreise {{ d }}.{% endblocktranslate %}</p>
+  <p>{% translate "Preis für das ganze Zimmer" %}: {% if req.total_price is not None %}<strong>{{ req.total_price }} {{ booking.category.currency }}</strong>{% else %}{% translate "auf Anfrage" %}{% endif %}</p>
+  {% if req.requires_room_change %}<p class="unconfirmed">{% translate "Zimmerwechsel nötig" %}: {{ req.room_change_details }}</p>{% endif %}
+  {% if req.offer_terms %}<p>{{ req.offer_terms|linebreaksbr }}</p>{% endif %}
+  <p class="hint">{% translate "Die Kosten für Zusatznächte trägt das Zimmer. Die Nächte vom 30.04. bis 02.05. übernehmen Lena & Sven." %}</p>
+</div>
+{% if done %}
+  <p class="card">{% if done == "yes" %}{% translate "Danke, deine Zustimmung ist gespeichert." %}{% else %}{% translate "Danke, deine Ablehnung ist gespeichert. Lena & Sven melden sich." %}{% endif %}</p>
+{% elif active and consent.decision == "open" %}
+  <form method="post" class="actions">{% csrf_token %}
+    <button class="btn gold" name="decision" value="yes">{% translate "Ich stimme zu" %}</button>
+    <button class="btn secondary" name="decision" value="no">{% translate "Ich stimme nicht zu" %}</button>
+  </form>
+{% elif active %}
+  <p class="card">{% blocktranslate with d=consent.get_decision_display %}Deine Entscheidung: {{ d }}.{% endblocktranslate %}</p>
+{% else %}
+  <p class="card">{% translate "Diese Anfrage ist nicht mehr offen oder das Angebot hat sich geändert." %}</p>
+{% endif %}
+{% endblock %}

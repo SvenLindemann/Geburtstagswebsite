@@ -1,0 +1,9 @@
+{% load i18n %}{% blocktranslate with name=consent.person.first_name %}Hallo {{ name }},{% endblocktranslate %}
+
+{% blocktranslate with hotel=req.booking.hotel.name a=req.new_check_in|date:"d.m.Y" d=req.new_check_out|date:"d.m.Y" %}für euer Zimmer im {{ hotel }} wurden Zusatznächte angefragt: Anreise {{ a }}, Abreise {{ d }}.{% endblocktranslate %}
+{% if req.total_price is not None %}{% blocktranslate with p=req.total_price c=req.booking.category.currency %}Preis für das ganze Zimmer: {{ p }} {{ c }}.{% endblocktranslate %}{% else %}{% translate "Der Preis ist noch auf Anfrage." %}{% endif %}
+
+{% translate "Bitte stimme persönlich zu oder lehne ab:" %}
+{{ url }}
+
+Lena & Sven

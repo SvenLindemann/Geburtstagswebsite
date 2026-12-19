@@ -1,0 +1,94 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Übernachtung" %}</h1>
+
+{% for r in rows %}
+<section class="card">
+  {% if r.booking %}
+    {% with b=r.booking %}
+    <h2>{{ r.hotel.name }}</h2>
+    <p><span class="badge {% if b.status == 'confirmed' %}ok{% else %}open{% endif %}">{% if b.status == 'confirmed' %}{% translate "Bestätigt" %}{% else %}{% translate "Vorläufig, noch nicht bestätigt" %}{% endif %}</span>
+       <span class="hint">{% translate "Buchungsnummer" %} {{ b.booking_number }}</span></p>
+    <p><strong>{% translate "Unterkunft" %}:</strong> {{ b.category.name }} ({{ b.category.get_unit_type_display }}){% if b.unit_label %}, {{ b.unit_label }}{% endif %}</p>
+    <p><strong>{% translate "Im Zimmer" %}:</strong> {% for p in r.roommates %}{{ p.full_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <p><strong>{% translate "Anreisetag" %}:</strong> {{ b.check_in|date:"D d.m.Y" }} · <strong>{% translate "Abreisetag" %}:</strong> {{ b.check_out|date:"D d.m.Y" }}</p>
+    <ul class="nights">
+      {% for night, is_host in r.nights %}
+        <li class="{% if is_host %}host{% else %}extra{% endif %}">{% translate "Nacht" %} {{ night|date:"D d.m." }}</li>
+      {% endfor %}
+    </ul>
+    <p class="hint"><span class="legend host"></span> {% translate "Von Lena & Sven übernommen" %} &nbsp; <span class="legend extra"></span> {% translate "Zusatznacht (zahlt das Zimmer)" %}</p>
+    {% if r.hotel.address or r.hotel.website %}<p>{{ r.hotel.address }}{% if r.hotel.website %} · <a href="{{ r.hotel.website }}" target="_blank" rel="noopener">{% translate "Website" %}</a>{% endif %}</p>{% endif %}
+    {% if r.hotel.check_in_info %}<p><strong>{% translate "Check-in" %}:</strong> {{ r.hotel.check_in_info }}{% if r.hotel.check_out_info %} · <strong>{% translate "Check-out" %}:</strong> {{ r.hotel.check_out_info }}{% endif %}</p>{% endif %}
+    {% if r.parking_info %}<p><strong>{% translate "Parken" %}:</strong> {{ r.parking_info|linebreaksbr }} <span class="hint">{% translate "Parkkosten übernehmen Lena & Sven." %}</span></p>{% endif %}
+    {% if b.free_cancellation_until %}<p><strong>{% translate "Kostenlos stornierbar bis" %}:</strong> {{ b.free_cancellation_until|date:"d.m.Y" }}</p>{% endif %}
+    {% if r.cancellation_terms %}<details><summary>{% translate "Stornobedingungen" %}</summary>{{ r.cancellation_terms|linebreaks }}</details>{% endif %}
+
+    {% if r.show_payment %}
+    <h3>{% translate "Zahlung Zusatznächte" %}</h3>
+    <table class="status-table">
+      <tr><th>{% translate "Betrag für das Zimmer" %}</th><td>{{ b.amount_due }} {{ b.category.currency }}</td></tr>
+      <tr><th>{% translate "Vom Hotel bestätigt eingegangen" %}</th><td>{{ b.amount_paid }} {{ b.category.currency }}</td></tr>
+      <tr><th>{% translate "Offen" %}</th><td><strong>{{ b.balance }} {{ b.category.currency }}</strong>{% if b.has_open_report %} <span class="badge">{% translate "Zahlung gemeldet, in Prüfung" %}</span>{% endif %}</td></tr>
+    </table>
+    {% if b.balance > 0 %}
+      <p>{% if b.payment_due_date %}{% blocktranslate with d=b.payment_due_date|date:"d.m.Y" %}Bitte direkt an das Hotel überweisen, spätestens bis {{ d }}.{% endblocktranslate %}{% else %}{% translate "Bitte direkt nach der Hotelbestätigung an das Hotel überweisen." %}{% endif %}</p>
+      {% if r.hotel.bank_details_complete %}
+        <p><strong>{% translate "Kontoinhaber" %}:</strong> {{ r.hotel.bank_account_holder }}<br><strong>IBAN:</strong> {{ r.hotel.iban }}{% if r.hotel.bic %}<br><strong>BIC:</strong> {{ r.hotel.bic }}{% endif %}
+        {% if r.hotel.payment_reference_confirmed %}<br><strong>{% translate "Verwendungszweck" %}:</strong> {{ b.booking_number }} {{ r.person.full_name }}{% else %}<br><strong>{% translate "Verwendungszweck" %}:</strong> {{ r.person.full_name }}{% endif %}</p>
+      {% else %}
+        <p class="hint">{% translate "Die Bankdaten des Hotels folgen in Kürze." %}</p>
+      {% endif %}
+      <form method="post" action="{% url 'lodging:report_payment' b.pk %}" class="two-col">{% csrf_token %}
+        {{ r.payment_form.as_p }}
+        <p><button class="btn secondary" type="submit">{% translate "Ich habe überwiesen" %}</button></p>
+      </form>
+    {% elif b.balance < 0 %}
+      <p class="hint">{% translate "Es wurde mehr bezahlt als nötig. Lena & Sven klären die Erstattung." %}</p>
+    {% endif %}
+    {% endif %}
+
+    <h3>{% translate "Zusatznächte" %}</h3>
+    {% if r.active_request %}
+      {% with q=r.active_request %}
+      <p>{% blocktranslate with a=q.new_check_in|date:"d.m.Y" d=q.new_check_out|date:"d.m.Y" %}Angefragt: Anreise {{ a }}, Abreise {{ d }}.{% endblocktranslate %}
+         <span class="badge open">{{ q.get_status_display }}</span></p>
+      <p>{% translate "Preis für das Zimmer" %}: {% if q.total_price is not None %}<strong>{{ q.total_price }} {{ b.category.currency }}</strong> {% translate "gesamt" %}{% else %}{% translate "auf Anfrage" %}{% endif %}</p>
+      {% if q.requires_room_change %}<p class="unconfirmed">{% translate "Zimmerwechsel nötig" %}: {{ q.room_change_details }}</p>{% endif %}
+      {% if q.offer_terms %}<p class="hint">{{ q.offer_terms|linebreaksbr }}</p>{% endif %}
+      <ul>{% for c in r.consents %}<li>{{ c.person.full_name }}: {{ c.get_decision_display }}</li>{% endfor %}</ul>
+      {% if r.my_consent and r.my_consent.decision == "open" %}
+        <form method="post" action="{% url 'lodging:consent_logged_in' r.my_consent.pk %}" class="actions">{% csrf_token %}
+          <button class="btn gold" name="decision" value="yes">{% translate "Ich stimme zu" %}</button>
+          <button class="btn secondary" name="decision" value="no">{% translate "Ich stimme nicht zu" %}</button>
+        </form>
+      {% endif %}
+      {% if q.requested_by_id == user.person.pk %}
+        <form method="post" action="{% url 'lodging:withdraw_extension' q.pk %}">{% csrf_token %}<button class="btn secondary" type="submit">{% translate "Anfrage zurückziehen" %}</button></form>
+      {% endif %}
+      <p class="hint">{% translate "Andere Änderungen klärt ihr bitte direkt mit Lena & Sven." %}</p>
+      {% endwith %}
+    {% elif r.is_adult_occupant %}
+      <p>{% translate "Du kannst Nächte direkt vor oder nach eurem Aufenthalt dazubuchen. Der Preis gilt für das ganze Zimmer." %}
+         {% if r.price_per_night is not None %}{% blocktranslate with p=r.price_per_night c=b.category.currency %}Preis je Zusatznacht: {{ p }} {{ c }}.{% endblocktranslate %}{% else %}{% translate "Preis auf Anfrage." %}{% endif %}</p>
+      <form method="post" action="{% url 'lodging:request_extension' b.pk %}" class="two-col">{% csrf_token %}
+        {% for field in r.extension_form %}{% include "portal/_field.html" with field=field %}{% endfor %}
+        <p><button class="btn" type="submit">{% translate "Zusatznächte anfragen" %}</button></p>
+      </form>
+    {% endif %}
+    {% endwith %}
+  {% else %}
+    <h2>{{ r.person.full_name }}</h2>
+    {% if r.overnight == "yes" %}
+      <p><span class="badge open">{% translate "Offen" %}</span> {% translate "Lena & Sven ordnen euch gerade ein Zimmer zu. Sobald es feststeht, seht ihr es hier." %}</p>
+    {% elif r.overnight == "no" %}
+      <p>{% translate "Laut deinen Angaben übernachtest du nicht im Hotel." %}</p>
+    {% else %}
+      <p>{% translate "Bitte gib unter „Meine Angaben“ an, ob du übernachten möchtest." %}</p>
+    {% endif %}
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if page_body %}<div class="card">{{ page_body|linebreaks }}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+{% load i18n %}{% translate "Hallo," %}
+
+{% if confirmed %}{% blocktranslate with a=req.new_check_in|date:"d.m.Y" d=req.new_check_out|date:"d.m.Y" %}eure Zusatznächte sind vom Hotel bestätigt. Euer Aufenthalt: Anreise {{ a }}, Abreise {{ d }}. Die Zahlungsdaten findet ihr auf der Website unter „Übernachtung“.{% endblocktranslate %}{% else %}{% translate "eure Anfrage für Zusatznächte konnte leider nicht bestätigt werden. Euer bisheriger Aufenthalt bleibt unverändert." %}{% endif %}
+{% if req.decision_note %}
+{{ req.decision_note }}
+{% endif %}
+Lena & Sven
