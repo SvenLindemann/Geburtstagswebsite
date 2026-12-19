@@ -53,12 +53,12 @@ cp .env.example .env
 | Variable | Wert |
 | --- | --- |
 | `DJANGO_SECRET_KEY` | Zufallswert: `python3 -c "import secrets; print(secrets.token_urlsafe(50))"` |
-| `DJANGO_ALLOWED_HOSTS` | eure Domain, z. B. `lenaundsven.at` |
-| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://lenaundsven.at` |
-| `DOMAIN` | `lenaundsven.at` |
+| `DJANGO_ALLOWED_HOSTS` | eure Domain, z. B. `lenasven100.at` |
+| `DJANGO_CSRF_TRUSTED_ORIGINS` | `https://lenasven100.at` |
+| `DOMAIN` | `lenasven100.at` |
 | `POSTGRES_PASSWORD` | langer Zufallswert (wie oben erzeugen) |
 | `EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD` | Login und SMTP-Schlüssel aus Brevo |
-| `DEFAULT_FROM_EMAIL` | `Lena & Sven <event@lenaundsven.at>` |
+| `DEFAULT_FROM_EMAIL` | `Lena & Sven <geburtstag@lenasven100.at>` |
 | `HOST_NOTIFICATION_EMAILS` | eure Adressen für Hinweise (neue Registrierungen, Allergien, Änderungsanfragen) |
 
 Die Datei enthält Geheimnisse: nie committen, nie weitergeben.
