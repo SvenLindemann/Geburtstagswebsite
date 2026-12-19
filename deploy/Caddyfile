@@ -9,3 +9,8 @@
 	}
 	reverse_proxy web:8000
 }
+
+# www.<domain> leads to the main address (needs an A record for www as well).
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}
