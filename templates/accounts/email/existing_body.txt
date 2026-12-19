@@ -1,0 +1,7 @@
+{% load i18n %}{% translate "Hallo," %}
+
+{% translate "für diese E-Mail-Adresse gibt es bereits ein Konto auf der Geburtstagswebsite von Lena & Sven. Falls du dein Passwort vergessen hast, kannst du es hier zurücksetzen:" %}
+
+{{ url }}
+
+Lena & Sven

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Bestätigungs-E-Mail erneut senden" %}</h1>
+
+<form method="post" class="card" novalidate>{% csrf_token %}
+  {% for field in form %}{% include "portal/_field.html" with field=field %}{% endfor %}
+  {{ form.non_field_errors }}
+  <button class="btn gold" type="submit">{% translate "Senden" %}</button>
+</form>
+
+{% endblock %}

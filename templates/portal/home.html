@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n static %}
+{% block content %}
+<section class="hero">
+  <p class="motto">Berge, Beats &amp; Tracht</p>
+  <h1>Lena &amp; Sven – {% translate "100. Geburtstag" %}</h1>
+  <p class="meta">30.04.–02.05.2027 · Kitzbühel</p>
+  <div class="countdown" data-countdown="{{ EVENT_START_ISO }}" aria-label="{% translate 'Countdown bis zum Auftakt' %}">
+    <div><strong data-days>–</strong>{% translate "Tage" %}</div>
+    <div><strong data-hours>–</strong>{% translate "Stunden" %}</div>
+  </div>
+  <p>{% translate "bis zum Auftakt am Freitag, 30.04.2027, 18:00 Uhr" %}</p>
+  <div class="actions" style="justify-content:center">
+    <a class="btn gold" href="{% url 'portal:invitation' %}">{% translate "Einladung ansehen" %}</a>
+    {% if user.person %}<a class="btn secondary" href="{% url 'portal:my_data' %}">{% translate "Zu- oder Absage geben" %}</a>{% endif %}
+  </div>
+</section>
+
+<h2>{% translate "Neuigkeiten" %}</h2>
+{% for item, title, body in news %}
+  <article class="card {% if item.is_pinned %}pinned{% endif %}">
+    {% if item.is_pinned %}<span class="badge">{% translate "Wichtig" %}</span>{% endif %}
+    <h3>{{ title }}</h3>
+    <p class="hint">{{ item.published_at|date:"d.m.Y" }}</p>
+    {{ body|linebreaks }}
+  </article>
+{% empty %}
+  <p class="hint">{% translate "Noch keine Neuigkeiten." %}</p>
+{% endfor %}
+
+<h2>{% translate "Das Wochenende im Überblick" %}</h2>
+<div class="card">
+  {% for e in events %}
+    <p><span class="time">{{ e.date|date:"D d.m." }} · {% if e.start_is_approximate %}{% translate "ca." %} {% endif %}{{ e.start_time|time:"H:i" }}</span><br>
+    {% if lang == "en" and e.title_en %}{{ e.title_en }}{% else %}{{ e.title_de }}{% endif %}</p>
+  {% endfor %}
+  <a href="{% url 'portal:weekend' %}">{% translate "Zum ausführlichen Programm" %} →</a>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/countdown.js' %}"></script>{% endblock %}

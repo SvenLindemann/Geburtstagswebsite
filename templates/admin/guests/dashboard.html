@@ -1,0 +1,30 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div class="module">
+<h2>Gäste</h2>
+<table>
+<tr><th>Zugesagt (inkl. Begleitungen)</th><td><strong>{{ n.guests_yes }}</strong></td></tr>
+<tr><th>Antwort offen</th><td>{{ n.guests_open }}</td></tr>
+<tr><th>Abgesagt</th><td>{{ n.guests_no }}</td></tr>
+<tr><th>Zugesagt, aber Angaben fehlen / nicht eingereicht</th><td>{{ n.missing_data }}</td></tr>
+<tr><th>Übernachtungsbedarf (Personen)</th><td>{{ n.overnight_people }}</td></tr>
+<tr><th>Mit Allergien/Unverträglichkeiten</th><td>{{ n.allergies }}</td></tr>
+</table>
+</div>
+<div class="module">
+<h2>Offene Aufgaben</h2>
+<table>
+<tr><th><a href="{% url 'admin:accounts_user_changelist' %}?access_status__exact=pending">Registrierungen zur Prüfung (E-Mail bestätigt)</a></th><td>{{ n.pending_registrations }}</td></tr>
+<tr><th>Registrierungen ohne E-Mail-Bestätigung</th><td>{{ n.unverified_registrations }}</td></tr>
+<tr><th><a href="{% url 'admin:guests_changerequest_changelist' %}?status__exact=pending">Offene Änderungsanfragen</a></th><td>{{ n.pending_changes }}</td></tr>
+<tr><th><a href="{% url 'admin:guests_person_changelist' %}?possible_duplicate__exact=1">Mögliche Dubletten</a></th><td>{{ n.possible_duplicates }}</td></tr>
+</table>
+</div>
+<div class="module">
+<h2>Je Veranstaltung</h2>
+<table><tr><th>Veranstaltung</th><th>Zusagen</th><th>Absagen</th></tr>
+{% for row in n.per_event %}<tr><td>{{ row.event.title_de }}</td><td>{{ row.yes }}</td><td>{{ row.no }}</td></tr>{% endfor %}
+</table>
+</div>
+<p>Zimmerzahlen (gebucht/benötigt) folgen mit dem Unterkunftsmodul in Release 2.</p>
+{% endblock %}

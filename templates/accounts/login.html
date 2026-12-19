@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Anmelden" %}</h1>
+
+<form method="post" class="card" novalidate>{% csrf_token %}
+  {% for field in form %}{% include "portal/_field.html" with field=field %}{% endfor %}
+  {{ form.non_field_errors }}
+  <button class="btn gold" type="submit">{% translate "Anmelden" %}</button>
+</form>
+<p><a href="{% url 'accounts:password_reset' %}">{% translate "Passwort vergessen?" %}</a> · <a href="{% url 'accounts:register' %}">{% translate "Registrieren" %}</a> · <a href="{% url 'accounts:resend' %}">{% translate "Bestätigungs-E-Mail erneut senden" %}</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% load i18n %}{% blocktranslate with name=user.first_name %}Hallo {{ name }},{% endblocktranslate %}
+
+{% translate "bitte bestätige deine E-Mail-Adresse für die Geburtstagswebsite von Lena & Sven:" %}
+
+{{ url }}
+
+{% translate "Der Link ist 3 Tage gültig. Falls du dich nicht registriert hast, kannst du diese E-Mail ignorieren." %}
+
+Lena & Sven

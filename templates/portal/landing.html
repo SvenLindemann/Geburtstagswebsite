@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<section class="hero">
+  <p class="motto">Berge, Beats &amp; Tracht</p>
+  <h1>Lena &amp; Sven – {% translate "100. Geburtstag" %}</h1>
+  <p class="meta">30.04.–02.05.2027 · Kitzbühel</p>
+  <div class="actions" style="justify-content:center">
+    <a class="btn gold" href="{% url 'accounts:login' %}">{% translate "Anmelden" %}</a>
+    <a class="btn secondary" href="{% url 'accounts:register' %}">{% translate "Registrieren" %}</a>
+  </div>
+</section>
+<p class="hint" style="text-align:center">{% translate "Programm, Locations und alle Details sind nach Anmeldung und Freischaltung sichtbar." %}</p>
+{% endblock %}

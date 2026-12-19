@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<form method="get" style="margin-bottom:1em">
+  <label for="list">Liste:</label>
+  <select name="list" id="list" onchange="this.form.submit()">
+    {% for key, label in types %}<option value="{{ key }}" {% if key == current %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <noscript><button type="submit">Wählen</button></noscript>
+</form>
+<form method="get">
+  <input type="hidden" name="list" value="{{ current }}">
+  <input type="hidden" name="download" value="1">
+  <fieldset class="module aligned"><h2>Spalten</h2>
+  {% for key, label, checked in columns %}
+    <div class="form-row"><label><input type="checkbox" name="col" value="{{ key }}" {% if checked %}checked{% endif %}> {{ label }}</label></div>
+  {% endfor %}
+  </fieldset>
+  <div class="submit-row"><input type="submit" class="default" value="Excel herunterladen"></div>
+</form>
+{% endblock %}

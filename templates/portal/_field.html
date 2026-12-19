@@ -1,0 +1,6 @@
+<div class="field {% if field.field.widget.input_type == 'radio' %}radio-row{% endif %}">
+  {% if field.field.widget.input_type == 'radio' %}<label id="{{ field.auto_id }}_lbl">{{ field.label }}</label>{% else %}{{ field.label_tag }}{% endif %}
+  {{ field }}
+  {% if field.help_text %}<p class="hint">{{ field.help_text }}</p>{% endif %}
+  {{ field.errors }}
+</div>

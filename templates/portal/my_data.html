@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Meine Angaben" %}</h1>
+<p>{% translate "Bitte gib für jede Person einzeln an, ob sie kommt, und ergänze die Angaben. Unvollständiges kannst du als Entwurf speichern." %}</p>
+
+<table class="status-table">
+  <thead><tr><th>{% translate "Person" %}</th><th>{% translate "Status" %}</th><th></th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr>
+      <td><strong>{{ row.person.full_name }}</strong><br><span class="hint">{% if row.person.is_companion %}{% translate "Begleitung" %}{% else %}{% translate "Du" %}{% endif %}</span></td>
+      <td>
+        {% if row.submitted %}<span class="badge ok">{% translate "Eingereicht" %}</span>{% else %}<span class="badge open">{% translate "Noch nicht eingereicht" %}</span>{% endif %}
+        {% if row.has_draft %}<span class="badge">{% translate "Entwurf vorhanden" %}</span>{% endif %}
+        {% if row.pending_request %}<span class="badge">{% translate "Änderung wartet auf Freigabe" %}</span>{% endif %}
+      </td>
+      <td><a class="btn" href="{% url 'portal:edit_person' row.person.pk %}">{% if row.submitted %}{% translate "Ansehen / ändern" %}{% else %}{% translate "Ausfüllen" %}{% endif %}</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% if not is_companion %}
+<section class="card">
+  <h2>{% translate "Begleitperson" %}</h2>
+  {% if main.companion %}
+    <p>{% blocktranslate with name=main.companion.full_name %}Deine Begleitung: <strong>{{ name }}</strong>{% endblocktranslate %}</p>
+    {% if companion_editable %}
+      <form method="post" action="{% url 'portal:companion_remove' %}">{% csrf_token %}
+        <button class="btn danger" type="submit">{% translate "Begleitperson entfernen" %}</button>
+      </form>
+    {% else %}
+      <p class="hint">{% translate "Deine Angaben sind bereits eingereicht. Änderungen an der Begleitung prüfen Lena & Sven." %}</p>
+      <form method="post" action="{% url 'portal:companion_change_request' %}">{% csrf_token %}
+        {{ change_form.as_p }}
+        <button class="btn secondary" type="submit">{% translate "Anfrage senden" %}</button>
+      </form>
+    {% endif %}
+  {% else %}
+    <p>{% translate "Du kannst genau eine Begleitperson mitbringen. Bitte gib ihren vollständigen Namen an." %}</p>
+    <form method="post" action="{% url 'portal:companion_add' %}">{% csrf_token %}
+      <div class="two-col">{{ companion_form.as_p }}</div>
+      <button class="btn" type="submit">{% translate "Begleitperson hinzufügen" %}</button>
+    </form>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

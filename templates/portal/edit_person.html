@@ -1,0 +1,78 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{{ person.full_name }}</h1>
+{% if person.is_submitted %}
+  <p class="card">{% translate "Deine Angaben sind eingereicht. Sprache und Allergiehinweise gelten sofort. Andere Änderungen prüfen Lena & Sven, bis dahin gilt der bisherige Stand." %}</p>
+{% endif %}
+{% if pending_request %}<p class="card"><span class="badge">{% translate "Eine Änderung wartet auf Freigabe." %}</span></p>{% endif %}
+{% if has_draft %}<p class="hint">{% translate "Angezeigt wird dein gespeicherter Entwurf." %}</p>{% endif %}
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.version }}
+  {{ form.non_field_errors }}
+
+  <fieldset>
+    <legend>{% translate "Person" %}</legend>
+    <div class="two-col">
+      {% include "portal/_field.html" with field=form.first_name %}
+      {% include "portal/_field.html" with field=form.last_name %}
+    </div>
+    {% include "portal/_field.html" with field=form.overall_answer %}
+  </fieldset>
+
+  <fieldset>
+    <legend>{% translate "Veranstaltungen" %}</legend>
+    <p class="hint">{% translate "Bitte für jede Veranstaltung einzeln zu- oder absagen." %}</p>
+    {% for name, event in form.event_fields %}
+      {% for f in form %}{% if f.name == name %}{% include "portal/_field.html" with field=f %}{% endif %}{% endfor %}
+    {% endfor %}
+  </fieldset>
+
+  <fieldset>
+    <legend>{% translate "Kontakt" %}</legend>
+    <div class="two-col">
+      {% include "portal/_field.html" with field=form.contact_email %}
+      {% include "portal/_field.html" with field=form.phone %}
+    </div>
+    {% include "portal/_field.html" with field=form.language %}
+  </fieldset>
+
+  <fieldset>
+    <legend>{% translate "Essen" %}</legend>
+    {% include "portal/_field.html" with field=form.diet %}
+    {% include "portal/_field.html" with field=form.diet_note %}
+    {% include "portal/_field.html" with field=form.allergy_status %}
+    {% include "portal/_field.html" with field=form.allergy_text %}
+  </fieldset>
+
+  <fieldset>
+    <legend>{% translate "Anreise" %}</legend>
+    {% if not is_local %}{% include "portal/_field.html" with field=form.overnight %}{% endif %}
+    {% include "portal/_field.html" with field=form.has_car %}
+    {% include "portal/_field.html" with field=form.parking_needed %}
+  </fieldset>
+
+  {% if not is_local %}
+  <fieldset>
+    <legend>{% translate "Anschrift und Geburtsdatum (nur bei Übernachtung)" %}</legend>
+    <div class="two-col">
+      {% include "portal/_field.html" with field=form.street %}
+      {% include "portal/_field.html" with field=form.house_number %}
+      {% include "portal/_field.html" with field=form.postal_code %}
+      {% include "portal/_field.html" with field=form.city %}
+      {% include "portal/_field.html" with field=form.country %}
+      {% include "portal/_field.html" with field=form.birth_date %}
+    </div>
+  </fieldset>
+  {% endif %}
+
+  {% if person.is_submitted %}{% include "portal/_field.html" with field=form.guest_note %}{% endif %}
+
+  <div class="actions">
+    <button class="btn gold" name="action" value="submit" type="submit">{% if person.is_submitted %}{% translate "Änderung senden" %}{% else %}{% translate "Endgültig einreichen" %}{% endif %}</button>
+    <button class="btn secondary" name="action" value="draft" type="submit">{% translate "Als Entwurf speichern" %}</button>
+    <a class="btn secondary" href="{% url 'portal:my_data' %}">{% translate "Zurück" %}</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{{ title|default:section_label }}</h1>
+{% if body %}<div class="card">{{ body|linebreaks }}</div>{% else %}<p class="hint">{% translate "Für dich gibt es hier keine weiteren Informationen." %}</p>{% endif %}
+{% endblock %}

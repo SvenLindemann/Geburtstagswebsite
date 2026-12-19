@@ -1,0 +1,1292 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 22:04+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: apps/accounts/admin.py:47
+msgid "Registrierung"
+msgstr ""
+
+#: apps/accounts/admin.py:49
+msgid "Freischaltung"
+msgstr ""
+
+#: apps/accounts/admin.py:52
+msgid "Adminzugang (nur Lena/Sven)"
+msgstr ""
+
+#: apps/accounts/admin.py:53
+msgid "Sonstiges"
+msgstr ""
+
+#: apps/accounts/admin.py:58 templates/accounts/verify_done.html:3
+msgid "E-Mail bestätigt"
+msgstr "Email confirmed"
+
+#: apps/accounts/admin.py:74
+msgid "Zum Freischalten muss eine Person zugeordnet sein."
+msgstr ""
+
+#: apps/accounts/admin.py:87
+msgid "Freischalten (Person muss zugeordnet sein)"
+msgstr ""
+
+#: apps/accounts/admin.py:103 apps/guests/admin.py:144
+msgid "Ablehnen"
+msgstr ""
+
+#: apps/accounts/admin.py:109
+msgid "Sperren (Zugang entziehen)"
+msgstr ""
+
+#: apps/accounts/forms.py:10 apps/accounts/forms.py:19
+#: apps/accounts/forms.py:44 apps/guests/forms.py:20
+msgid "E-Mail"
+msgstr "Email"
+
+#: apps/accounts/forms.py:17 apps/guests/forms.py:17 apps/guests/models.py:79
+msgid "Vorname"
+msgstr "First name"
+
+#: apps/accounts/forms.py:18 apps/guests/forms.py:18 apps/guests/models.py:80
+msgid "Nachname"
+msgstr "Last name"
+
+#: apps/accounts/forms.py:20 apps/accounts/models.py:54 apps/guests/forms.py:22
+#: apps/guests/models.py:83
+msgid "Sprache"
+msgstr "Language"
+
+#: apps/accounts/forms.py:21
+msgid "Passwort"
+msgstr "Password"
+
+#: apps/accounts/forms.py:23
+msgid "Passwort wiederholen"
+msgstr "Repeat password"
+
+#: apps/accounts/forms.py:33
+msgid "Die Passwörter stimmen nicht überein."
+msgstr "The passwords do not match."
+
+#: apps/accounts/models.py:42
+msgid "Prüfung ausstehend"
+msgstr ""
+
+#: apps/accounts/models.py:43
+msgid "Freigeschaltet"
+msgstr ""
+
+#: apps/accounts/models.py:44 apps/guests/models.py:218
+msgid "Abgelehnt"
+msgstr ""
+
+#: apps/accounts/models.py:45
+msgid "Gesperrt"
+msgstr ""
+
+#: apps/accounts/models.py:51
+msgid "Login-E-Mail"
+msgstr ""
+
+#: apps/accounts/models.py:52
+msgid "Vorname (bei Registrierung)"
+msgstr ""
+
+#: apps/accounts/models.py:53
+msgid "Nachname (bei Registrierung)"
+msgstr ""
+
+#: apps/accounts/models.py:55
+msgid "E-Mail bestätigt am"
+msgstr ""
+
+#: apps/accounts/models.py:57
+msgid "Registrierungsstatus"
+msgstr ""
+
+#: apps/accounts/models.py:59 apps/guests/models.py:234
+msgid "Entschieden am"
+msgstr ""
+
+#: apps/accounts/models.py:61 apps/guests/models.py:232
+msgid "Entschieden von"
+msgstr ""
+
+#: apps/accounts/models.py:63
+msgid "Automatisch freigeschaltet"
+msgstr ""
+
+#: apps/accounts/models.py:64
+msgid "Prüfhinweis"
+msgstr ""
+
+#: apps/accounts/models.py:71
+msgid "Zugeordnete Person"
+msgstr ""
+
+#: apps/accounts/models.py:73
+msgid "Aktiv"
+msgstr ""
+
+#: apps/accounts/models.py:74
+msgid "Adminzugang"
+msgstr ""
+
+#: apps/accounts/models.py:75
+msgid "Registriert am"
+msgstr ""
+
+#: apps/accounts/models.py:84 apps/guests/admin.py:73
+msgid "Konto"
+msgstr ""
+
+#: apps/accounts/models.py:85
+msgid "Konten"
+msgstr ""
+
+#: apps/accounts/views.py:55
+msgid ""
+"Falls ein unbestätigtes Konto existiert, haben wir eine neue E-Mail gesendet."
+msgstr "If an unconfirmed account exists, we have sent a new email."
+
+#: apps/content/models.py:18 apps/content/models.py:73 apps/guests/models.py:19
+msgid "Titel (DE)"
+msgstr ""
+
+#: apps/content/models.py:19 apps/content/models.py:74 apps/guests/models.py:20
+msgid "Titel (EN)"
+msgstr ""
+
+#: apps/content/models.py:20 apps/content/models.py:75
+msgid "Inhalt (DE)"
+msgstr ""
+
+#: apps/content/models.py:21 apps/content/models.py:76
+msgid "Inhalt (EN)"
+msgstr ""
+
+#: apps/content/models.py:22
+msgid "Veröffentlicht am"
+msgstr ""
+
+#: apps/content/models.py:23
+msgid "Veröffentlicht"
+msgstr ""
+
+#: apps/content/models.py:24
+msgid "Oben angeheftet"
+msgstr ""
+
+#: apps/content/models.py:29 apps/content/models.py:30
+msgid "News"
+msgstr ""
+
+#: apps/content/models.py:44
+msgid "Fassung"
+msgstr ""
+
+#: apps/content/models.py:47 apps/guests/models.py:65
+msgid "Reguläre Einladung"
+msgstr ""
+
+#: apps/content/models.py:47
+msgid "Kitzbüheler Fassung"
+msgstr ""
+
+#: apps/content/models.py:49
+msgid "Bild (DE)"
+msgstr ""
+
+#: apps/content/models.py:50
+msgid "Bild (EN)"
+msgstr ""
+
+#: apps/content/models.py:51
+msgid "Text (DE)"
+msgstr ""
+
+#: apps/content/models.py:52
+msgid "Text (EN)"
+msgstr ""
+
+#: apps/content/models.py:56 apps/guests/admin.py:58
+#: templates/portal/invitation.html:3
+msgid "Einladung"
+msgstr "Invitation"
+
+#: apps/content/models.py:57
+msgid "Einladungen"
+msgstr ""
+
+#: apps/content/models.py:67 templates/base.html:26
+msgid "Gästeinformationen"
+msgstr "Guest information"
+
+#: apps/content/models.py:68 apps/guests/forms.py:34 apps/guests/models.py:99
+#: templates/base.html:27
+msgid "Übernachtung"
+msgstr "Overnight stay"
+
+#: apps/content/models.py:69 templates/base.html:28
+#: templates/portal/edit_person.html:50
+msgid "Anreise"
+msgstr "Getting there"
+
+#: apps/content/models.py:70 templates/base.html:30
+msgid "Organisatorisches"
+msgstr "Practical information"
+
+#: apps/content/models.py:72
+msgid "Bereich"
+msgstr ""
+
+#: apps/content/models.py:78
+msgid "Für Kitzbüheler Fassung ausblenden"
+msgstr ""
+
+#: apps/content/models.py:78
+msgid "z. B. Anreise/Übernachtung (H06/H09)"
+msgstr ""
+
+#: apps/content/models.py:83
+msgid "Infoseite"
+msgstr ""
+
+#: apps/content/models.py:84
+msgid "Infoseiten"
+msgstr ""
+
+#: apps/guests/admin.py:34 apps/guests/models.py:160
+#: templates/portal/my_data.html:25
+msgid "Begleitperson"
+msgstr "Plus-one"
+
+#: apps/guests/admin.py:59
+msgid "Teilnahme & Organisation"
+msgstr ""
+
+#: apps/guests/admin.py:60 templates/portal/edit_person.html:42
+msgid "Essen"
+msgstr "Food"
+
+#: apps/guests/admin.py:61
+msgid "Anschrift (nur bei Übernachtung)"
+msgstr ""
+
+#: apps/guests/admin.py:62 apps/guests/models.py:230
+#: templates/portal/my_data.html:7
+msgid "Status"
+msgstr "Status"
+
+#: apps/guests/admin.py:65
+msgid "Rolle"
+msgstr ""
+
+#: apps/guests/admin.py:67 templates/portal/my_data.html:11
+msgid "Begleitung"
+msgstr "Plus-one"
+
+#: apps/guests/admin.py:67 apps/guests/models.py:158
+msgid "Hauptperson"
+msgstr "Main guest"
+
+#: apps/guests/admin.py:69 templates/portal/my_data.html:13
+msgid "Eingereicht"
+msgstr "Submitted"
+
+#: apps/guests/admin.py:115 apps/guests/models.py:227
+msgid "Änderungen"
+msgstr ""
+
+#: apps/guests/admin.py:119
+msgid "Änderungen im Detail"
+msgstr ""
+
+#: apps/guests/admin.py:138
+msgid "Entscheidung gespeichert, Gast wurde benachrichtigt."
+msgstr ""
+
+#: apps/guests/admin.py:140
+msgid "Genehmigen"
+msgstr ""
+
+#: apps/guests/forms.py:7 apps/guests/models.py:10
+msgid "Ja"
+msgstr "Yes"
+
+#: apps/guests/forms.py:7 apps/guests/models.py:11
+msgid "Nein"
+msgstr "No"
+
+#: apps/guests/forms.py:8
+msgid "Ich komme"
+msgstr "I'm coming"
+
+#: apps/guests/forms.py:8
+msgid "Ich kann leider nicht teilnehmen"
+msgstr "Unfortunately I can't come"
+
+#: apps/guests/forms.py:9
+msgid "Zusage"
+msgstr "Yes, I'll be there"
+
+#: apps/guests/forms.py:9
+msgid "Absage"
+msgstr "No, I can't make it"
+
+#: apps/guests/forms.py:19
+msgid "Teilnahme"
+msgstr "Attendance"
+
+#: apps/guests/forms.py:21 apps/guests/models.py:82
+msgid "Handy"
+msgstr "Mobile phone"
+
+#: apps/guests/forms.py:24 apps/guests/models.py:93
+msgid "Essenspräferenz"
+msgstr "Dietary preference"
+
+#: apps/guests/forms.py:26
+msgid "Hinweis zur Essenspräferenz"
+msgstr "Note on dietary preference"
+
+#: apps/guests/forms.py:28
+msgid "Allergien oder Unverträglichkeiten?"
+msgstr "Allergies or intolerances?"
+
+#: apps/guests/forms.py:29
+msgid "Keine"
+msgstr "None"
+
+#: apps/guests/forms.py:29
+msgid "Ja, folgende:"
+msgstr "Yes, the following:"
+
+#: apps/guests/forms.py:33 apps/guests/models.py:98
+msgid "Allergien/Unverträglichkeiten"
+msgstr "Allergies/intolerances"
+
+#: apps/guests/forms.py:35
+msgid "Anreise mit eigenem PKW"
+msgstr "Arriving by car"
+
+#: apps/guests/forms.py:36 apps/guests/models.py:101
+msgid "Parkplatz benötigt"
+msgstr "Parking space needed"
+
+#: apps/guests/forms.py:37 apps/guests/models.py:103
+msgid "Straße"
+msgstr "Street"
+
+#: apps/guests/forms.py:38 apps/guests/models.py:104
+msgid "Hausnummer"
+msgstr "House number"
+
+#: apps/guests/forms.py:39 apps/guests/models.py:105
+msgid "PLZ"
+msgstr "Postcode"
+
+#: apps/guests/forms.py:40 apps/guests/models.py:106
+msgid "Ort"
+msgstr "City"
+
+#: apps/guests/forms.py:41 apps/guests/models.py:107
+msgid "Land"
+msgstr "Country"
+
+#: apps/guests/forms.py:43 apps/guests/models.py:108
+msgid "Geburtsdatum"
+msgstr "Date of birth"
+
+#: apps/guests/forms.py:46
+msgid "Nachricht an Lena & Sven (optional)"
+msgstr "Message to Lena & Sven (optional)"
+
+#: apps/guests/forms.py:91
+msgid "Vorname der Begleitperson"
+msgstr "Plus-one's first name"
+
+#: apps/guests/forms.py:92
+msgid "Nachname der Begleitperson"
+msgstr "Plus-one's last name"
+
+#: apps/guests/forms.py:97
+msgid "Was soll sich bei deiner Begleitung ändern?"
+msgstr "What should change regarding your plus-one?"
+
+#: apps/guests/models.py:9 apps/guests/models.py:216
+msgid "Offen"
+msgstr "Open"
+
+#: apps/guests/models.py:17
+msgid "Stabile Event-ID"
+msgstr ""
+
+#: apps/guests/models.py:18
+msgid "Reihenfolge"
+msgstr ""
+
+#: apps/guests/models.py:21
+msgid "Datum"
+msgstr ""
+
+#: apps/guests/models.py:22
+msgid "Beginn"
+msgstr ""
+
+#: apps/guests/models.py:23
+msgid "Beginn ca."
+msgstr ""
+
+#: apps/guests/models.py:24
+msgid "Ende"
+msgstr ""
+
+#: apps/guests/models.py:25
+msgid "Ende ca."
+msgstr ""
+
+#: apps/guests/models.py:26 templates/portal/weekend.html:13
+msgid "Location"
+msgstr "Location"
+
+#: apps/guests/models.py:27
+msgid "Adresse"
+msgstr ""
+
+#: apps/guests/models.py:28
+msgid "Offizielle Website"
+msgstr ""
+
+#: apps/guests/models.py:29
+msgid "Kartenlink"
+msgstr ""
+
+#: apps/guests/models.py:30
+msgid "Beschreibung (DE)"
+msgstr ""
+
+#: apps/guests/models.py:31
+msgid "Beschreibung (EN)"
+msgstr ""
+
+#: apps/guests/models.py:32
+msgid "Dresscode (DE)"
+msgstr ""
+
+#: apps/guests/models.py:33
+msgid "Dresscode (EN)"
+msgstr ""
+
+#: apps/guests/models.py:34
+msgid "Ausrüstung (DE)"
+msgstr ""
+
+#: apps/guests/models.py:35
+msgid "Ausrüstung (EN)"
+msgstr ""
+
+#: apps/guests/models.py:36
+msgid "Treffpunkt / Anfahrt (DE)"
+msgstr ""
+
+#: apps/guests/models.py:37
+msgid "Treffpunkt / Anfahrt (EN)"
+msgstr ""
+
+#: apps/guests/models.py:38
+msgid "Weg zur nächsten Station (DE)"
+msgstr ""
+
+#: apps/guests/models.py:39
+msgid "Weg zur nächsten Station (EN)"
+msgstr ""
+
+#: apps/guests/models.py:40
+msgid "Mit Essen"
+msgstr ""
+
+#: apps/guests/models.py:42
+msgid "Zeit/Ort bestätigt"
+msgstr ""
+
+#: apps/guests/models.py:42
+msgid "W04: Unbestätigte Angaben werden als offen markiert."
+msgstr ""
+
+#: apps/guests/models.py:47
+msgid "Veranstaltung"
+msgstr ""
+
+#: apps/guests/models.py:48 templates/portal/edit_person.html:25
+msgid "Veranstaltungen"
+msgstr "Events"
+
+#: apps/guests/models.py:66
+msgid "Kitzbüheler Fassung (ohne Anreise/Übernachtung)"
+msgstr ""
+
+#: apps/guests/models.py:69
+msgid "Alles"
+msgstr "Everything"
+
+#: apps/guests/models.py:70
+msgid "Vegetarisch"
+msgstr "Vegetarian"
+
+#: apps/guests/models.py:71
+msgid "Vegan"
+msgstr "Vegan"
+
+#: apps/guests/models.py:72
+msgid "Andere"
+msgstr "Other"
+
+#: apps/guests/models.py:75
+msgid "Nicht beantwortet"
+msgstr ""
+
+#: apps/guests/models.py:76
+msgid "Keine Allergien/Unverträglichkeiten"
+msgstr ""
+
+#: apps/guests/models.py:77
+msgid "Allergien/Unverträglichkeiten vorhanden"
+msgstr ""
+
+#: apps/guests/models.py:81
+msgid "Kontakt-E-Mail"
+msgstr ""
+
+#: apps/guests/models.py:86
+msgid "Auf Einladungsliste"
+msgstr ""
+
+#: apps/guests/models.py:86
+msgid "Von Lena/Sven eingeladener Eintrag (Grundlage für Z02)."
+msgstr ""
+
+#: apps/guests/models.py:89
+msgid "Einladungsfassung"
+msgstr ""
+
+#: apps/guests/models.py:92
+msgid "Gesamtantwort"
+msgstr ""
+
+#: apps/guests/models.py:94
+msgid "Essenspräferenz Hinweis"
+msgstr ""
+
+#: apps/guests/models.py:96
+msgid "Allergien"
+msgstr ""
+
+#: apps/guests/models.py:100
+msgid "Anreise mit PKW"
+msgstr ""
+
+#: apps/guests/models.py:110
+msgid "Erstmals eingereicht am"
+msgstr ""
+
+#: apps/guests/models.py:111
+msgid "Version"
+msgstr ""
+
+#: apps/guests/models.py:112
+msgid "Interne Notiz"
+msgstr ""
+
+#: apps/guests/models.py:114
+msgid "Mögliche Dublette prüfen"
+msgstr ""
+
+#: apps/guests/models.py:114
+msgid "Name passt zu einem bestehenden Eintrag (H03)."
+msgstr ""
+
+#: apps/guests/models.py:121 apps/guests/models.py:221
+#: templates/portal/edit_person.html:16 templates/portal/my_data.html:7
+msgid "Person"
+msgstr ""
+
+#: apps/guests/models.py:122
+msgid "Personen"
+msgstr ""
+
+#: apps/guests/models.py:165
+msgid "Begleitperson-Verknüpfung"
+msgstr ""
+
+#: apps/guests/models.py:166
+msgid "Begleitperson-Verknüpfungen"
+msgstr ""
+
+#: apps/guests/models.py:171
+msgid "Eine Begleitperson kann keine eigene Begleitperson haben."
+msgstr "A plus-one cannot bring their own plus-one."
+
+#: apps/guests/models.py:173
+msgid "Diese Person ist bereits Hauptperson mit eigener Begleitung."
+msgstr "This person is already a main guest with their own plus-one."
+
+#: apps/guests/models.py:186
+msgid "Antwort"
+msgstr ""
+
+#: apps/guests/models.py:191
+msgid "Eventantwort"
+msgstr ""
+
+#: apps/guests/models.py:192
+msgid "Eventantworten"
+msgstr ""
+
+#: apps/guests/models.py:208
+msgid "Entwurf"
+msgstr ""
+
+#: apps/guests/models.py:209
+msgid "Entwürfe"
+msgstr ""
+
+#: apps/guests/models.py:217
+msgid "Genehmigt"
+msgstr ""
+
+#: apps/guests/models.py:219
+msgid "Ersetzt"
+msgstr ""
+
+#: apps/guests/models.py:223
+msgid "Angefragt von"
+msgstr ""
+
+#: apps/guests/models.py:225
+msgid "Angefragt am"
+msgstr ""
+
+#: apps/guests/models.py:226
+msgid "Gewünschter Stand"
+msgstr ""
+
+#: apps/guests/models.py:229
+msgid "Nachricht des Gastes"
+msgstr ""
+
+#: apps/guests/models.py:235
+msgid "Begründung"
+msgstr ""
+
+#: apps/guests/models.py:239
+msgid "Änderungsanfrage"
+msgstr ""
+
+#: apps/guests/models.py:240
+msgid "Änderungsanfragen"
+msgstr ""
+
+#: apps/guests/services.py:137
+msgid "Bitte Vornamen angeben."
+msgstr "Please enter a first name."
+
+#: apps/guests/services.py:139
+msgid "Bitte Nachnamen angeben."
+msgstr "Please enter a last name."
+
+#: apps/guests/services.py:142
+msgid "Bitte „Ich komme“ oder „Ich kann leider nicht teilnehmen“ wählen."
+msgstr "Please choose “I'm coming” or “Unfortunately I can't come”."
+
+#: apps/guests/services.py:147
+msgid "Bitte eine Kontakt-E-Mail angeben."
+msgstr "Please enter a contact email."
+
+#: apps/guests/services.py:150
+msgid "Bitte Handynummer angeben."
+msgstr "Please enter a mobile number."
+
+#: apps/guests/services.py:150
+msgid "Bitte E-Mail angeben."
+msgstr "Please enter an email address."
+
+#: apps/guests/services.py:158
+msgid "Bitte für jede Veranstaltung Zusage oder Absage wählen."
+msgstr "Please answer yes or no for each event."
+
+#: apps/guests/services.py:165
+msgid ""
+"Du hast alle Veranstaltungen abgesagt. Meinst du eine Gesamtabsage? Dann "
+"wähle bitte „Ich kann leider nicht teilnehmen“."
+msgstr "You declined all events. Do you mean you can't come at all? Then please choose “Unfortunately I can't come”."
+
+#: apps/guests/services.py:170
+msgid "Bitte Essenspräferenz angeben."
+msgstr "Please enter a dietary preference."
+
+#: apps/guests/services.py:172
+msgid "Bitte Essenspräferenz beschreiben."
+msgstr "Please describe your dietary preference."
+
+#: apps/guests/services.py:178
+msgid ""
+"Bitte ausdrücklich angeben, ob Allergien oder Unverträglichkeiten bestehen."
+msgstr "Please state explicitly whether you have any allergies or intolerances."
+
+#: apps/guests/services.py:180
+msgid "Bitte Allergien/Unverträglichkeiten beschreiben."
+msgstr "Please describe your allergies/intolerances."
+
+#: apps/guests/services.py:183
+msgid "Bitte angeben, ob du übernachtest."
+msgstr "Please tell us whether you are staying overnight."
+
+#: apps/guests/services.py:185
+msgid "Bitte angeben, ob du mit dem PKW anreist."
+msgstr "Please tell us whether you are arriving by car."
+
+#: apps/guests/services.py:187
+msgid "Bitte angeben, ob du einen Parkplatz benötigst."
+msgstr "Please tell us whether you need a parking space."
+
+#: apps/guests/services.py:192 apps/guests/services.py:194
+msgid "Bei Übernachtung erforderlich."
+msgstr "Required for overnight guests."
+
+#: apps/guests/services.py:359
+msgid "Deine Änderungsanfrage wurde bearbeitet"
+msgstr "Your change request has been processed"
+
+#: apps/guests/services.py:385
+msgid "Begleitpersonen können keine weitere Begleitung hinzufügen."
+msgstr "Plus-ones cannot add another plus-one."
+
+#: apps/guests/services.py:387
+msgid "Es ist bereits eine Begleitperson eingetragen."
+msgstr "A plus-one has already been added."
+
+#: apps/guests/services.py:390 apps/guests/services.py:428
+#: apps/portal/views.py:252
+msgid "Bitte vollständigen Namen der Begleitperson angeben."
+msgstr "Please enter your plus-one's full name."
+
+#: apps/guests/services.py:412 apps/guests/services.py:425
+msgid ""
+"Nach der Einreichung bitte eine Änderungsanfrage an Lena & Sven stellen."
+msgstr "After submitting, please send a change request to Lena & Sven."
+
+#: apps/portal/views.py:42
+msgid "Diesem Konto ist keine Gastperson zugeordnet."
+msgstr "No guest is linked to this account."
+
+#: apps/portal/views.py:194
+msgid "Entwurf gespeichert. Du kannst später weitermachen."
+msgstr "Draft saved. You can continue later."
+
+#: apps/portal/views.py:202
+msgid ""
+"Die Angaben wurden zwischenzeitlich geändert. Bitte prüfe den aktuellen "
+"Stand und speichere erneut."
+msgstr "The details were changed in the meantime. Please check the current version and save again."
+
+#: apps/portal/views.py:214
+msgid "Vielen Dank! Deine Angaben sind eingereicht."
+msgstr "Thank you! Your details have been submitted."
+
+#: apps/portal/views.py:218
+msgid ""
+"Deine Änderung wurde an Lena & Sven zur Freigabe gesendet. Bis dahin gilt "
+"der bisherige Stand."
+msgstr "Your change has been sent to Lena & Sven for approval. Until then, the previous details remain valid."
+
+#: apps/portal/views.py:221
+msgid "Deine Änderung ist gespeichert."
+msgstr "Your change has been saved."
+
+#: apps/portal/views.py:223
+msgid "Es gab keine Änderungen."
+msgstr "There were no changes."
+
+#: apps/portal/views.py:248
+msgid "Begleitperson hinzugefügt. Bitte ergänze ihre Angaben."
+msgstr "Plus-one added. Please complete their details."
+
+#: apps/portal/views.py:261
+msgid "Begleitperson entfernt."
+msgstr "Plus-one removed."
+
+#: apps/portal/views.py:273
+msgid "Deine Anfrage wurde an Lena & Sven gesendet."
+msgstr "Your request has been sent to Lena & Sven."
+
+#: config/settings.py:140
+msgid "Deutsch"
+msgstr "German"
+
+#: config/settings.py:140
+msgid "English"
+msgstr "English"
+
+#: templates/accounts/email/existing_body.txt:1
+#: templates/accounts/email/reset_body.txt:1
+#: templates/guests/email/change_decision.txt:1
+msgid "Hallo,"
+msgstr "Hello,"
+
+#: templates/accounts/email/existing_body.txt:3
+msgid ""
+"für diese E-Mail-Adresse gibt es bereits ein Konto auf der "
+"Geburtstagswebsite von Lena & Sven. Falls du dein Passwort vergessen hast, "
+"kannst du es hier zurücksetzen:"
+msgstr "there is already an account for this email address on Lena & Sven's birthday website. If you forgot your password, you can reset it here:"
+
+#: templates/accounts/email/existing_subject.txt:1
+msgid "Du hast bereits ein Konto"
+msgstr "You already have an account"
+
+#: templates/accounts/email/reset_body.txt:3
+msgid ""
+"über diesen Link kannst du ein neues Passwort für die Geburtstagswebsite von "
+"Lena & Sven festlegen:"
+msgstr "use this link to set a new password for Lena & Sven's birthday website:"
+
+#: templates/accounts/email/reset_body.txt:7
+msgid "Falls du das nicht angefordert hast, kannst du diese E-Mail ignorieren."
+msgstr "If you didn't request this, you can ignore this email."
+
+#: templates/accounts/email/reset_subject.txt:1
+msgid "Passwort zurücksetzen"
+msgstr "Reset password"
+
+#: templates/accounts/email/verify_body.txt:1
+#, python-format
+msgid "Hallo %(name)s,"
+msgstr "Hello %(name)s,"
+
+#: templates/accounts/email/verify_body.txt:3
+msgid ""
+"bitte bestätige deine E-Mail-Adresse für die Geburtstagswebsite von Lena & "
+"Sven:"
+msgstr "please confirm your email address for Lena & Sven's birthday website:"
+
+#: templates/accounts/email/verify_body.txt:7
+msgid ""
+"Der Link ist 3 Tage gültig. Falls du dich nicht registriert hast, kannst du "
+"diese E-Mail ignorieren."
+msgstr "The link is valid for 3 days. If you didn't register, you can ignore this email."
+
+#: templates/accounts/email/verify_subject.txt:1
+msgid "Bitte bestätige deine E-Mail-Adresse"
+msgstr "Please confirm your email address"
+
+#: templates/accounts/login.html:3 templates/accounts/login.html:8
+#: templates/accounts/password_reset_complete.html:4
+#: templates/accounts/verify_done.html:9 templates/portal/landing.html:8
+msgid "Anmelden"
+msgstr "Log in"
+
+#: templates/accounts/login.html:10
+msgid "Passwort vergessen?"
+msgstr "Forgot your password?"
+
+#: templates/accounts/login.html:10 templates/accounts/register.html:3
+#: templates/accounts/register.html:8 templates/portal/landing.html:9
+msgid "Registrieren"
+msgstr "Register"
+
+#: templates/accounts/login.html:10 templates/accounts/resend.html:3
+#: templates/accounts/status.html:7
+msgid "Bestätigungs-E-Mail erneut senden"
+msgstr "Resend confirmation email"
+
+#: templates/accounts/password_change.html:3 templates/base.html:44
+msgid "Passwort ändern"
+msgstr "Change password"
+
+#: templates/accounts/password_change.html:8
+#: templates/accounts/password_reset_confirm.html:7
+msgid "Speichern"
+msgstr "Save"
+
+#: templates/accounts/password_change_done.html:3
+msgid "Passwort geändert"
+msgstr "Password changed"
+
+#: templates/accounts/password_change_done.html:4
+msgid "Dein Passwort wurde geändert."
+msgstr "Your password has been changed."
+
+#: templates/accounts/password_reset.html:3
+msgid "Passwort vergessen"
+msgstr "Forgot password"
+
+#: templates/accounts/password_reset.html:4
+msgid ""
+"Gib deine E-Mail-Adresse ein. Wir senden dir einen Link zum Zurücksetzen."
+msgstr "Enter your email address and we'll send you a reset link."
+
+#: templates/accounts/password_reset.html:8
+msgid "Link senden"
+msgstr "Send link"
+
+#: templates/accounts/password_reset_complete.html:3
+msgid "Passwort gespeichert"
+msgstr "Password saved"
+
+#: templates/accounts/password_reset_complete.html:4
+msgid "Dein neues Passwort ist gespeichert."
+msgstr "Your new password has been saved."
+
+#: templates/accounts/password_reset_confirm.html:3
+msgid "Neues Passwort"
+msgstr "New password"
+
+#: templates/accounts/password_reset_confirm.html:10
+msgid "Dieser Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an."
+msgstr "This link is invalid or has expired. Please request a new one."
+
+#: templates/accounts/password_reset_done.html:3
+msgid "E-Mail gesendet"
+msgstr "Email sent"
+
+#: templates/accounts/password_reset_done.html:4
+msgid ""
+"Falls ein Konto mit dieser Adresse existiert, haben wir dir einen Link zum "
+"Zurücksetzen gesendet."
+msgstr "If an account exists for this address, we have sent you a reset link."
+
+#: templates/accounts/register.html:4
+msgid ""
+"Bitte registriere dich mit deinem Namen, wie er auf der Einladung steht. "
+"Nach Bestätigung deiner E-Mail-Adresse schalten wir dich frei."
+msgstr "Please register with your name as it appears on the invitation. Once you confirm your email address, we will activate your access."
+
+#: templates/accounts/register.html:10
+msgid "Schon registriert? Anmelden"
+msgstr "Already registered? Log in"
+
+#: templates/accounts/register_done.html:3
+msgid "Fast geschafft"
+msgstr "Almost done"
+
+#: templates/accounts/register_done.html:4
+#, python-format
+msgid ""
+"Wir haben eine E-Mail an <strong>%(email)s</strong> gesendet. Bitte "
+"bestätige deine Adresse über den Link darin."
+msgstr "We have sent an email to <strong>%(email)s</strong>. Please confirm your address using the link in it."
+
+#: templates/accounts/resend.html:8
+msgid "Senden"
+msgstr "Send"
+
+#: templates/accounts/status.html:3
+msgid "Dein Zugang"
+msgstr "Your access"
+
+#: templates/accounts/status.html:6
+msgid ""
+"Bitte bestätige zuerst deine E-Mail-Adresse über den Link in unserer E-Mail."
+msgstr "Please first confirm your email address using the link in our email."
+
+#: templates/accounts/status.html:9
+msgid ""
+"Deine Registrierung wird gerade von Lena & Sven geprüft. Sobald du "
+"freigeschaltet bist, siehst du hier alle Details."
+msgstr "Lena & Sven are reviewing your registration. Once you're approved, you'll see all the details here."
+
+#: templates/accounts/status.html:11
+msgid ""
+"Für dieses Konto ist kein Zugang freigeschaltet. Bei Fragen wende dich bitte "
+"direkt an Lena & Sven."
+msgstr "This account does not have access. If you have questions, please contact Lena & Sven directly."
+
+#: templates/accounts/verify_done.html:5
+msgid "Danke! Du bist freigeschaltet und kannst dich jetzt anmelden."
+msgstr "Thanks! You're approved and can log in now."
+
+#: templates/accounts/verify_done.html:7
+msgid ""
+"Danke! Lena & Sven prüfen deine Registrierung und schalten dich frei. Du "
+"bekommst Bescheid."
+msgstr "Thanks! Lena & Sven will review your registration and approve you. We'll let you know."
+
+#: templates/accounts/verify_invalid.html:3
+msgid "Link ungültig"
+msgstr "Invalid link"
+
+#: templates/accounts/verify_invalid.html:4
+msgid "Dieser Bestätigungslink ist ungültig oder abgelaufen."
+msgstr "This confirmation link is invalid or has expired."
+
+#: templates/accounts/verify_invalid.html:4
+msgid "Neuen Link anfordern"
+msgstr "Request a new link"
+
+#: templates/base.html:12
+msgid "Zum Inhalt springen"
+msgstr "Skip to content"
+
+#: templates/base.html:23
+msgid "Hauptnavigation"
+msgstr "Main navigation"
+
+#: templates/base.html:24
+msgid "Start"
+msgstr "Home"
+
+#: templates/base.html:25 templates/portal/weekend.html:3
+msgid "Das Wochenende"
+msgstr "The weekend"
+
+#: templates/base.html:29 templates/portal/photos.html:3
+msgid "Fotos"
+msgstr "Photos"
+
+#: templates/base.html:31 templates/portal/my_data.html:3
+msgid "Meine Angaben"
+msgstr "My details"
+
+#: templates/base.html:45
+msgid "Abmelden"
+msgstr "Log out"
+
+#: templates/base.html:46
+msgid "Adminbereich"
+msgstr "Admin area"
+
+#: templates/guests/email/change_decision.txt:3
+#, python-format
+msgid "die Änderung für %(name)s wurde von Lena & Sven übernommen."
+msgstr "Lena & Sven have accepted the change for %(name)s."
+
+#: templates/guests/email/change_decision.txt:3
+#, python-format
+msgid ""
+"die Änderung für %(name)s wurde nicht übernommen. Es gilt weiterhin der "
+"bisherige Stand."
+msgstr "the change for %(name)s was not accepted. The previous details remain valid."
+
+#: templates/portal/edit_person.html:5
+msgid ""
+"Deine Angaben sind eingereicht. Sprache und Allergiehinweise gelten sofort. "
+"Andere Änderungen prüfen Lena & Sven, bis dahin gilt der bisherige Stand."
+msgstr "Your details have been submitted. Language and allergy notes take effect immediately. Lena & Sven review other changes; until then the previous details remain valid."
+
+#: templates/portal/edit_person.html:7
+msgid "Eine Änderung wartet auf Freigabe."
+msgstr "A change is waiting for approval."
+
+#: templates/portal/edit_person.html:8
+msgid "Angezeigt wird dein gespeicherter Entwurf."
+msgstr "Showing your saved draft."
+
+#: templates/portal/edit_person.html:26
+msgid "Bitte für jede Veranstaltung einzeln zu- oder absagen."
+msgstr "Please answer yes or no for each event."
+
+#: templates/portal/edit_person.html:33
+msgid "Kontakt"
+msgstr "Contact"
+
+#: templates/portal/edit_person.html:58
+msgid "Anschrift und Geburtsdatum (nur bei Übernachtung)"
+msgstr "Address and date of birth (only if staying overnight)"
+
+#: templates/portal/edit_person.html:73
+msgid "Änderung senden"
+msgstr "Send change"
+
+#: templates/portal/edit_person.html:73
+msgid "Endgültig einreichen"
+msgstr "Submit"
+
+#: templates/portal/edit_person.html:74
+msgid "Als Entwurf speichern"
+msgstr "Save as draft"
+
+#: templates/portal/edit_person.html:75
+msgid "Zurück"
+msgstr "Back"
+
+#: templates/portal/home.html:5 templates/portal/landing.html:5
+msgid "100. Geburtstag"
+msgstr "100th birthday"
+
+#: templates/portal/home.html:7
+msgid "Countdown bis zum Auftakt"
+msgstr "Countdown to the kick-off"
+
+#: templates/portal/home.html:8
+msgid "Tage"
+msgstr "Days"
+
+#: templates/portal/home.html:9
+msgid "Stunden"
+msgstr "Hours"
+
+#: templates/portal/home.html:11
+msgid "bis zum Auftakt am Freitag, 30.04.2027, 18:00 Uhr"
+msgstr "until the kick-off on Friday, 30 April 2027, 6 pm"
+
+#: templates/portal/home.html:13
+msgid "Einladung ansehen"
+msgstr "View invitation"
+
+#: templates/portal/home.html:14
+msgid "Zu- oder Absage geben"
+msgstr "Reply now"
+
+#: templates/portal/home.html:18
+msgid "Neuigkeiten"
+msgstr "News"
+
+#: templates/portal/home.html:21
+msgid "Wichtig"
+msgstr "Important"
+
+#: templates/portal/home.html:27
+msgid "Noch keine Neuigkeiten."
+msgstr "No news yet."
+
+#: templates/portal/home.html:30
+msgid "Das Wochenende im Überblick"
+msgstr "The weekend at a glance"
+
+#: templates/portal/home.html:33 templates/portal/weekend.html:9
+msgid "ca."
+msgstr "approx."
+
+#: templates/portal/home.html:36
+msgid "Zum ausführlichen Programm"
+msgstr "Full programme"
+
+#: templates/portal/info_page.html:4
+msgid "Für dich gibt es hier keine weiteren Informationen."
+msgstr "There is no further information for you here."
+
+#: templates/portal/invitation.html:5
+msgid "Einladung von Lena und Sven"
+msgstr "Invitation from Lena and Sven"
+
+#: templates/portal/invitation.html:7
+msgid "Die Einladung wird in Kürze hier angezeigt."
+msgstr "The invitation will be shown here shortly."
+
+#: templates/portal/invitation.html:9
+msgid "Um schnelle Zusage wird gebeten."
+msgstr "Please reply as soon as possible."
+
+#: templates/portal/landing.html:12
+msgid ""
+"Programm, Locations und alle Details sind nach Anmeldung und Freischaltung "
+"sichtbar."
+msgstr "Programme, locations and all details are visible after logging in and approval."
+
+#: templates/portal/my_data.html:4
+msgid ""
+"Bitte gib für jede Person einzeln an, ob sie kommt, und ergänze die Angaben. "
+"Unvollständiges kannst du als Entwurf speichern."
+msgstr "Please tell us for each person whether they are coming and complete the details. You can save incomplete details as a draft."
+
+#: templates/portal/my_data.html:11
+msgid "Du"
+msgstr "You"
+
+#: templates/portal/my_data.html:13
+msgid "Noch nicht eingereicht"
+msgstr "Not submitted yet"
+
+#: templates/portal/my_data.html:14
+msgid "Entwurf vorhanden"
+msgstr "Draft saved"
+
+#: templates/portal/my_data.html:15
+msgid "Änderung wartet auf Freigabe"
+msgstr "Change awaiting approval"
+
+#: templates/portal/my_data.html:17
+msgid "Ansehen / ändern"
+msgstr "View / change"
+
+#: templates/portal/my_data.html:17
+msgid "Ausfüllen"
+msgstr "Fill in"
+
+#: templates/portal/my_data.html:27
+#, python-format
+msgid "Deine Begleitung: <strong>%(name)s</strong>"
+msgstr "Your plus-one: <strong>%(name)s</strong>"
+
+#: templates/portal/my_data.html:30
+msgid "Begleitperson entfernen"
+msgstr "Remove plus-one"
+
+#: templates/portal/my_data.html:33
+msgid ""
+"Deine Angaben sind bereits eingereicht. Änderungen an der Begleitung prüfen "
+"Lena & Sven."
+msgstr "Your details have already been submitted. Lena & Sven review changes to your plus-one."
+
+#: templates/portal/my_data.html:36
+msgid "Anfrage senden"
+msgstr "Send request"
+
+#: templates/portal/my_data.html:40
+msgid ""
+"Du kannst genau eine Begleitperson mitbringen. Bitte gib ihren vollständigen "
+"Namen an."
+msgstr "You can bring exactly one plus-one. Please enter their full name."
+
+#: templates/portal/my_data.html:43
+msgid "Begleitperson hinzufügen"
+msgstr "Add plus-one"
+
+#: templates/portal/photos.html:4
+msgid ""
+"Die Fotogalerie öffnet rechtzeitig vor dem Wochenende. Hier könnt ihr dann "
+"Fotos und Videos ansehen und hochladen."
+msgstr "The photo gallery opens before the weekend. You can then view and upload photos and videos here."
+
+#: templates/portal/weekend.html:11
+msgid "Zeit und Ort noch nicht endgültig bestätigt."
+msgstr "Time and place not yet confirmed."
+
+#: templates/portal/weekend.html:14
+msgid "Website"
+msgstr "Website"
+
+#: templates/portal/weekend.html:15
+msgid "Karte"
+msgstr "Map"
+
+#: templates/portal/weekend.html:16
+msgid "Dresscode"
+msgstr "Dress code"
+
+#: templates/portal/weekend.html:17
+msgid "Mitbringen"
+msgstr "Bring along"
+
+#: templates/portal/weekend.html:18
+msgid "Treffpunkt / Anfahrt"
+msgstr "Meeting point / directions"
+
+#: templates/portal/weekend.html:24
+msgid "Das Programm folgt in Kürze."
+msgstr "The programme will follow shortly."

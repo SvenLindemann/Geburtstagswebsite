@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Einladung" %}</h1>
+<div class="invitation">
+  {% if image %}<img src="{% url 'portal:invitation_image' %}" alt="{% translate 'Einladung von Lena und Sven' %}">{% endif %}
+  {% if text %}<div class="card">{{ text|linebreaks }}</div>{% endif %}
+  {% if not image and not text %}<p class="hint">{% translate "Die Einladung wird in Kürze hier angezeigt." %}</p>{% endif %}
+</div>
+<p class="card"><strong>{% translate "Um schnelle Zusage wird gebeten." %}</strong></p>
+{% endblock %}

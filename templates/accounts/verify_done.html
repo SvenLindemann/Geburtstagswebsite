@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "E-Mail bestätigt" %}</h1>
+{% if verified_user.has_event_access %}
+  <p class="card">{% translate "Danke! Du bist freigeschaltet und kannst dich jetzt anmelden." %}</p>
+{% else %}
+  <p class="card">{% translate "Danke! Lena & Sven prüfen deine Registrierung und schalten dich frei. Du bekommst Bescheid." %}</p>
+{% endif %}
+<p><a class="btn gold" href="{% url 'accounts:login' %}">{% translate "Anmelden" %}</a></p>
+{% endblock %}

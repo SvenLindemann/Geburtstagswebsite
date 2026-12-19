@@ -1,0 +1,7 @@
+{% load i18n %}{% translate "Hallo," %}
+
+{% if cr.status == "approved" %}{% blocktranslate with name=person.full_name %}die Änderung für {{ name }} wurde von Lena & Sven übernommen.{% endblocktranslate %}{% else %}{% blocktranslate with name=person.full_name %}die Änderung für {{ name }} wurde nicht übernommen. Es gilt weiterhin der bisherige Stand.{% endblocktranslate %}{% endif %}
+{% if cr.decision_note %}
+{{ cr.decision_note }}
+{% endif %}
+Lena & Sven

@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Das Wochenende" %}</h1>
+{% for day, items in days %}
+<section class="day">
+  <h2>{{ day|date:"l, d.m.Y" }}</h2>
+  {% for e in items %}
+  <article class="card event">
+    <p class="time">{% if e.start_is_approximate %}{% translate "ca." %} {% endif %}{{ e.start_time|time:"H:i" }}{% if e.end_time %} – {% if e.end_is_approximate %}{% translate "ca." %} {% endif %}{{ e.end_time|time:"H:i" }}{% endif %}</p>
+    <h3>{% if lang == "en" and e.title_en %}{{ e.title_en }}{% else %}{{ e.title_de }}{% endif %}</h3>
+    {% if not e.is_confirmed %}<p class="unconfirmed">{% translate "Zeit und Ort noch nicht endgültig bestätigt." %}</p>{% endif %}
+    <p>{% if lang == "en" and e.description_en %}{{ e.description_en|linebreaksbr }}{% else %}{{ e.description_de|linebreaksbr }}{% endif %}</p>
+    <p><strong>{% translate "Location" %}:</strong> {{ e.location_name }}{% if e.address %}, {{ e.address }}{% endif %}
+      {% if e.website %} · <a href="{{ e.website }}" rel="noopener" target="_blank">{% translate "Website" %}</a>{% endif %}
+      {% if e.maps_url %} · <a href="{{ e.maps_url }}" rel="noopener" target="_blank">{% translate "Karte" %}</a>{% endif %}</p>
+    {% if lang == "en" and e.dresscode_en %}<p><strong>{% translate "Dresscode" %}:</strong> {{ e.dresscode_en }}</p>{% elif e.dresscode_de %}<p><strong>{% translate "Dresscode" %}:</strong> {{ e.dresscode_de }}</p>{% endif %}
+    {% if lang == "en" and e.equipment_en %}<p><strong>{% translate "Mitbringen" %}:</strong> {{ e.equipment_en }}</p>{% elif e.equipment_de %}<p><strong>{% translate "Mitbringen" %}:</strong> {{ e.equipment_de }}</p>{% endif %}
+    {% if lang == "en" and e.meeting_point_en %}<p><strong>{% translate "Treffpunkt / Anfahrt" %}:</strong> {{ e.meeting_point_en }}</p>{% elif e.meeting_point_de %}<p><strong>{% translate "Treffpunkt / Anfahrt" %}:</strong> {{ e.meeting_point_de }}</p>{% endif %}
+    {% if lang == "en" and e.next_transfer_en %}<p class="hint">→ {{ e.next_transfer_en }}</p>{% elif e.next_transfer_de %}<p class="hint">→ {{ e.next_transfer_de }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% empty %}
+<p class="hint">{% translate "Das Programm folgt in Kürze." %}</p>
+{% endfor %}
+{% endblock %}

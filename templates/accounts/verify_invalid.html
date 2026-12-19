@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Link ungültig" %}</h1>
+<p class="card">{% translate "Dieser Bestätigungslink ist ungültig oder abgelaufen." %} <a href="{% url 'accounts:resend' %}">{% translate "Neuen Link anfordern" %}</a></p>
+{% endblock %}

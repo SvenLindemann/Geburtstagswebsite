@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Fast geschafft" %}</h1>
+<p class="card">{% blocktranslate %}Wir haben eine E-Mail an <strong>{{ email }}</strong> gesendet. Bitte bestätige deine Adresse über den Link darin.{% endblocktranslate %}</p>
+{% endblock %}

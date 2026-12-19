@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load i18n %}
+{% block content %}
+<h1>{% translate "Dein Zugang" %}</h1>
+<div class="card">
+{% if not user.email_verified %}
+  <p>{% translate "Bitte bestätige zuerst deine E-Mail-Adresse über den Link in unserer E-Mail." %}</p>
+  <p><a href="{% url 'accounts:resend' %}">{% translate "Bestätigungs-E-Mail erneut senden" %}</a></p>
+{% elif user.access_status == "pending" %}
+  <p>{% translate "Deine Registrierung wird gerade von Lena & Sven geprüft. Sobald du freigeschaltet bist, siehst du hier alle Details." %}</p>
+{% else %}
+  <p>{% translate "Für dieses Konto ist kein Zugang freigeschaltet. Bei Fragen wende dich bitte direkt an Lena & Sven." %}</p>
+{% endif %}
+</div>
+{% endblock %}

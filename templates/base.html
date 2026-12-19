@@ -1,0 +1,51 @@
+{% load i18n static %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}{{ EVENT_TITLE }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">{% translate "Zum Inhalt springen" %}</a>
+<header class="topbar">
+  <a class="brand" href="{% url 'portal:landing' %}">Lena &amp; Sven <span>100</span></a>
+  <form class="lang" method="post" action="{% url 'accounts:set_language' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button name="language" value="de" {% if LANG == 'de' %}aria-current="true"{% endif %}>DE</button>
+    <button name="language" value="en" {% if LANG == 'en' %}aria-current="true"{% endif %}>EN</button>
+  </form>
+</header>
+{% if user.is_authenticated and user.has_event_access or user.is_staff %}
+<nav class="mainnav" aria-label="{% translate 'Hauptnavigation' %}">
+  <a href="{% url 'portal:home' %}">{% translate "Start" %}</a>
+  <a href="{% url 'portal:weekend' %}">{% translate "Das Wochenende" %}</a>
+  <a href="{% url 'portal:info' 'gaesteinfo' %}">{% translate "Gästeinformationen" %}</a>
+  <a href="{% url 'portal:info' 'uebernachtung' %}">{% translate "Übernachtung" %}</a>
+  <a href="{% url 'portal:info' 'anreise' %}">{% translate "Anreise" %}</a>
+  <a href="{% url 'portal:photos' %}">{% translate "Fotos" %}</a>
+  <a href="{% url 'portal:info' 'organisatorisches' %}">{% translate "Organisatorisches" %}</a>
+  {% if user.person %}<a class="accent" href="{% url 'portal:my_data' %}">{% translate "Meine Angaben" %}</a>{% endif %}
+</nav>
+{% endif %}
+<main id="main" class="container">
+  {% if messages %}
+  <div class="messages" role="status">
+    {% for message in messages %}<p class="msg {{ message.tags }}">{{ message }}</p>{% endfor %}
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  {% if user.is_authenticated %}
+    <a href="{% url 'accounts:password_change' %}">{% translate "Passwort ändern" %}</a>
+    <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button class="linklike">{% translate "Abmelden" %}</button></form>
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">{% translate "Adminbereich" %}</a>{% endif %}
+  {% endif %}
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>
