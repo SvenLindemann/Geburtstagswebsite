@@ -48,6 +48,7 @@ Nach Änderungen: `manage.py makemessages -l en --ignore=.venv` und `manage.py c
 - PostgreSQL über `DATABASE_URL`, statische Dateien über WhiteNoise, Start mit
   `gunicorn config.wsgi`.
 - Vor dem Start: `manage.py migrate`, `manage.py collectstatic --noinput`.
+- Schritt-für-Schritt-Anleitung für Hetzner + Brevo: [DEPLOYMENT.md](DEPLOYMENT.md)
 - Adminkonten anlegen und 2FA einrichten: `manage.py setup_admin_otp <email>` (QR-Code für die
   Authenticator-App plus Notfallcodes). Gruppen `Gastgeber` (Lena/Sven), `Eventmanager`, `Fotograf`
   zuweisen.
