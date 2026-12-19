@@ -18,7 +18,7 @@ Was am Ende läuft:
 2. **Domain:** Eine Domain registrieren (z. B. bei Hetzner, INWX oder einem anderen Anbieter).
 3. **Brevo (E-Mail-Versand, EU-Anbieter):** Konto auf brevo.com anlegen. Unter *Senders, Domains & Dedicated IPs* die
    Domain hinzufügen und die angezeigten DNS-Einträge (SPF, DKIM, DMARC) beim Domainanbieter eintragen.
-   Unter *SMTP & API* einen SMTP-Schlüssel erzeugen. Absender z. B. `event@eure-domain.at`.
+   Unter *SMTP & API* einen SMTP-Schlüssel erzeugen. Absender z. B. `geburtstag@lenasven100.at`.
 
 ## 2. Server erstellen
 
