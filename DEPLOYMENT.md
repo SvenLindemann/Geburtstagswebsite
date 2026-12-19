@@ -41,7 +41,7 @@ apt update && apt -y upgrade && apt -y install unattended-upgrades git
 # Docker installieren (offizielles Skript)
 curl -fsSL https://get.docker.com | sh
 # Code holen (GitHub fragt nach einem Token mit Lesezugriff auf das private Repository)
-git clone https://github.com/SvenLindemann/geburtstagswebsite.git /opt/geburtstag
+git clone https://github.com/SvenLindemann/Geburtstagswebsite.git /opt/geburtstag
 cd /opt/geburtstag
 cp .env.example .env
 ```
